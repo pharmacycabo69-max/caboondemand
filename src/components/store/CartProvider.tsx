@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { DepartmentSlug } from "@/config/store";
+import { tipCents, type TipChoice } from "@/lib/order";
 
 export type CartItem = {
   id: number;
@@ -19,6 +20,9 @@ type CartContextValue = {
   subtotal: number;
   ready: boolean;
   lastAdded: { name: string; at: number } | null;
+  tip: TipChoice;
+  tipAmount: number; // cents, on the current subtotal
+  setTip: (tip: TipChoice) => void;
   dismissToast: () => void;
   add: (item: Omit<CartItem, "qty">, qty?: number) => void;
   setQty: (id: number, qty: number) => void;
@@ -27,18 +31,24 @@ type CartContextValue = {
 };
 
 const STORAGE_KEY = "cod_cart_v1";
+const TIP_KEY = "cod_tip_v1";
+// Owner decision: 15% tip pre-selected; customers can change it to none, 10%, 20% or a custom amount.
+const DEFAULT_TIP: TipChoice = { kind: "percent", percent: 15 };
 const MAX_QTY = 99;
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [tip, setTipState] = useState<TipChoice>(DEFAULT_TIP);
   const [lastAdded, setLastAdded] = useState<{ name: string; at: number } | null>(null);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
       if (Array.isArray(saved)) setItems(saved);
+      const savedTip = JSON.parse(localStorage.getItem(TIP_KEY) ?? "null");
+      if (savedTip && typeof savedTip.kind === "string") setTipState(savedTip);
     } catch {}
     setReady(true);
   }, []);
@@ -70,22 +80,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const remove = useCallback((id: number) => setItems((prev) => prev.filter((i) => i.id !== id)), []);
   const clear = useCallback(() => setItems([]), []);
   const dismissToast = useCallback(() => setLastAdded(null), []);
+  const setTip = useCallback((next: TipChoice) => {
+    setTipState(next);
+    try {
+      localStorage.setItem(TIP_KEY, JSON.stringify(next));
+    } catch {}
+  }, []);
 
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => {
+    const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0);
+    return {
       items,
       ready,
       lastAdded,
       dismissToast,
       count: items.reduce((n, i) => n + i.qty, 0),
-      subtotal: items.reduce((n, i) => n + i.qty * i.price, 0),
+      subtotal,
+      tip,
+      tipAmount: tipCents(tip, subtotal),
+      setTip,
       add,
       setQty,
       remove,
       clear,
-    }),
-    [items, ready, lastAdded, dismissToast, add, setQty, remove, clear],
-  );
+    };
+  }, [items, ready, lastAdded, dismissToast, tip, setTip, add, setQty, remove, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

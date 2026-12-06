@@ -5,9 +5,12 @@ import { useCart } from "@/components/store/CartProvider";
 import { BagIcon, MinusIcon, PlusIcon, TrashIcon } from "@/components/store/Icons";
 import { store } from "@/config/store";
 import { formatUSD } from "@/lib/money";
+import { TipSelector } from "@/components/store/TipSelector";
+import { tipLabel } from "@/lib/order";
 
 export default function CartPage() {
-  const { items, subtotal, setQty, remove, ready } = useCart();
+  const { items, subtotal, setQty, remove, ready, tip, tipAmount } = useCart();
+  const total = subtotal + store.deliveryFeeCents + tipAmount;
   const short = store.minimumOrderCents - subtotal;
   const progress = Math.min(100, Math.round((subtotal / store.minimumOrderCents) * 100));
 
@@ -32,7 +35,7 @@ export default function CartPage() {
         short > 0 ? "pointer-events-none bg-slate-300" : "bg-brand-green shadow-lg shadow-brand-green/25 hover:bg-brand-green-dark"
       }`}
     >
-      {short > 0 ? `Add ${formatUSD(short)} to checkout` : `Checkout · ${formatUSD(subtotal)}`}
+      {short > 0 ? `Add ${formatUSD(short)} to checkout` : `Checkout · ${formatUSD(total)}`}
     </Link>
   );
 
@@ -77,6 +80,10 @@ export default function CartPage() {
           {store.deliveryFeeCents > 0 && (
             <div className="mt-2 flex justify-between text-sm"><span>Delivery</span><span>{formatUSD(store.deliveryFeeCents)}</span></div>
           )}
+          {tipAmount > 0 && (
+            <div className="mt-2 flex justify-between text-sm"><span>{tipLabel(tip)}</span><span>{formatUSD(tipAmount)}</span></div>
+          )}
+          <div className="mt-3 flex justify-between border-t border-black/10 pt-3 text-base font-bold text-brand-navy"><span>Total</span><span>{formatUSD(total)}</span></div>
           <div className="mt-4">
             <div className="h-2 overflow-hidden rounded-full bg-white">
               <div className={`h-full rounded-full transition-all ${short > 0 ? "bg-coral" : "bg-brand-green"}`} style={{ width: `${progress}%` }} />
@@ -87,6 +94,7 @@ export default function CartPage() {
                 : "You’ve reached the delivery minimum."}
             </p>
           </div>
+          <div className="mt-5"><TipSelector /></div>
           <div className="mt-5 hidden md:block">{checkout}</div>
           <Link href="/shop" className="mt-3 block text-center text-sm font-semibold text-brand-green hover:underline">Continue shopping</Link>
         </aside>

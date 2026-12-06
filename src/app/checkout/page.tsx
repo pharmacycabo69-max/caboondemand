@@ -5,20 +5,20 @@ import { useState } from "react";
 import { useCart } from "@/components/store/CartProvider";
 import { store } from "@/config/store";
 import { formatUSD } from "@/lib/money";
-import { hasAlcohol, validateOrder, whatsappOrderMessage, type CustomerDetails } from "@/lib/order";
+import { hasAlcohol, tipLabel, validateOrder, whatsappOrderMessage, type CustomerDetails } from "@/lib/order";
 import { trackContact, whatsappHref } from "@/lib/contact";
 
 const empty: CustomerDetails = { name: "", phone: "", email: "", address: "", deliveryTime: "", notes: "", ageConfirmed: false };
 
 export default function CheckoutPage() {
-  const { items, subtotal, ready } = useCart();
+  const { items, subtotal, ready, tip, tipAmount } = useCart();
   const [form, setForm] = useState<CustomerDetails>(empty);
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
 
   const lines = items.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, department: i.department }));
   const alcohol = hasAlcohol(lines);
-  const total = subtotal + store.deliveryFeeCents;
+  const total = subtotal + store.deliveryFeeCents + tipAmount;
   const set = (k: keyof CustomerDetails) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value }));
 
@@ -35,7 +35,7 @@ export default function CheckoutPage() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ items: items.map((i) => ({ id: i.id, qty: i.qty })), customer: form }),
+        body: JSON.stringify({ items: items.map((i) => ({ id: i.id, qty: i.qty })), customer: form, tip }),
       });
       const data = await res.json();
       if (res.ok && data.url) {
@@ -52,7 +52,7 @@ export default function CheckoutPage() {
   function orderOnWhatsApp() {
     if (!check()) return;
     trackContact("whatsapp", "checkout-order");
-    window.open(whatsappHref(whatsappOrderMessage(lines, form, store.deliveryFeeCents), true), "_blank", "noopener,noreferrer");
+    window.open(whatsappHref(whatsappOrderMessage(lines, form, store.deliveryFeeCents, tip), true), "_blank", "noopener,noreferrer");
   }
 
   if (!ready) return <main className="mx-auto max-w-4xl px-4 py-12" />;
@@ -119,6 +119,13 @@ export default function CheckoutPage() {
         <div className="mt-4 space-y-1 border-t border-black/10 pt-4 text-sm">
           <p className="flex justify-between"><span>Subtotal</span><span>{formatUSD(subtotal)}</span></p>
           {store.deliveryFeeCents > 0 && <p className="flex justify-between"><span>Delivery</span><span>{formatUSD(store.deliveryFeeCents)}</span></p>}
+          <p className="flex justify-between">
+            <span>{tipAmount > 0 ? tipLabel(tip) : "Tip"}</span>
+            <span>
+              {tipAmount > 0 ? formatUSD(tipAmount) : "None"}{" "}
+              <Link href="/cart" className="ml-1 text-xs font-semibold text-brand-green hover:underline">Edit</Link>
+            </span>
+          </p>
           <p className="flex justify-between text-base font-bold"><span>Total</span><span>{formatUSD(total)}</span></p>
         </div>
       </aside>
