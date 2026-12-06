@@ -3,6 +3,7 @@ import Link from "next/link";
 import { departmentBySlug, departments, store, type DepartmentSlug } from "@/config/store";
 import { departmentCategories, getCategory, searchProducts } from "@/lib/catalog";
 import { ProductCard } from "@/components/store/ProductCard";
+import { ContactButton } from "@/components/ContactButton";
 
 type SearchParams = Promise<{ d?: string; c?: string; q?: string; page?: string }>;
 
@@ -36,60 +37,77 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const subcats = dept ? departmentCategories(dept) : [];
   const title = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : "All products";
 
+  const deptInfo = dept ? departmentBySlug[dept] : undefined;
+  const chip = (on: boolean) =>
+    `whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+      on ? "border-brand-navy bg-brand-navy text-white" : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+    }`;
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
-      <div className="flex flex-wrap gap-2">
-        <Link href={href({ q })} className={`rounded-full px-4 py-1.5 text-sm font-medium ${!dept ? "bg-brand-navy text-white" : "bg-slate-100 text-slate-700"}`}>
-          All
-        </Link>
-        {departments.map((d) => (
-          <Link
-            key={d.slug}
-            href={href({ d: d.slug, q })}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium ${dept === d.slug ? "bg-brand-navy text-white" : "bg-slate-100 text-slate-700"}`}
-          >
-            {d.name}
-          </Link>
-        ))}
+    <main>
+      <section className="bg-sand">
+        <div className="mx-auto max-w-6xl px-4 py-7 md:py-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand-green">{deptInfo ? "Department" : "Shop"}</p>
+          <h1 className="mt-1 font-display text-3xl font-semibold text-brand-navy md:text-4xl">
+            {title}
+            {q && <span className="font-sans text-xl font-normal text-slate-500"> · “{q}”</span>}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {deptInfo && !category ? `${deptInfo.tagline} · ` : ""}
+            {result.total.toLocaleString("en-US")} products
+          </p>
+        </div>
+      </section>
+
+      <div className="sticky top-[108px] z-30 border-b border-slate-100 bg-white/95 backdrop-blur md:top-[116px]">
+        <div className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
+          {subcats.length > 0 ? (
+            <>
+              <Link href={href({ d: dept, q })} className={chip(!category)}>All {deptInfo?.name}</Link>
+              {subcats.map((c) => (
+                <Link key={c.id} href={href({ d: dept, c: c.id, q })} className={chip(category === c.id)}>
+                  {c.name}
+                </Link>
+              ))}
+            </>
+          ) : (
+            <>
+              <Link href={href({ q })} className={chip(!dept)}>All</Link>
+              {departments.map((d) => (
+                <Link key={d.slug} href={href({ d: d.slug, q })} className={chip(dept === d.slug)}>
+                  {d.name}
+                </Link>
+              ))}
+            </>
+          )}
+        </div>
       </div>
 
-      {subcats.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {subcats.map((c) => (
-            <Link
-              key={c.id}
-              href={href({ d: dept, c: c.id, q })}
-              className={`rounded-full border px-3 py-1 text-xs font-medium ${category === c.id ? "border-brand-green bg-brand-green text-white" : "border-slate-300 text-slate-600"}`}
-            >
-              {c.name}
-            </Link>
-          ))}
-        </div>
-      )}
+      <div className="mx-auto max-w-6xl px-4 py-6">
+        {result.items.length ? (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-5 lg:grid-cols-4 xl:grid-cols-5">
+            {result.items.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}
+          </div>
+        ) : (
+          <div className="mx-auto max-w-md py-16 text-center">
+            <p className="font-display text-2xl font-semibold text-brand-navy">Nothing found</p>
+            <p className="mt-2 text-slate-600">Can’t find it? Message us on WhatsApp and we’ll source it for you.</p>
+            <ContactButton kind="whatsapp" label="Ask on WhatsApp" message={`Hi, I'm looking for: ${q ?? ""}`} className="mt-6 !rounded-full" />
+          </div>
+        )}
 
-      <h1 className="mt-8 text-2xl font-bold text-brand-navy">
-        {title}
-        {q && <span className="font-normal text-slate-500"> · “{q}”</span>}
-      </h1>
-      <p className="mt-1 text-sm text-slate-500">{result.total} products</p>
-
-      {result.items.length ? (
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-          {result.items.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
-      ) : (
-        <p className="mt-10 text-slate-600">
-          No products found. Can’t find it? Message us on WhatsApp and we’ll source it for you.
-        </p>
-      )}
-
-      {result.pages > 1 && (
-        <nav className="mt-10 flex items-center justify-center gap-4 text-sm" aria-label="Pagination">
-          {result.page > 1 && <Link className="font-semibold text-brand-green" href={href({ d: dept, c: category, q, page: result.page - 1 })}>← Previous</Link>}
-          <span className="text-slate-500">Page {result.page} of {result.pages}</span>
-          {result.page < result.pages && <Link className="font-semibold text-brand-green" href={href({ d: dept, c: category, q, page: result.page + 1 })}>Next →</Link>}
-        </nav>
-      )}
+        {result.pages > 1 && (
+          <nav className="mt-12 flex items-center justify-center gap-3 text-sm" aria-label="Pagination">
+            {result.page > 1 ? (
+              <Link className="rounded-full border border-slate-300 px-5 py-2.5 font-semibold text-brand-navy hover:border-brand-navy" href={href({ d: dept, c: category, q, page: result.page - 1 })}>← Previous</Link>
+            ) : <span className="w-[104px]" />}
+            <span className="px-2 text-slate-500">{result.page} / {result.pages}</span>
+            {result.page < result.pages ? (
+              <Link className="rounded-full bg-brand-navy px-5 py-2.5 font-semibold text-white hover:bg-brand-navy/90" href={href({ d: dept, c: category, q, page: result.page + 1 })}>Next →</Link>
+            ) : <span className="w-[88px]" />}
+          </nav>
+        )}
+      </div>
     </main>
   );
 }

@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { Tracking } from "@/components/Tracking";
 import { CartProvider } from "@/components/store/CartProvider";
 import { Header } from "@/components/store/Header";
 import { Footer } from "@/components/store/Footer";
+import { MobileNav } from "@/components/store/MobileNav";
+import { CartToast } from "@/components/store/CartToast";
 import { site } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
 
 const storeDescription =
   "Groceries, wine & spirits, pharmacy, flowers, cakes and experiences delivered to your villa, condo or resort in Los Cabos. Order online or on WhatsApp.";
@@ -33,12 +36,16 @@ export const viewport: Viewport = { themeColor: "#0F2341" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="antialiased">
         <CartProvider>
           <Header />
-          {children}
-          <Footer />
+          <div className="pb-safe">
+            {children}
+            <Footer />
+          </div>
+          <MobileNav />
+          <CartToast />
         </CartProvider>
         <Tracking />
       </body>

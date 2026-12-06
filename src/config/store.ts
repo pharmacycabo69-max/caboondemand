@@ -21,6 +21,7 @@ export type Department = {
   name: string;
   tagline: string;
   emoji: string;
+  image: string; // representative photo for department tiles
   // Source category ids (and all their descendants) that belong here.
   // "groceries" is the catch-all for anything not matched by another department.
   roots: number[];
@@ -28,11 +29,11 @@ export type Department = {
 
 // Order matters: a product goes to the first department that matches.
 export const departments: Department[] = [
-  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", roots: [258] },
-  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", roots: [139, 419, 283] },
-  { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", roots: [130, 80] },
-  { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", roots: [275, 414, 181, 192] },
-  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks, drinks and villa essentials", emoji: "🛒", roots: [] },
+  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", image: "/products/8744.webp", roots: [258] },
+  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/products/20310.webp", roots: [139, 419, 283] },
+  { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", image: "/products/21297.webp", roots: [130, 80] },
+  { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", image: "/products/17386.webp", roots: [275, 414, 181, 192] },
+  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks, drinks and villa essentials", emoji: "🛒", image: "/products/17599.webp", roots: [] },
 ];
 
 export const departmentBySlug = Object.fromEntries(departments.map((d) => [d.slug, d])) as Record<

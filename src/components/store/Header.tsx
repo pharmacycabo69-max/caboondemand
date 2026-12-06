@@ -1,61 +1,118 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { departments } from "@/config/store";
 import { site } from "@/config/site";
 import { useCart } from "./CartProvider";
+import { BagIcon, SearchIcon } from "./Icons";
+
+function DepartmentNav() {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const active = pathname === "/shop" ? params.get("d") : pathname === "/medical" ? "medical" : null;
+  const chip = (on: boolean) =>
+    `whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+      on ? "bg-brand-navy text-white" : "bg-sand text-slate-700 hover:bg-sand-dark"
+    }`;
+  return (
+    <nav aria-label="Departments" className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
+      {departments.map((d) => (
+        <Link key={d.slug} href={`/shop?d=${d.slug}`} className={chip(active === d.slug)}>
+          {d.name}
+        </Link>
+      ))}
+      <Link href="/medical" className={chip(active === "medical")}>
+        Doctor & IV
+      </Link>
+    </nav>
+  );
+}
+
+function SearchForm({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?: () => void }) {
+  const router = useRouter();
+  const [q, setQ] = useState("");
+  return (
+    <form
+      role="search"
+      className="relative w-full"
+      onSubmit={(e) => {
+        e.preventDefault();
+        router.push(`/shop?q=${encodeURIComponent(q.trim())}`);
+        onDone?.();
+      }}
+    >
+      <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <input
+        type="search"
+        value={q}
+        autoFocus={autoFocus}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search tequila, avocados, sunscreen…"
+        aria-label="Search products"
+        className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-brand-green focus:bg-white focus:ring-2 focus:ring-brand-green/20"
+      />
+    </form>
+  );
+}
 
 export function Header() {
   const { count, ready } = useCart();
-  const router = useRouter();
-  const [q, setQ] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <Link href="/" className="shrink-0 text-lg font-extrabold tracking-tight text-brand-navy">
-          {site.name}
+    <header className={`sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(15,35,65,0.08),0_8px_24px_-12px_rgba(15,35,65,0.15)]" : ""}`}>
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6">
+        <Link href="/" className="shrink-0 leading-none" aria-label={`${site.name} home`}>
+          <span className="font-display text-[22px] font-semibold tracking-tight text-brand-navy">
+            Cabo <span className="text-brand-green">On Demand</span>
+          </span>
         </Link>
-        <form
-          role="search"
-          className="flex-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            router.push(`/shop?q=${encodeURIComponent(q.trim())}`);
-          }}
-        >
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search tequila, avocados, sunscreen…"
-            aria-label="Search products"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand-green"
-          />
-        </form>
-        <Link
-          href="/cart"
-          className="relative shrink-0 rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white"
-          aria-label={`Cart, ${count} items`}
-        >
-          Cart
-          {ready && count > 0 && (
-            <span className="ml-2 rounded-full bg-brand-green px-2 py-0.5 text-xs">{count}</span>
-          )}
-        </Link>
-      </div>
-      <nav className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 pb-2 text-sm font-medium text-slate-600">
-        {departments.map((d) => (
-          <Link key={d.slug} href={`/shop?d=${d.slug}`} className="whitespace-nowrap hover:text-brand-green">
-            {d.name}
+        <div className="hidden flex-1 md:block">
+          <SearchForm />
+        </div>
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            className="rounded-full p-2.5 text-brand-navy hover:bg-slate-100 md:hidden"
+            aria-label="Search"
+            aria-expanded={searchOpen}
+          >
+            <SearchIcon />
+          </button>
+          <Link
+            href="/cart"
+            className="relative rounded-full p-2.5 text-brand-navy hover:bg-slate-100 md:flex md:items-center md:gap-2 md:bg-brand-navy md:px-4 md:text-white md:hover:bg-brand-navy/90"
+            aria-label={`Cart, ${count} items`}
+          >
+            <BagIcon />
+            <span className="hidden text-sm font-semibold md:inline">Cart</span>
+            {ready && count > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[11px] font-bold text-white md:static md:bg-white md:text-brand-navy">
+                {count}
+              </span>
+            )}
           </Link>
-        ))}
-        <Link href="/medical" className="whitespace-nowrap hover:text-brand-green">
-          Doctor & IV
-        </Link>
-      </nav>
+        </div>
+      </div>
+      {searchOpen && (
+        <div className="px-4 pb-3 md:hidden">
+          <SearchForm autoFocus onDone={() => setSearchOpen(false)} />
+        </div>
+      )}
+      <Suspense fallback={<div className="h-11" />}>
+        <DepartmentNav />
+      </Suspense>
     </header>
   );
 }

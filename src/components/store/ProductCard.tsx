@@ -4,54 +4,67 @@ import { formatUSD } from "@/lib/money";
 import { whatsappHref } from "@/lib/contact";
 import { AddToCartButton } from "./AddToCartButton";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const onSale = product.regularPrice > product.price;
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <Link href={`/product/${product.slug}`} className="block aspect-square bg-slate-50">
+    <div className="group flex flex-col">
+      <Link
+        href={`/product/${product.slug}`}
+        className="relative block aspect-square overflow-hidden rounded-2xl bg-sand/60 ring-1 ring-black/[0.04]"
+      >
         {product.image ? (
-          // Remote catalog images are served as-is (no Vercel image optimization quota).
+          // Catalog images are pre-sized WebP files; skip Vercel image optimization.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-contain p-3" />
+          <img
+            src={product.image}
+            alt={product.name}
+            loading={priority ? "eager" : "lazy"}
+            className="h-full w-full object-contain p-4 mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.04]"
+          />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-300">No image</div>
+          <div className="flex h-full items-center justify-center text-sm text-slate-400">No image</div>
+        )}
+        {onSale && (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-coral px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Sale</span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-3">
-        <Link href={`/product/${product.slug}`} className="line-clamp-2 text-sm font-medium text-slate-800 hover:underline">
-          {product.name}
-        </Link>
-        <div className="mt-auto flex items-baseline gap-2">
+      <div className="flex flex-1 flex-col gap-1.5 px-0.5 pt-2.5">
+        <div className="flex items-baseline gap-2">
           {product.price > 0 ? (
             <>
-              <span className="font-bold text-brand-navy">{formatUSD(product.price)}</span>
+              <span className="text-[15px] font-bold text-brand-navy">{formatUSD(product.price)}</span>
               {onSale && <span className="text-xs text-slate-400 line-through">{formatUSD(product.regularPrice)}</span>}
             </>
           ) : (
             <span className="text-sm font-semibold text-brand-navy">Price on request</span>
           )}
         </div>
-        {product.purchasable ? (
-          <AddToCartButton
-            item={{
-              id: product.id,
-              slug: product.slug,
-              name: product.name,
-              price: product.price,
-              image: product.image,
-              department: product.department,
-            }}
-          />
-        ) : (
-          <a
-            href={whatsappHref(`Hi, I'd like to book: ${product.name}`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full rounded-lg border border-brand-green px-3 py-2 text-center text-sm font-semibold text-brand-green hover:bg-brand-green hover:text-white"
-          >
-            Book on WhatsApp
-          </a>
-        )}
+        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-[2.5rem] text-[13px] leading-5 text-slate-600 hover:text-brand-navy">
+          {product.name}
+        </Link>
+        <div className="mt-auto pt-1">
+          {product.purchasable ? (
+            <AddToCartButton
+              item={{
+                id: product.id,
+                slug: product.slug,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                department: product.department,
+              }}
+            />
+          ) : (
+            <a
+              href={whatsappHref(`Hi, I'd like to book: ${product.name}`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-full items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-brand-navy hover:border-brand-navy"
+            >
+              Book on WhatsApp
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );
