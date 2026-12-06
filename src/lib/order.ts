@@ -42,9 +42,47 @@ export function validateOrder(lines: OrderLine[], customer: CustomerDetails, rul
 
 const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
+// ---- Tips ------------------------------------------------------------------
+export const TIP_PERCENTS = [10, 15, 20] as const;
+
+export type TipChoice = { kind: "none" } | { kind: "percent"; percent: number } | { kind: "custom"; cents: number };
+
+/** Tip amount in cents for a choice, computed on the product subtotal. */
+export function tipCents(choice: TipChoice | undefined, subtotal: number): number {
+  if (!choice) return 0;
+  if (choice.kind === "percent") return Math.round((subtotal * choice.percent) / 100);
+  if (choice.kind === "custom") return Number.isFinite(choice.cents) ? Math.max(0, Math.round(choice.cents)) : 0;
+  return 0;
+}
+
+/** Returns an error message, or null when the tip is acceptable. Custom tips are capped at the subtotal. */
+export function validateTip(choice: TipChoice | undefined, subtotal: number): string | null {
+  if (!choice || choice.kind === "none") return null;
+  if (choice.kind === "percent") {
+    return (TIP_PERCENTS as readonly number[]).includes(choice.percent) ? null : "Invalid tip option.";
+  }
+  if (choice.kind === "custom") {
+    if (!Number.isInteger(choice.cents) || choice.cents < 0) return "Invalid tip amount.";
+    if (choice.cents > subtotal) return "Tip can't be more than the order subtotal.";
+    return null;
+  }
+  return "Invalid tip option.";
+}
+
+export function tipLabel(choice: TipChoice | undefined): string {
+  if (!choice || choice.kind === "none") return "No tip";
+  return choice.kind === "percent" ? `Tip (${choice.percent}%)` : "Tip";
+}
+
 /** Plain-text order summary for WhatsApp. */
-export function whatsappOrderMessage(lines: OrderLine[], customer: CustomerDetails, deliveryFeeCents = 0): string {
+export function whatsappOrderMessage(
+  lines: OrderLine[],
+  customer: CustomerDetails,
+  deliveryFeeCents = 0,
+  tip: TipChoice = { kind: "none" },
+): string {
   const subtotal = subtotalOf(lines);
+  const tipAmount = tipCents(tip, subtotal);
   const out = [
     "Hi! I'd like to place this order:",
     "",
@@ -52,7 +90,9 @@ export function whatsappOrderMessage(lines: OrderLine[], customer: CustomerDetai
     "",
     `Subtotal: ${usd(subtotal)}`,
   ];
-  if (deliveryFeeCents > 0) out.push(`Delivery: ${usd(deliveryFeeCents)}`, `Total: ${usd(subtotal + deliveryFeeCents)}`);
+  if (deliveryFeeCents > 0) out.push(`Delivery: ${usd(deliveryFeeCents)}`);
+  if (tipAmount > 0) out.push(`${tipLabel(tip)}: ${usd(tipAmount)}`);
+  if (deliveryFeeCents > 0 || tipAmount > 0) out.push(`Total: ${usd(subtotal + deliveryFeeCents + tipAmount)}`);
   out.push("", `Name: ${customer.name}`, `Phone: ${customer.phone}`, `Deliver to: ${customer.address}`);
   if (customer.deliveryTime) out.push(`When: ${customer.deliveryTime}`);
   if (customer.notes) out.push(`Notes: ${customer.notes}`);

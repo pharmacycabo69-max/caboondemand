@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getProductById } from "@/lib/catalog";
 import { store } from "@/config/store";
 import { site } from "@/config/site";
-import { validateOrder, type CustomerDetails, type OrderLine } from "@/lib/order";
+import { subtotalOf, tipCents, validateOrder, validateTip, type CustomerDetails, type OrderLine, type TipChoice } from "@/lib/order";
 
 // Creates a Stripe Checkout Session. Prices always come from the server-side
 // catalog, never from the browser. Uses Stripe's REST API directly (no SDK).
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ errors: ["Card payment is in test mode only."] }, { status: 503 });
   }
 
-  let body: { items?: { id: number; qty: number }[]; customer?: CustomerDetails };
+  let body: { items?: { id: number; qty: number }[]; customer?: CustomerDetails; tip?: TipChoice };
   try {
     body = await req.json();
   } catch {
@@ -48,6 +48,12 @@ export async function POST(req: Request) {
   };
 
   const errors = validateOrder(lines, customer, store);
+  // Tip is re-computed on the server-side subtotal; the browser's amount is never trusted.
+  const subtotal = subtotalOf(lines);
+  const tip: TipChoice = body.tip ?? { kind: "none" };
+  const tipError = validateTip(tip, subtotal);
+  if (tipError) errors.push(tipError);
+  const tipAmount = tipError ? 0 : tipCents(tip, subtotal);
   if (errors.length) return NextResponse.json({ errors }, { status: 400 });
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin || site.url;
@@ -75,7 +81,15 @@ export async function POST(req: Request) {
     form.set(`line_items[${i}][price_data][unit_amount]`, String(store.deliveryFeeCents));
     form.set(`line_items[${i}][price_data][product_data][name]`, "Delivery");
   }
+  if (tipAmount > 0) {
+    const i = lines.length + (store.deliveryFeeCents > 0 ? 1 : 0);
+    form.set(`line_items[${i}][quantity]`, "1");
+    form.set(`line_items[${i}][price_data][currency]`, store.currency);
+    form.set(`line_items[${i}][price_data][unit_amount]`, String(tipAmount));
+    form.set(`line_items[${i}][price_data][product_data][name]`, "Tip for the delivery team");
+  }
   const meta: Record<string, string | undefined> = {
+    tip_cents: tipAmount > 0 ? String(tipAmount) : undefined,
     customer_name: customer.name,
     customer_phone: customer.phone,
     delivery_address: customer.address,
