@@ -60,41 +60,44 @@ export default function CheckoutPage() {
     return (
       <main className="mx-auto max-w-4xl px-4 py-16 text-center">
         <h1 className="text-2xl font-bold text-brand-navy">Your cart is empty</h1>
-        <Link href="/shop" className="mt-6 inline-block rounded-xl bg-brand-green px-6 py-3 font-semibold text-white">Start shopping</Link>
+        <Link href="/shop" className="mt-6 inline-flex h-14 items-center rounded-full bg-brand-navy px-8 font-semibold text-white">Start shopping</Link>
       </main>
     );
   }
 
-  const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand-green";
+  const input =
+    "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base outline-none transition focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 md:text-sm";
+  const label = "block text-sm font-medium text-slate-700";
 
   return (
-    <main className="mx-auto grid max-w-5xl gap-10 px-4 py-10 md:grid-cols-[1.4fr_1fr]">
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
-        <h1 className="text-2xl font-bold text-brand-navy">Delivery details</h1>
-        <label className="block text-sm font-medium">Full name<input className={input} value={form.name} onChange={set("name")} autoComplete="name" required /></label>
-        <label className="block text-sm font-medium">WhatsApp / phone<input className={input} value={form.phone} onChange={set("phone")} autoComplete="tel" inputMode="tel" required /></label>
-        <label className="block text-sm font-medium">Email (for your receipt, optional)<input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
-        <label className="block text-sm font-medium">Villa, hotel or address<textarea className={input} rows={2} value={form.address} onChange={set("address")} placeholder="Villa name, unit, area (e.g. Pedregal, Cabo San Lucas)" required /></label>
-        <label className="block text-sm font-medium">Preferred delivery time (optional)<input className={input} value={form.deliveryTime} onChange={set("deliveryTime")} placeholder="ASAP, or e.g. Saturday 4 PM" /></label>
-        <label className="block text-sm font-medium">Notes (optional)<textarea className={input} rows={2} value={form.notes} onChange={set("notes")} placeholder="Gate code, substitutions, cold delivery…" /></label>
+    <main className="mx-auto grid max-w-5xl gap-6 px-4 py-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:py-10">
+      <form className="order-2 space-y-4 md:order-1" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
+        <h1 className="font-display text-3xl font-semibold text-brand-navy">Delivery details</h1>
+        <p className="-mt-2 text-sm text-slate-500">We’ll confirm your delivery time on WhatsApp.</p>
+        <label className={label}>Full name<input className={input} value={form.name} onChange={set("name")} autoComplete="name" required /></label>
+        <label className={label}>WhatsApp / phone<input className={input} value={form.phone} onChange={set("phone")} autoComplete="tel" inputMode="tel" required /></label>
+        <label className={label}>Email (for your receipt, optional)<input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
+        <label className={label}>Villa, hotel or address<textarea className={input} rows={2} value={form.address} onChange={set("address")} placeholder="Villa name, unit, area (e.g. Pedregal, Cabo San Lucas)" required /></label>
+        <label className={label}>Preferred delivery time (optional)<input className={input} value={form.deliveryTime} onChange={set("deliveryTime")} placeholder="ASAP, or e.g. Saturday 4 PM" /></label>
+        <label className={label}>Notes (optional)<textarea className={input} rows={2} value={form.notes} onChange={set("notes")} placeholder="Gate code, substitutions, cold delivery…" /></label>
         {alcohol && (
-          <label className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-            <input type="checkbox" checked={!!form.ageConfirmed} onChange={set("ageConfirmed")} className="mt-1" />
+          <label className="flex items-start gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+            <input type="checkbox" checked={!!form.ageConfirmed} onChange={set("ageConfirmed")} className="mt-0.5 h-5 w-5 accent-brand-green" />
             I am {store.alcoholMinAge} or older and will show a valid government ID when the alcohol is delivered.
           </label>
         )}
 
         {errors.length > 0 && (
-          <ul role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <ul role="alert" className="space-y-1 rounded-2xl bg-red-50 p-4 text-sm text-red-700">
             {errors.map((e) => <li key={e}>{e}</li>)}
           </ul>
         )}
 
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <button type="submit" disabled={busy} className="flex-1 rounded-xl bg-brand-navy px-6 py-3.5 font-semibold text-white disabled:opacity-60">
+        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <button type="submit" disabled={busy} className="h-14 flex-1 rounded-full bg-brand-navy px-6 font-semibold text-white shadow-lg shadow-brand-navy/20 transition hover:bg-brand-navy/90 disabled:opacity-60">
             {busy ? "Redirecting…" : `Pay ${formatUSD(total)} by card`}
           </button>
-          <button type="button" onClick={orderOnWhatsApp} className="flex-1 rounded-xl bg-brand-green px-6 py-3.5 font-semibold text-white">
+          <button type="button" onClick={orderOnWhatsApp} className="h-14 flex-1 rounded-full bg-brand-green px-6 font-semibold text-white transition hover:bg-brand-green-dark">
             Order on WhatsApp
           </button>
         </div>
@@ -103,17 +106,17 @@ export default function CheckoutPage() {
         </p>
       </form>
 
-      <aside className="h-fit rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-semibold text-brand-navy">Order summary</h2>
+      <aside className="order-1 h-fit rounded-3xl bg-sand p-5 md:sticky md:top-32 md:order-2 md:p-6">
+        <h2 className="font-display text-xl font-semibold text-brand-navy">Order summary</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {items.map((i) => (
             <li key={i.id} className="flex justify-between gap-3">
-              <span>{i.qty} × {i.name}</span>
+              <span className="text-slate-700">{i.qty} × {i.name}</span>
               <span className="shrink-0">{formatUSD(i.price * i.qty)}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-4 space-y-1 border-t border-slate-200 pt-4 text-sm">
+        <div className="mt-4 space-y-1 border-t border-black/10 pt-4 text-sm">
           <p className="flex justify-between"><span>Subtotal</span><span>{formatUSD(subtotal)}</span></p>
           {store.deliveryFeeCents > 0 && <p className="flex justify-between"><span>Delivery</span><span>{formatUSD(store.deliveryFeeCents)}</span></p>}
           <p className="flex justify-between text-base font-bold"><span>Total</span><span>{formatUSD(total)}</span></p>

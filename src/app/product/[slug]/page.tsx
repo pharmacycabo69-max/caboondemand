@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { departmentBySlug, store } from "@/config/store";
 import { site } from "@/config/site";
-import { getCategory, getProduct } from "@/lib/catalog";
+import { getCategory, getProduct, searchProducts } from "@/lib/catalog";
 import { formatUSD } from "@/lib/money";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
 import { ContactButton } from "@/components/ContactButton";
+import { Shelf } from "@/components/store/Shelf";
+import { ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
 
 type Params = Promise<{ slug: string }>;
 
@@ -45,61 +47,93 @@ export default async function ProductPage({ params }: { params: Params }) {
         : undefined,
   };
 
-  return (
-    <main className="mx-auto max-w-6xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav className="text-sm text-slate-500">
-        <Link href="/shop" className="hover:underline">Shop</Link> ›{" "}
-        <Link href={`/shop?d=${dept.slug}`} className="hover:underline">{dept.name}</Link>
-        {category && (
-          <>
-            {" "}› <Link href={`/shop?d=${dept.slug}&c=${category.id}`} className="hover:underline">{category.name}</Link>
-          </>
-        )}
-      </nav>
+  const item = { id: product.id, slug: product.slug, name: product.name, price: product.price, image: product.image, department: product.department };
+  const related = searchProducts({ dept: product.department, category: category?.id, pageSize: 6 }).items.filter((p) => p.id !== product.id).slice(0, 5);
 
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-          {product.image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.image} alt={product.name} className="h-full w-full object-contain p-6" />
+  return (
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div className="mx-auto max-w-6xl px-4 pt-4 md:pt-8">
+        <nav className="no-scrollbar flex gap-1.5 overflow-x-auto whitespace-nowrap text-xs text-slate-500" aria-label="Breadcrumb">
+          <Link href="/shop" className="hover:text-brand-navy">Shop</Link>
+          <span>/</span>
+          <Link href={`/shop?d=${dept.slug}`} className="hover:text-brand-navy">{dept.name}</Link>
+          {category && (
+            <>
+              <span>/</span>
+              <Link href={`/shop?d=${dept.slug}&c=${category.id}`} className="hover:text-brand-navy">{category.name}</Link>
+            </>
           )}
-        </div>
-        <div>
-          <h1 className="text-3xl font-bold text-brand-navy">{product.name}</h1>
-          <p className="mt-4 text-2xl font-bold text-brand-navy">
-            {product.price > 0 ? formatUSD(product.price) : "Price on request"}
+        </nav>
+
+        <div className="mt-4 grid gap-6 md:mt-6 md:grid-cols-2 md:gap-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-square bg-sand/70 ring-1 ring-black/[0.04]">
+            {product.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={product.image} alt={product.name} className="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
+            )}
             {product.regularPrice > product.price && (
-              <span className="ml-3 text-base font-normal text-slate-400 line-through">{formatUSD(product.regularPrice)}</span>
+              <span className="absolute left-4 top-4 rounded-full bg-coral px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Sale</span>
             )}
-          </p>
-          {product.description && <p className="mt-4 text-slate-700">{product.description}</p>}
-          {isAlcohol && (
-            <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-              Alcohol is sold only to adults {store.alcoholMinAge}+. A valid government ID is required at delivery.
-            </p>
-          )}
-          <div className="mt-6 flex flex-col gap-3 sm:max-w-sm">
-            {product.purchasable ? (
-              <AddToCartButton
-                size="lg"
-                item={{ id: product.id, slug: product.slug, name: product.name, price: product.price, image: product.image, department: product.department }}
-              />
-            ) : (
-              !product.inStock && <p className="font-semibold text-slate-500">Currently unavailable</p>
-            )}
-            <ContactButton
-              kind="whatsapp"
-              label={product.purchasable ? "Ask on WhatsApp" : "Book on WhatsApp"}
-              message={`Hi, I'm interested in: ${product.name}`}
-              variant="card"
-            />
           </div>
-          <ul className="mt-8 space-y-1 text-sm text-slate-600">
-            <li>Delivery in {store.deliveryTime} · {store.hours}</li>
-            <li>Minimum order {formatUSD(store.minimumOrderCents)}</li>
-            <li>{store.zones.join(" · ")}</li>
-          </ul>
+          <div className="md:py-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-green">{category?.name ?? dept.name}</p>
+            <h1 className="mt-2 font-display text-[28px] font-semibold leading-tight text-brand-navy md:text-4xl">{product.name}</h1>
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="text-3xl font-bold text-brand-navy">{product.price > 0 ? formatUSD(product.price) : "Price on request"}</span>
+              {product.regularPrice > product.price && (
+                <span className="text-lg text-slate-400 line-through">{formatUSD(product.regularPrice)}</span>
+              )}
+            </p>
+            {product.description && <p className="mt-5 leading-relaxed text-slate-600">{product.description}</p>}
+            {isAlcohol && (
+              <p className="mt-5 flex gap-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+                <span aria-hidden>🪪</span>
+                Alcohol is sold only to adults {store.alcoholMinAge}+. A valid government ID is required at delivery.
+              </p>
+            )}
+
+            {/* Desktop actions (mobile uses the sticky bar below) */}
+            <div className="mt-7 hidden max-w-sm flex-col gap-3 md:flex">
+              {product.purchasable ? <AddToCartButton size="lg" item={item} /> : !product.inStock && <p className="font-semibold text-slate-500">Currently unavailable</p>}
+              <ContactButton
+                kind="whatsapp"
+                label={product.purchasable ? "Ask on WhatsApp" : "Book on WhatsApp"}
+                message={`Hi, I'm interested in: ${product.name}`}
+                variant="card"
+                className="h-14 !rounded-full"
+              />
+            </div>
+
+            <ul className="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600">
+              <li className="flex items-center gap-3 p-4"><ClockIcon className="h-5 w-5 text-brand-green" />Delivery in {store.deliveryTime} · {store.hours}</li>
+              <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 text-brand-green" />{store.zones.join(" · ")}</li>
+              <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 text-brand-green" />Minimum order {formatUSD(store.minimumOrderCents)} · secure checkout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <div className="mt-6">
+          <Shelf title="You may also like" href={`/shop?d=${dept.slug}${category ? `&c=${category.id}` : ""}`} products={related} />
+        </div>
+      )}
+
+      {/* Mobile sticky action bar */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 shrink-0">
+            <p className="text-lg font-bold leading-none text-brand-navy">{product.price > 0 ? formatUSD(product.price) : "On request"}</p>
+            <p className="mt-1 text-[11px] text-slate-500">{store.deliveryTime} delivery</p>
+          </div>
+          <div className="flex-1">
+            {product.purchasable ? (
+              <AddToCartButton size="lg" item={item} />
+            ) : (
+              <ContactButton kind="whatsapp" label="Book on WhatsApp" message={`Hi, I'd like to book: ${product.name}`} className="h-14 w-full !rounded-full" />
+            )}
+          </div>
         </div>
       </div>
     </main>

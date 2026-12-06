@@ -18,6 +18,8 @@ type CartContextValue = {
   count: number;
   subtotal: number;
   ready: boolean;
+  lastAdded: { name: string; at: number } | null;
+  dismissToast: () => void;
   add: (item: Omit<CartItem, "qty">, qty?: number) => void;
   setQty: (id: number, qty: number) => void;
   remove: (id: number) => void;
@@ -31,6 +33,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [lastAdded, setLastAdded] = useState<{ name: string; at: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -48,6 +51,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, ready]);
 
   const add = useCallback((item: Omit<CartItem, "qty">, qty = 1) => {
+    setLastAdded({ name: item.name, at: Date.now() });
     setItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
       if (existing) {
@@ -65,11 +69,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const remove = useCallback((id: number) => setItems((prev) => prev.filter((i) => i.id !== id)), []);
   const clear = useCallback(() => setItems([]), []);
+  const dismissToast = useCallback(() => setLastAdded(null), []);
 
   const value = useMemo(
     () => ({
       items,
       ready,
+      lastAdded,
+      dismissToast,
       count: items.reduce((n, i) => n + i.qty, 0),
       subtotal: items.reduce((n, i) => n + i.qty * i.price, 0),
       add,
@@ -77,7 +84,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       remove,
       clear,
     }),
-    [items, ready, add, setQty, remove, clear],
+    [items, ready, lastAdded, dismissToast, add, setQty, remove, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
