@@ -1,0 +1,2425 @@
+{
+ "generatedAt": "2026-12-06T00:00:00Z",
+ "source": "fixture",
+ "categories": [
+  {
+   "id": 437,
+   "name": "Accessories",
+   "slug": "accessories",
+   "parent": 0,
+   "count": 43
+  },
+  {
+   "id": 130,
+   "name": "Alcohol",
+   "slug": "alcohol",
+   "parent": 0,
+   "count": 1635
+  },
+  {
+   "id": 351,
+   "name": "Anniversary",
+   "slug": "anniversary-shop-by-occasion",
+   "parent": 338,
+   "count": 101
+  },
+  {
+   "id": 240,
+   "name": "Arrival Bundles",
+   "slug": "arrival-bundles",
+   "parent": 239,
+   "count": 8
+  },
+  {
+   "id": 414,
+   "name": "Baby",
+   "slug": "baby",
+   "parent": 0,
+   "count": 6
+  },
+  {
+   "id": 181,
+   "name": "Baby & Kids",
+   "slug": "baby-kids-2",
+   "parent": 0,
+   "count": 66
+  },
+  {
+   "id": 206,
+   "name": "Baby Food & Infant Care",
+   "slug": "baby-food-infant-care-baby-kids-2-9",
+   "parent": 181,
+   "count": 66
+  },
+  {
+   "id": 388,
+   "name": "Baby Showers & Gender Reveals",
+   "slug": "cabo-balloons-baby-showers-gender-reveals",
+   "parent": 383,
+   "count": 2
+  },
+  {
+   "id": 214,
+   "name": "Bakery",
+   "slug": "bakery",
+   "parent": 0,
+   "count": 102
+  },
+  {
+   "id": 406,
+   "name": "Bakery",
+   "slug": "bakery-groceries",
+   "parent": 79,
+   "count": 2
+  },
+  {
+   "id": 93,
+   "name": "Bakery & Bread",
+   "slug": "bakery-bread",
+   "parent": 79,
+   "count": 5
+  },
+  {
+   "id": 417,
+   "name": "Bakery & Desserts",
+   "slug": "bakery-desserts",
+   "parent": 0,
+   "count": 4
+  },
+  {
+   "id": 392,
+   "name": "Balloon Bouquets",
+   "slug": "cabo-balloons-balloon-bouquets",
+   "parent": 391,
+   "count": 71
+  },
+  {
+   "id": 168,
+   "name": "Balloons",
+   "slug": "balloons",
+   "parent": 139,
+   "count": 167
+  },
+  {
+   "id": 398,
+   "name": "Balloons & Gift Sets",
+   "slug": "cabo-balloons-balloons-gift-sets",
+   "parent": 391,
+   "count": 21
+  },
+  {
+   "id": 438,
+   "name": "Beach & Pool",
+   "slug": "beach-pool",
+   "parent": 179,
+   "count": 9
+  },
+  {
+   "id": 131,
+   "name": "Beer",
+   "slug": "beer-alcohol",
+   "parent": 130,
+   "count": 73
+  },
+  {
+   "id": 152,
+   "name": "Beverages",
+   "slug": "beverages",
+   "parent": 0,
+   "count": 388
+  },
+  {
+   "id": 96,
+   "name": "Beverages (Non-Alcoholic)",
+   "slug": "beverages-non-alcoholic",
+   "parent": 79,
+   "count": 65
+  },
+  {
+   "id": 384,
+   "name": "Birthday Balloons",
+   "slug": "cabo-balloons-birthday-balloons",
+   "parent": 383,
+   "count": 89
+  },
+  {
+   "id": 339,
+   "name": "Birthday Flowers",
+   "slug": "birthday-flowers",
+   "parent": 338,
+   "count": 113
+  },
+  {
+   "id": 357,
+   "name": "Bouquets",
+   "slug": "bouquets",
+   "parent": 346,
+   "count": 78
+  },
+  {
+   "id": 110,
+   "name": "Brandy & Cognac",
+   "slug": "brandy-cognac",
+   "parent": 80,
+   "count": 12
+  },
+  {
+   "id": 410,
+   "name": "Breakfast & Cereal",
+   "slug": "breakfast-cereal",
+   "parent": 0,
+   "count": 7
+  },
+  {
+   "id": 385,
+   "name": "Bridal Showers & Bachelorette",
+   "slug": "cabo-balloons-bridal-showers-bachelorette",
+   "parent": 383,
+   "count": 16
+  },
+  {
+   "id": 395,
+   "name": "Bubble & Personalized Balloons",
+   "slug": "cabo-balloons-bubble-personalized-balloons",
+   "parent": 391,
+   "count": 37
+  },
+  {
+   "id": 239,
+   "name": "Bundles",
+   "slug": "bundles",
+   "parent": 0,
+   "count": 8
+  },
+  {
+   "id": 415,
+   "name": "Candy & Chocolate",
+   "slug": "candy-chocolate",
+   "parent": 216,
+   "count": 7
+  },
+  {
+   "id": 218,
+   "name": "Candy & Gum",
+   "slug": "candy-gum",
+   "parent": 216,
+   "count": 122
+  },
+  {
+   "id": 222,
+   "name": "Candy & Gum",
+   "slug": "candy-gum-snacks-pantry",
+   "parent": 216,
+   "count": 1
+  },
+  {
+   "id": 428,
+   "name": "Canned Goods",
+   "slug": "canned-goods",
+   "parent": 216,
+   "count": 2
+  },
+  {
+   "id": 271,
+   "name": "Celebration Cakes",
+   "slug": "celebration-cakes",
+   "parent": 139,
+   "count": 139
+  },
+  {
+   "id": 297,
+   "name": "Cereal & Breakfast",
+   "slug": "cereal-breakfast",
+   "parent": 216,
+   "count": 73
+  },
+  {
+   "id": 403,
+   "name": "Champagne & Sparkling",
+   "slug": "champagne-sparkling",
+   "parent": 130,
+   "count": 3
+  },
+  {
+   "id": 137,
+   "name": "Champagne & Sparkling Wine",
+   "slug": "champagne-sparkling-wine",
+   "parent": 130,
+   "count": 49
+  },
+  {
+   "id": 254,
+   "name": "Chicken Fish & Deli",
+   "slug": "chicken-fish-deli",
+   "parent": 252,
+   "count": 56
+  },
+  {
+   "id": 299,
+   "name": "Chips & Dips",
+   "slug": "chips-dips",
+   "parent": 216,
+   "count": 87
+  },
+  {
+   "id": 114,
+   "name": "Cigarettes & Vapes",
+   "slug": "cigarettes-vapes",
+   "parent": 0,
+   "count": 5
+  },
+  {
+   "id": 408,
+   "name": "Cleaning",
+   "slug": "cleaning",
+   "parent": 407,
+   "count": 4
+  },
+  {
+   "id": 224,
+   "name": "Coffee & Tea",
+   "slug": "coffee-tea",
+   "parent": 152,
+   "count": 145
+  },
+  {
+   "id": 173,
+   "name": "Condiments",
+   "slug": "condiments",
+   "parent": 172,
+   "count": 144
+  },
+  {
+   "id": 217,
+   "name": "Cookies",
+   "slug": "cookies",
+   "parent": 216,
+   "count": 71
+  },
+  {
+   "id": 221,
+   "name": "Cookies",
+   "slug": "cookies-snacks-pantry",
+   "parent": 216,
+   "count": 1
+  },
+  {
+   "id": 421,
+   "name": "Cookies & Crackers",
+   "slug": "cookies-crackers",
+   "parent": 216,
+   "count": 4
+  },
+  {
+   "id": 236,
+   "name": "Crackers & Pretzels",
+   "slug": "crackers-pretzels",
+   "parent": 216,
+   "count": 46
+  },
+  {
+   "id": 184,
+   "name": "Dairy",
+   "slug": "dairy",
+   "parent": 183,
+   "count": 123
+  },
+  {
+   "id": 431,
+   "name": "Dairy",
+   "slug": "dairy-2",
+   "parent": 0,
+   "count": 20
+  },
+  {
+   "id": 183,
+   "name": "Dairy & Eggs",
+   "slug": "dairy-eggs-2",
+   "parent": 0,
+   "count": 147
+  },
+  {
+   "id": 91,
+   "name": "Dairy & Eggs",
+   "slug": "dairy-eggs",
+   "parent": 79,
+   "count": 17
+  },
+  {
+   "id": 374,
+   "name": "Daisies",
+   "slug": "daisies",
+   "parent": 346,
+   "count": 15
+  },
+  {
+   "id": 422,
+   "name": "Energy Drinks",
+   "slug": "energy-drinks",
+   "parent": 152,
+   "count": 2
+  },
+  {
+   "id": 258,
+   "name": "Experiences",
+   "slug": "experiences",
+   "parent": 0,
+   "count": 16
+  },
+  {
+   "id": 348,
+   "name": "Flower Arrangements",
+   "slug": "flower-arrangements",
+   "parent": 346,
+   "count": 69
+  },
+  {
+   "id": 371,
+   "name": "Flower Baskets",
+   "slug": "flower-baskets",
+   "parent": 346,
+   "count": 29
+  },
+  {
+   "id": 373,
+   "name": "Flower Boxes",
+   "slug": "flower-boxes",
+   "parent": 346,
+   "count": 24
+  },
+  {
+   "id": 273,
+   "name": "Flowers",
+   "slug": "flowers",
+   "parent": 139,
+   "count": 267
+  },
+  {
+   "id": 302,
+   "name": "Fresh Fruits",
+   "slug": "fresh-fruits-produce",
+   "parent": 195,
+   "count": 2
+  },
+  {
+   "id": 429,
+   "name": "Fresh Fruits",
+   "slug": "fresh-fruits-2",
+   "parent": 0,
+   "count": 9
+  },
+  {
+   "id": 89,
+   "name": "Fresh Fruits",
+   "slug": "fresh-fruits",
+   "parent": 79,
+   "count": 18
+  },
+  {
+   "id": 196,
+   "name": "Fresh Vegetables",
+   "slug": "fresh-vegetables",
+   "parent": 195,
+   "count": 40
+  },
+  {
+   "id": 430,
+   "name": "Fresh Vegetables",
+   "slug": "fresh-vegetables-2",
+   "parent": 0,
+   "count": 26
+  },
+  {
+   "id": 97,
+   "name": "Frozen",
+   "slug": "frozen",
+   "parent": 79,
+   "count": 2
+  },
+  {
+   "id": 260,
+   "name": "Frozen Foods",
+   "slug": "frozen-foods",
+   "parent": 0,
+   "count": 6
+  },
+  {
+   "id": 378,
+   "name": "Fruit Baskets",
+   "slug": "fruit-baskets",
+   "parent": 346,
+   "count": 4
+  },
+  {
+   "id": 364,
+   "name": "Gerbera Daisies",
+   "slug": "gerbera-daisies",
+   "parent": 346,
+   "count": 33
+  },
+  {
+   "id": 369,
+   "name": "Get Well Soon",
+   "slug": "get-well-soon",
+   "parent": 338,
+   "count": 16
+  },
+  {
+   "id": 155,
+   "name": "Gifts",
+   "slug": "gifts",
+   "parent": 139,
+   "count": 27
+  },
+  {
+   "id": 139,
+   "name": "Gifts & Celebrations",
+   "slug": "gifts-celebrations",
+   "parent": 0,
+   "count": 613
+  },
+  {
+   "id": 372,
+   "name": "Gifts & Keepsakes",
+   "slug": "gifts-keepsakes",
+   "parent": 346,
+   "count": 7
+  },
+  {
+   "id": 366,
+   "name": "Gifts for Him",
+   "slug": "gifts-for-him",
+   "parent": 338,
+   "count": 23
+  },
+  {
+   "id": 142,
+   "name": "Gin",
+   "slug": "gin-alcohol",
+   "parent": 130,
+   "count": 30
+  },
+  {
+   "id": 389,
+   "name": "Graduation",
+   "slug": "cabo-balloons-graduation",
+   "parent": 383,
+   "count": 1
+  },
+  {
+   "id": 79,
+   "name": "Groceries",
+   "slug": "groceries",
+   "parent": 0,
+   "count": 868
+  },
+  {
+   "id": 144,
+   "name": "Hard Seltzer",
+   "slug": "hard-seltzer",
+   "parent": 130,
+   "count": 24
+  },
+  {
+   "id": 275,
+   "name": "Health & Personal Care",
+   "slug": "health-personal-care",
+   "parent": 0,
+   "count": 1324
+  },
+  {
+   "id": 412,
+   "name": "Home & Kitchen",
+   "slug": "home-kitchen",
+   "parent": 0,
+   "count": 3
+  },
+  {
+   "id": 283,
+   "name": "Home & Party Supplies",
+   "slug": "home-party-supplies",
+   "parent": 0,
+   "count": 10
+  },
+  {
+   "id": 127,
+   "name": "Home & Personal Care",
+   "slug": "home-personal-care",
+   "parent": 0,
+   "count": 449
+  },
+  {
+   "id": 293,
+   "name": "Home-Cooked Mexican Favorites",
+   "slug": "home-cooked-mexican-favorites",
+   "parent": 292,
+   "count": 17
+  },
+  {
+   "id": 295,
+   "name": "Home-Cooked Mexican Favorites",
+   "slug": "home-cooked-mexican-favorites-prepared-foods",
+   "parent": 292,
+   "count": 1
+  },
+  {
+   "id": 407,
+   "name": "Household",
+   "slug": "household",
+   "parent": 0,
+   "count": 4
+  },
+  {
+   "id": 99,
+   "name": "Household & Cleaning",
+   "slug": "household-cleaning",
+   "parent": 79,
+   "count": 172
+  },
+  {
+   "id": 128,
+   "name": "Household & Personal",
+   "slug": "household-personal",
+   "parent": 127,
+   "count": 372
+  },
+  {
+   "id": 353,
+   "name": "I’m Sorry",
+   "slug": "im-sorry-shop-by-occasion",
+   "parent": 338,
+   "count": 9
+  },
+  {
+   "id": 284,
+   "name": "Ice & Plastics",
+   "slug": "ice-plastics",
+   "parent": 283,
+   "count": 9
+  },
+  {
+   "id": 261,
+   "name": "Ice Cream & Desserts",
+   "slug": "ice-cream-desserts",
+   "parent": 260,
+   "count": 6
+  },
+  {
+   "id": 229,
+   "name": "Juice",
+   "slug": "juice",
+   "parent": 152,
+   "count": 58
+  },
+  {
+   "id": 420,
+   "name": "Juices",
+   "slug": "juices",
+   "parent": 152,
+   "count": 1
+  },
+  {
+   "id": 355,
+   "name": "Just Because",
+   "slug": "just-because",
+   "parent": 338,
+   "count": 24
+  },
+  {
+   "id": 231,
+   "name": "Kombucha",
+   "slug": "kombucha",
+   "parent": 152,
+   "count": 10
+  },
+  {
+   "id": 396,
+   "name": "Latex Balloons",
+   "slug": "cabo-balloons-latex-balloons",
+   "parent": 391,
+   "count": 12
+  },
+  {
+   "id": 394,
+   "name": "Letter Balloons",
+   "slug": "cabo-balloons-letter-balloons",
+   "parent": 391,
+   "count": 35
+  },
+  {
+   "id": 361,
+   "name": "Lilies",
+   "slug": "lilies",
+   "parent": 346,
+   "count": 58
+  },
+  {
+   "id": 435,
+   "name": "Liqueurs",
+   "slug": "liqueurs",
+   "parent": 130,
+   "count": 42
+  },
+  {
+   "id": 336,
+   "name": "Live Entertainment",
+   "slug": "live-entertainment",
+   "parent": 258,
+   "count": 4
+  },
+  {
+   "id": 387,
+   "name": "Love & Anniversaries",
+   "slug": "cabo-balloons-love-anniversaries",
+   "parent": 383,
+   "count": 34
+  },
+  {
+   "id": 350,
+   "name": "Love & Romance",
+   "slug": "love-romance",
+   "parent": 338,
+   "count": 130
+  },
+  {
+   "id": 252,
+   "name": "Meat & Seafood",
+   "slug": "meat-seafood-2",
+   "parent": 0,
+   "count": 56
+  },
+  {
+   "id": 253,
+   "name": "Meats",
+   "slug": "meats",
+   "parent": 252,
+   "count": 55
+  },
+  {
+   "id": 250,
+   "name": "Milk & Plant-Based Milk",
+   "slug": "milk-plant-based-milk",
+   "parent": 183,
+   "count": 47
+  },
+  {
+   "id": 375,
+   "name": "Mixed Flowers",
+   "slug": "mixed-flowers",
+   "parent": 346,
+   "count": 25
+  },
+  {
+   "id": 153,
+   "name": "Mixers",
+   "slug": "mixers",
+   "parent": 152,
+   "count": 18
+  },
+  {
+   "id": 354,
+   "name": "New Baby",
+   "slug": "new-baby",
+   "parent": 338,
+   "count": 58
+  },
+  {
+   "id": 393,
+   "name": "Number Balloons",
+   "slug": "cabo-balloons-number-balloons",
+   "parent": 391,
+   "count": 47
+  },
+  {
+   "id": 306,
+   "name": "Nuts & Trail Mix",
+   "slug": "nuts-trail-mix",
+   "parent": 216,
+   "count": 88
+  },
+  {
+   "id": 174,
+   "name": "Oils & Sauces",
+   "slug": "oils-sauces",
+   "parent": 172,
+   "count": 91
+  },
+  {
+   "id": 426,
+   "name": "Oral Care",
+   "slug": "oral-care",
+   "parent": 275,
+   "count": 2
+  },
+  {
+   "id": 376,
+   "name": "Orchids",
+   "slug": "orchids",
+   "parent": 346,
+   "count": 5
+  },
+  {
+   "id": 186,
+   "name": "Organic",
+   "slug": "organic",
+   "parent": 185,
+   "count": 156
+  },
+  {
+   "id": 172,
+   "name": "Pantry",
+   "slug": "pantry",
+   "parent": 0,
+   "count": 252
+  },
+  {
+   "id": 94,
+   "name": "Pantry & Dry Goods",
+   "slug": "pantry-dry-goods",
+   "parent": 79,
+   "count": 273
+  },
+  {
+   "id": 419,
+   "name": "Party Supplies",
+   "slug": "party-supplies",
+   "parent": 0,
+   "count": 4
+  },
+  {
+   "id": 425,
+   "name": "Pasta & Grains",
+   "slug": "pasta-grains",
+   "parent": 216,
+   "count": 2
+  },
+  {
+   "id": 418,
+   "name": "Pets",
+   "slug": "pets",
+   "parent": 0,
+   "count": 4
+  },
+  {
+   "id": 276,
+   "name": "Pharmacy & OTC",
+   "slug": "pharmacy-otc",
+   "parent": 275,
+   "count": 20
+  },
+  {
+   "id": 335,
+   "name": "Photography & Proposal Coverage",
+   "slug": "photography-proposal-coverage",
+   "parent": 258,
+   "count": 4
+  },
+  {
+   "id": 377,
+   "name": "Plants",
+   "slug": "plants",
+   "parent": 346,
+   "count": 1
+  },
+  {
+   "id": 292,
+   "name": "Prepared Foods",
+   "slug": "prepared-foods",
+   "parent": 0,
+   "count": 24
+  },
+  {
+   "id": 195,
+   "name": "Produce",
+   "slug": "produce",
+   "parent": 0,
+   "count": 42
+  },
+  {
+   "id": 334,
+   "name": "Proposal Packages",
+   "slug": "proposal-packages",
+   "parent": 258,
+   "count": 6
+  },
+  {
+   "id": 433,
+   "name": "Red",
+   "slug": "red",
+   "parent": 161,
+   "count": 422
+  },
+  {
+   "id": 162,
+   "name": "Red Wine",
+   "slug": "red-wine-wine",
+   "parent": 161,
+   "count": 216
+  },
+  {
+   "id": 404,
+   "name": "Red Wine",
+   "slug": "red-wine",
+   "parent": 130,
+   "count": 7
+  },
+  {
+   "id": 290,
+   "name": "Rice Pasta & Grains",
+   "slug": "rice-pasta-grains",
+   "parent": 172,
+   "count": 94
+  },
+  {
+   "id": 397,
+   "name": "Room Decorations & Garlands",
+   "slug": "cabo-balloons-room-decorations-garlands",
+   "parent": 391,
+   "count": 34
+  },
+  {
+   "id": 432,
+   "name": "Rosé",
+   "slug": "rose",
+   "parent": 161,
+   "count": 47
+  },
+  {
+   "id": 347,
+   "name": "Roses",
+   "slug": "roses",
+   "parent": 346,
+   "count": 176
+  },
+  {
+   "id": 148,
+   "name": "Rum",
+   "slug": "rum-alcohol",
+   "parent": 130,
+   "count": 53
+  },
+  {
+   "id": 427,
+   "name": "Sauces & Condiments",
+   "slug": "sauces-condiments",
+   "parent": 216,
+   "count": 2
+  },
+  {
+   "id": 391,
+   "name": "Shop by Balloon & Style",
+   "slug": "cabo-balloons-shop-by-balloon-style",
+   "parent": 168,
+   "count": 167
+  },
+  {
+   "id": 346,
+   "name": "Shop by Flower & Style",
+   "slug": "shop-by-flower-style",
+   "parent": 273,
+   "count": 234
+  },
+  {
+   "id": 383,
+   "name": "Shop by Occasion",
+   "slug": "cabo-balloons-shop-by-occasion",
+   "parent": 168,
+   "count": 167
+  },
+  {
+   "id": 338,
+   "name": "Shop by Occasion",
+   "slug": "shop-by-occasion",
+   "parent": 273,
+   "count": 231
+  },
+  {
+   "id": 413,
+   "name": "Small Appliances",
+   "slug": "small-appliances",
+   "parent": 412,
+   "count": 3
+  },
+  {
+   "id": 235,
+   "name": "Snacks",
+   "slug": "snacks",
+   "parent": 216,
+   "count": 176
+  },
+  {
+   "id": 216,
+   "name": "Snacks & Pantry",
+   "slug": "snacks-pantry",
+   "parent": 0,
+   "count": 608
+  },
+  {
+   "id": 95,
+   "name": "Snacks & Sweets",
+   "slug": "snacks-sweets",
+   "parent": 79,
+   "count": 272
+  },
+  {
+   "id": 166,
+   "name": "Soda & Sparkling Drinks",
+   "slug": "soda-sparkling-drinks",
+   "parent": 152,
+   "count": 95
+  },
+  {
+   "id": 416,
+   "name": "Soft Drinks & Water",
+   "slug": "soft-drinks-water",
+   "parent": 152,
+   "count": 8
+  },
+  {
+   "id": 436,
+   "name": "Sparkling",
+   "slug": "sparkling",
+   "parent": 161,
+   "count": 54
+  },
+  {
+   "id": 185,
+   "name": "Specialty",
+   "slug": "specialty",
+   "parent": 0,
+   "count": 156
+  },
+  {
+   "id": 402,
+   "name": "Spirits",
+   "slug": "spirits",
+   "parent": 130,
+   "count": 6
+  },
+  {
+   "id": 146,
+   "name": "Spirits & Liqueurs",
+   "slug": "spirits-liqueurs",
+   "parent": 130,
+   "count": 31
+  },
+  {
+   "id": 227,
+   "name": "Sports & Energy Drinks",
+   "slug": "sports-energy-drinks",
+   "parent": 152,
+   "count": 36
+  },
+  {
+   "id": 409,
+   "name": "Spreads",
+   "slug": "spreads",
+   "parent": 216,
+   "count": 1
+  },
+  {
+   "id": 423,
+   "name": "Spreads & Condiments",
+   "slug": "spreads-condiments",
+   "parent": 216,
+   "count": 4
+  },
+  {
+   "id": 192,
+   "name": "Sun Protection",
+   "slug": "sun-protection",
+   "parent": 127,
+   "count": 86
+  },
+  {
+   "id": 370,
+   "name": "Sunflowers",
+   "slug": "sunflowers",
+   "parent": 346,
+   "count": 19
+  },
+  {
+   "id": 379,
+   "name": "Sympathy & Funeral",
+   "slug": "sympathy-funeral",
+   "parent": 338,
+   "count": 16
+  },
+  {
+   "id": 150,
+   "name": "Tequila & Mezcal",
+   "slug": "tequila-mezcal-alcohol",
+   "parent": 130,
+   "count": 242
+  },
+  {
+   "id": 358,
+   "name": "Thank You",
+   "slug": "thank-you",
+   "parent": 338,
+   "count": 94
+  },
+  {
+   "id": 367,
+   "name": "Thinking of You",
+   "slug": "thinking-of-you",
+   "parent": 338,
+   "count": 23
+  },
+  {
+   "id": 424,
+   "name": "Tortillas & Bread",
+   "slug": "tortillas-bread",
+   "parent": 216,
+   "count": 2
+  },
+  {
+   "id": 368,
+   "name": "Tropical & Designer Flowers",
+   "slug": "tropical-designer-flowers",
+   "parent": 346,
+   "count": 37
+  },
+  {
+   "id": 179,
+   "name": "Vacation Essentials",
+   "slug": "vacation-essentials",
+   "parent": 0,
+   "count": 964
+  },
+  {
+   "id": 140,
+   "name": "Valentine’s Shop",
+   "slug": "valentines-shop",
+   "parent": 139,
+   "count": 21
+  },
+  {
+   "id": 90,
+   "name": "Vegetables",
+   "slug": "vegetables",
+   "parent": 79,
+   "count": 1
+  },
+  {
+   "id": 157,
+   "name": "Vodka",
+   "slug": "vodka-alcohol",
+   "parent": 130,
+   "count": 32
+  },
+  {
+   "id": 233,
+   "name": "Water",
+   "slug": "water",
+   "parent": 152,
+   "count": 73
+  },
+  {
+   "id": 352,
+   "name": "Wedding Flowers",
+   "slug": "wedding-flowers-shop-by-occasion",
+   "parent": 338,
+   "count": 38
+  },
+  {
+   "id": 386,
+   "name": "Weddings & Engagements",
+   "slug": "cabo-balloons-weddings-engagements",
+   "parent": 383,
+   "count": 8
+  },
+  {
+   "id": 390,
+   "name": "Welcome & Celebrations",
+   "slug": "cabo-balloons-welcome-celebrations",
+   "parent": 383,
+   "count": 46
+  },
+  {
+   "id": 333,
+   "name": "Wellness & Spa",
+   "slug": "wellness-spa",
+   "parent": 258,
+   "count": 2
+  },
+  {
+   "id": 159,
+   "name": "Whisky",
+   "slug": "whisky-alcohol",
+   "parent": 130,
+   "count": 104
+  },
+  {
+   "id": 434,
+   "name": "White",
+   "slug": "white",
+   "parent": 161,
+   "count": 100
+  },
+  {
+   "id": 164,
+   "name": "White Wine",
+   "slug": "white-wine-wine",
+   "parent": 161,
+   "count": 55
+  },
+  {
+   "id": 405,
+   "name": "White Wine",
+   "slug": "white-wine",
+   "parent": 130,
+   "count": 1
+  },
+  {
+   "id": 161,
+   "name": "Wine",
+   "slug": "wine",
+   "parent": 130,
+   "count": 958
+  },
+  {
+   "id": 80,
+   "name": "Wine & Spirits",
+   "slug": "wine-spirits",
+   "parent": 0,
+   "count": 12
+  },
+  {
+   "id": 365,
+   "name": "Yellow Flowers",
+   "slug": "yellow-flowers",
+   "parent": 338,
+   "count": 41
+  }
+ ],
+ "products": [
+  {
+   "id": 21827,
+   "name": "Tequila Clase Azul Plata 750 ml",
+   "slug": "tequila-clase-azul-plata-750-ml",
+   "price": 23900,
+   "regularPrice": 23900,
+   "categories": [
+    150
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/The-Decanter-Plata-RightColumn.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 21321,
+   "name": "Jack Daniel’s & Coca-Cola 4 pack 355 ml",
+   "slug": "jack-daniels-coca-cola-4-pack-355-ml",
+   "price": 1699,
+   "regularPrice": 1699,
+   "categories": [
+    144
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/7501055381487.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 21320,
+   "name": "Bacardi & Coca-Cola 6 pack 355 ml",
+   "slug": "bacardi-coca-cola-6-pack-355-ml",
+   "price": 1999,
+   "regularPrice": 1999,
+   "categories": [
+    144
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/7501055388516.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 21297,
+   "name": "Margarita Night Bundle",
+   "slug": "margarita-night-bundle",
+   "price": 11900,
+   "regularPrice": 11900,
+   "categories": [
+    240
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/deliverycabo-bundle-margarita-photo-v2.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 21148,
+   "name": "Multicolor Birthday Candles 12 Pack",
+   "slug": "multicolor-birthday-candles-12-pack",
+   "price": 695,
+   "regularPrice": 695,
+   "categories": [
+    419
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/583461c5-b77f-4ef3-abcb-4e80157c1286.f67f3ee05a2bb4ec678d5a6633d7e8c0.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 21143,
+   "name": "Gold Number Birthday Candle",
+   "slug": "gold-number-birthday-candle",
+   "price": 495,
+   "regularPrice": 495,
+   "categories": [
+    419
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/8c54ceb0-30d0-47ba-a060-702dd4cfc2d8.7cb996175603ed0df811b1a9bcac115e.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20987,
+   "name": "OnDay Sun Fade Poncho+ Towel",
+   "slug": "onday-sun-fade-poncho-towel",
+   "price": 7199,
+   "regularPrice": 7199,
+   "categories": [
+    438,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/01_hero-adult-rocks.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20986,
+   "name": "OnDay Ocean Fade Poncho+ Towel",
+   "slug": "onday-ocean-fade-poncho-towel",
+   "price": 6599,
+   "regularPrice": 6599,
+   "categories": [
+    438,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/01_hero-front.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20908,
+   "name": "Festive Two Tier Cake",
+   "slug": "festive-two-tier-cake",
+   "price": 24500,
+   "regularPrice": 24500,
+   "categories": [
+    271
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/susiecakes-original-309-d312ae4a9777.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20899,
+   "name": "Doll Party Cake",
+   "slug": "doll-party-cake",
+   "price": 14500,
+   "regularPrice": 14500,
+   "categories": [
+    271
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/12/susiecakes-original-310-bc17d916b4f7.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20310,
+   "name": "Petite 12 Rose Flower Box",
+   "slug": "petite-12-rose-flower-box",
+   "price": 8900,
+   "regularPrice": 8900,
+   "categories": [
+    351,
+    339,
+    373,
+    273,
+    350,
+    347,
+    358
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/CD-FL-EDIT-20261129-PETITE-ROSE-BOX.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20307,
+   "name": "Low Garden Flower Centerpiece",
+   "slug": "low-garden-flower-centerpiece",
+   "price": 9900,
+   "regularPrice": 9900,
+   "categories": [
+    351,
+    339,
+    348,
+    273,
+    375,
+    358
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/CD-FL-EDIT-20261129-CENTERPIECE.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20301,
+   "name": "White Hydrangea Vase Arrangement",
+   "slug": "white-hydrangea-vase-arrangement",
+   "price": 9500,
+   "regularPrice": 9500,
+   "categories": [
+    351,
+    348,
+    273,
+    358
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/CD-FL-EDIT-20261129-HYDRANGEAS.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20298,
+   "name": "15 Tulips with Glass Vase",
+   "slug": "15-tulips-with-glass-vase",
+   "price": 8900,
+   "regularPrice": 8900,
+   "categories": [
+    351,
+    339,
+    348,
+    273,
+    358
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/CD-FL-EDIT-20261129-TULIPS.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20122,
+   "name": "Dramamine Dimenhydrinate 50 mg 24 Tablets",
+   "slug": "dramamine-dimenhydrinate-50-mg-24-tablets",
+   "price": 1999,
+   "regularPrice": 1999,
+   "categories": [
+    276
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/7501007532363_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20120,
+   "name": "Bolillo Mexican White Roll (1 Piece)",
+   "slug": "bolillo-mexican-white-roll-1-piece",
+   "price": 16,
+   "regularPrice": 16,
+   "categories": [
+    214
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/95928115-3286-41eb-89cf-a64ba00a0f97.bb87dfa5135208038e4f9534d466a9a0.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20118,
+   "name": "BelGioioso Shaved Parmesan Cheese 142 g",
+   "slug": "belgioioso-shaved-parmesan-cheese-142-g",
+   "price": 800,
+   "regularPrice": 800,
+   "categories": [
+    184
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/31142358995_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20116,
+   "name": "LaCroix Strawberry Peach Sparkling Water 8 Pack 355 ml",
+   "slug": "lacroix-strawberry-peach-sparkling-water-8-pack-355-ml",
+   "price": 1199,
+   "regularPrice": 1199,
+   "categories": [
+    166
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/12993221959_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20112,
+   "name": "Granvita No Sugar Added Granola with Almonds 350 g",
+   "slug": "granvita-no-sugar-added-granola-with-almonds-350-g",
+   "price": 599,
+   "regularPrice": 599,
+   "categories": [
+    297
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/94331400004_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20110,
+   "name": "Chobani Whole Milk Plain Greek Yogurt 907 g",
+   "slug": "chobani-whole-milk-plain-greek-yogurt-907-g",
+   "price": 999,
+   "regularPrice": 999,
+   "categories": [
+    184,
+    79
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/894700010434_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20102,
+   "name": "Cabra Loca Cold Brew Coffee Cardamom 400 ml",
+   "slug": "cabra-loca-cold-brew-coffee-cardamom-400-ml",
+   "price": 999,
+   "regularPrice": 999,
+   "categories": [
+    224
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/7500462630904_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20100,
+   "name": "Enedelia Red Tomatillo Salsa 250 g",
+   "slug": "enedelia-red-tomatillo-salsa-250-g",
+   "price": 249,
+   "regularPrice": 249,
+   "categories": [
+    173
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/7503006040108_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20098,
+   "name": "Campo Vivo Organic Hass Avocados 420 g Bag",
+   "slug": "campo-vivo-organic-hass-avocados-420-g-bag",
+   "price": 599,
+   "regularPrice": 599,
+   "categories": [
+    196
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/7502236170395_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20092,
+   "name": "Epura Purified Water 10.1 L Jug",
+   "slug": "epura-purified-water-10-1-l-jug",
+   "price": 649,
+   "regularPrice": 649,
+   "categories": [
+    233
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/ef234640-e3f1-4552-9646-58e9f03d0843.490de64e68dd363813b291f22bfa5619.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 20037,
+   "name": "Champagne G.H. Mumm Cordon Rouge Brut 750 ml",
+   "slug": "champagne-g-h-mumm-cordon-rouge-brut-750-ml",
+   "price": 10649,
+   "regularPrice": 10649,
+   "categories": [
+    130,
+    137
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/mumm.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19981,
+   "name": "Doritos Nacho Cheese 335 g",
+   "slug": "doritos-nacho-cheese-335-g",
+   "price": 649,
+   "regularPrice": 649,
+   "categories": [
+    235
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/11/7500478034284_1.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19880,
+   "name": "Canasta Grande Modelo Bg6(12pza Max)",
+   "slug": "canasta-grande-modelo-bg6-12pza-max",
+   "price": 3823,
+   "regularPrice": 3823,
+   "categories": [
+    437
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/CB7607-Vinoteca-Canasta-Grande-Modelo-Bg6-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19872,
+   "name": "White Wine Piedra De Sol 750 ml",
+   "slug": "white-wine-piedra-de-sol-750-ml",
+   "price": 2449,
+   "regularPrice": 2449,
+   "categories": [
+    434
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/VMB36124-Vinoteca-Vino-Blanco-Piedra-De-Sol-750-ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19864,
+   "name": "Whisky The Busker Blend 700 ml",
+   "slug": "whisky-the-busker-blend-700-ml",
+   "price": 2011,
+   "regularPrice": 2011,
+   "categories": [
+    159
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/W43552-Vinoteca-Whisky-The-Busker-Blend-700-ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19854,
+   "name": "Gin Hendricks Another 750 ml",
+   "slug": "gin-hendricks-another-750-ml",
+   "price": 6949,
+   "regularPrice": 6949,
+   "categories": [
+    142
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/G14158-Vinoteca-Ginebra-Hendricks-Another-750Ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19820,
+   "name": "Rosé Wine Minuty Rose Et Or 22 750 ml",
+   "slug": "rose-wine-minuty-rose-et-or-22-750-ml",
+   "price": 8333,
+   "regularPrice": 8333,
+   "categories": [
+    432
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/VFR32024-Vinoteca-Ros-Minuty-Rose-Et-Or-22-750-Ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19814,
+   "name": "Tecate Original Beer, 11.2 fl oz Cans, 6-Pack",
+   "slug": "tecate-original-beer-11-2-fl-oz-cans-6-pack",
+   "price": 849,
+   "regularPrice": 849,
+   "categories": [
+    131
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/Z43323-Vinoteca-Cerveza-Tecate-Original-Six-Pack-330-ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19790,
+   "name": "Indio Agave Beer, 10.1 fl oz Bottles, 6-Pack",
+   "slug": "indio-agave-beer-10-1-fl-oz-bottles-6-pack",
+   "price": 899,
+   "regularPrice": 899,
+   "categories": [
+    131
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/Z43322-Vinoteca-Cerveza-Indio-Agave-Six-Pack-330-ml-000.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19772,
+   "name": "Tequila Arette Suave Blanco 750 ml",
+   "slug": "tequila-arette-suave-blanco-750-ml",
+   "price": 4949,
+   "regularPrice": 4949,
+   "categories": [
+    150
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/T7568-Vinoteca-Tequila-Arette-Suave-Blanco-700-Ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19738,
+   "name": "Vermouth Cinzano Rojo 750 ml",
+   "slug": "vermouth-cinzano-rojo-750-ml",
+   "price": 2049,
+   "regularPrice": 2049,
+   "categories": [
+    435
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/AP3023-Vinoteca-Vermouth-Cinzano-Rojo-750-ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19401,
+   "name": "Rum Bacardi Razz 700 ml",
+   "slug": "rum-bacardi-razz-700-ml",
+   "price": 1089,
+   "regularPrice": 1089,
+   "categories": [
+    148
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/R24848-Vinoteca-Ron-Bacardi-Razz-700-ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 19261,
+   "name": "Vodka Grey Goose 700 ml",
+   "slug": "vodka-grey-goose-700-ml",
+   "price": 6399,
+   "regularPrice": 6399,
+   "categories": [
+    157
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/V28611-Vinoteca-Vodka-Grey-Goose-700Ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 18156,
+   "name": "Vodka Titos 750 ml",
+   "slug": "vodka-titos-750-ml",
+   "price": 3999,
+   "regularPrice": 3999,
+   "categories": [
+    157
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/V28500-Vinoteca-Vodka-Titos-750Ml-001.jpg.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17709,
+   "name": "Mission Yellow Corn Tortillas 755 g",
+   "slug": "mission-yellow-corn-tortillas-755-g",
+   "price": 399,
+   "regularPrice": 399,
+   "categories": [
+    214,
+    79
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/70396de9-7aea-4dc3-b271-0da911ff2dc1.bad7043074f585f3fd3ded40177b6234.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17661,
+   "name": "Earthbound Farm Organic Spring Mix 142 g",
+   "slug": "earthbound-farm-organic-spring-mix-142-g",
+   "price": 729,
+   "regularPrice": 729,
+   "categories": [
+    430
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/be735dda-dee6-4f75-b56d-04e2c54e4454.fc955a2016b4b9f317a87891b723de08.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17599,
+   "name": "Fresh Strawberries 850 g",
+   "slug": "fresh-strawberries-850-g",
+   "price": 1720,
+   "regularPrice": 1720,
+   "categories": [
+    429,
+    79
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/a9d2f34b-b5fb-425d-9f33-ecb67ee98a4d.1c105307d0c78abaa1763c863309da78.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17461,
+   "name": "Colgate Total Healthy Gums Toothpaste 2×67 ml",
+   "slug": "colgate-total-healthy-gums-toothpaste-267-ml",
+   "price": 497,
+   "regularPrice": 497,
+   "categories": [
+    426
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/cb5623d9-085e-4ef1-afa2-c34fae73759e.258052d8663b3a735727739c6120119e.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17449,
+   "name": "Peñafiel Siphon Sparkling Mineral Water 1.75 l",
+   "slug": "penafiel-siphon-sparkling-mineral-water-1-75-l",
+   "price": 399,
+   "regularPrice": 399,
+   "categories": [
+    416
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/fd53ee0d-c8db-419e-a8b9-8f600bc22edf.ed1ff7a3db2ff85fb44fc62db4a657a6.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17445,
+   "name": "Barilla Fettuccine 500 g",
+   "slug": "barilla-fettuccine-500-g",
+   "price": 222,
+   "regularPrice": 222,
+   "categories": [
+    425
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/6a92d819-8512-42e2-916e-2d9344cb0de3.d8f5a07bbe837fb53a05b1104a9477c1.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17443,
+   "name": "Quaker Oats Whole Grain Rolled Oats 475 g",
+   "slug": "quaker-oats-whole-grain-rolled-oats-475-g",
+   "price": 749,
+   "regularPrice": 749,
+   "categories": [
+    410
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/f2d7defd-8143-48be-842e-22ff3762bdcd.88d0c53f1b4dca6eac73b99177cd796c.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17421,
+   "name": "Oreo Chocolate Vanilla Cream Cookies 307.8 g",
+   "slug": "oreo-chocolate-vanilla-cream-cookies-307-8-g",
+   "price": 329,
+   "regularPrice": 329,
+   "categories": [
+    421
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/d34dc820-6884-46a0-8266-19465663ac3e.7114328351726b55a727c3838b6c571c.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17401,
+   "name": "Barcel Chip’s Salted Potato Chips 240 g",
+   "slug": "barcel-chips-salted-potato-chips-240-g",
+   "price": 799,
+   "regularPrice": 799,
+   "categories": [
+    299
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/44313188-e24d-4737-bddf-8eb2db151020.e3cb11ce24b2644bee692d22639f0f41.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17388,
+   "name": "Catena Malbec Red Wine 750 ml",
+   "slug": "catena-malbec-red-wine-750-ml",
+   "price": 4885,
+   "regularPrice": 4885,
+   "categories": [
+    404,
+    161
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/867d4486-a1c5-4b65-a905-438bf4c4268b.c3fd1111f7ff0f1ac33fb53cc5f32a1d.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17386,
+   "name": "Hawaiian Tropic Ozone SPF 50+ Sunscreen 240 ml",
+   "slug": "hawaiian-tropic-ozone-spf-50-sunscreen-240-ml",
+   "price": 2286,
+   "regularPrice": 2286,
+   "categories": [
+    275,
+    192
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/5a32a51f-e0dc-4aa8-b35e-c81669ac96ff.ec578575306e08f829d7ae1b046081e8-scaled.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17378,
+   "name": "MAS Color Liquid Detergent 4.8 l",
+   "slug": "mas-color-liquid-detergent-4-8-l",
+   "price": 1338,
+   "regularPrice": 1338,
+   "categories": [
+    408
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/b5d3b6d2-0824-46a2-ade8-acb97f2f5212.b974429853025a53aaa9441c84fa7f6d.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17368,
+   "name": "Pedigree Adult High Protein Dry Dog Food 11 kg",
+   "slug": "pedigree-adult-high-protein-dry-dog-food-11-kg",
+   "price": 3849,
+   "regularPrice": 3849,
+   "categories": [
+    418
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/6662f015-8842-4f10-b255-7e7f8e12e2f7.866f817f02f0f942b515c304815c410c.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17360,
+   "name": "Huggies All Around Diapers Stage 40 piezas",
+   "slug": "huggies-all-around-diapers-stage-40-piezas",
+   "price": 2349,
+   "regularPrice": 2349,
+   "categories": [
+    414
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/80b39491-0435-4d88-a323-3a61cec0e25c.3c60d227e0cd6b44f85e075c5e9e4ac7.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17352,
+   "name": "Got2b Extra Fresh Dry Shampoo 200ml",
+   "slug": "got2b-extra-fresh-dry-shampoo-200ml",
+   "price": 1399,
+   "regularPrice": 1399,
+   "categories": [
+    275
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/5697e8e7-8b20-4a11-a47d-ad53a1f6c336.6faac596b5bab52155692edcf71e7832.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17344,
+   "name": "Bimbo White Bread 350 g",
+   "slug": "bimbo-white-bread-350-g",
+   "price": 399,
+   "regularPrice": 399,
+   "categories": [
+    417
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/0145a196-00eb-4afc-9731-2b73523ad46f.971a517d65c4a933c865df5b1ac1d0d4.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17324,
+   "name": "NIVEA SUN Kids Protect & Sensitive Sunscreen 200 ml",
+   "slug": "nivea-sun-kids-protect-sensitive-sunscreen-200-ml",
+   "price": 2515,
+   "regularPrice": 2515,
+   "categories": [
+    275,
+    192
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/a19ca2cd-9ad0-4447-8fe6-ccd2c4e7af45.09153f8eb8145cb1112e8571dfb59291.jpeg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17279,
+   "name": "Nespresso Citiz Platinum Coffee Machine with Aeroccino 3",
+   "slug": "nespresso-citiz-platinum-coffee-machine-with-aeroccino-3",
+   "price": 22164,
+   "regularPrice": 22164,
+   "categories": [
+    224,
+    413
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/368463131377694.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17275,
+   "name": "Veuve Clicquot Yellow Label Champagne 750 ml with Ice Bucket",
+   "slug": "veuve-clicquot-yellow-label-champagne-750-ml-with-ice-bucket",
+   "price": 13754,
+   "regularPrice": 13754,
+   "categories": [
+    403,
+    161
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/473001058205726.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17252,
+   "name": "Purely Indulgent Bath Towel Set of 4 White",
+   "slug": "purely-indulgent-bath-towel-set-of-4-white",
+   "price": 3399,
+   "regularPrice": 3399,
+   "categories": [
+    128,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/378352808263710.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17242,
+   "name": "Mustela Gentle Cleansing Gel Body & Hair 500 ml",
+   "slug": "mustela-gentle-cleansing-gel-body-hair-500-ml",
+   "price": 2299,
+   "regularPrice": 2299,
+   "categories": [
+    206,
+    275
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/239511141253150.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17218,
+   "name": "Assorted Croissants",
+   "slug": "assorted-croissants",
+   "price": 5956,
+   "regularPrice": 5956,
+   "categories": [
+    214,
+    406
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/169423964536862.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17214,
+   "name": "The Prisoner Red Blend 750 ml",
+   "slug": "the-prisoner-red-blend-750-ml",
+   "price": 11649,
+   "regularPrice": 11649,
+   "categories": [
+    404,
+    161
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/151491221848094.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17202,
+   "name": "Moët & Chandon Nectar Impérial Champagne 750 ml",
+   "slug": "moet-chandon-nectar-imperial-champagne-750-ml",
+   "price": 10349,
+   "regularPrice": 10349,
+   "categories": [
+    403,
+    161
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/366051451502622.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17195,
+   "name": "Ferrero Collection Assorted Chocolates 32 Pieces",
+   "slug": "ferrero-collection-assorted-chocolates-32-pieces",
+   "price": 3203,
+   "regularPrice": 3203,
+   "categories": [
+    218
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/83740841705502.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17104,
+   "name": "Electrolife Zero Electrolyte Drink 6 x 625 ml",
+   "slug": "electrolife-zero-electrolyte-drink-6-x-625-ml",
+   "price": 1849,
+   "regularPrice": 1849,
+   "categories": [
+    227
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/291545190662174.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17044,
+   "name": "Martinelli’s Sparkling Apple Juice 4 x 750 ml",
+   "slug": "martinellis-sparkling-apple-juice-4-x-750-ml",
+   "price": 3199,
+   "regularPrice": 3199,
+   "categories": [
+    229,
+    166
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/62266626801694.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 17042,
+   "name": "Kirkland Signature Extra Virgin Olive Oil 3 L",
+   "slug": "kirkland-signature-extra-virgin-olive-oil-3-l",
+   "price": 3599,
+   "regularPrice": 3599,
+   "categories": [
+    173,
+    94
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/436130594717726.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 16987,
+   "name": "Gourmet Gift Basket Mediterranean Pantry 9 Pieces",
+   "slug": "gourmet-gift-basket-mediterranean-pantry-9-pieces",
+   "price": 10696,
+   "regularPrice": 10696,
+   "categories": [
+    155,
+    94
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/505404354887710.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 16785,
+   "name": "Kirkland Signature Cashew Clusters with Almonds & Pumpkin Seeds 907 g",
+   "slug": "kirkland-signature-cashew-clusters-with-almonds-pumpkin-seeds-907-g",
+   "price": 2499,
+   "regularPrice": 2499,
+   "categories": [
+    306
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/384372390527006.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 16644,
+   "name": "La Crema Chardonnay White Wine 750 ml",
+   "slug": "la-crema-chardonnay-white-wine-750-ml",
+   "price": 3815,
+   "regularPrice": 3815,
+   "categories": [
+    164
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/50858230710302.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 16626,
+   "name": "Liquid I.V. Reduced Sugar Electrolyte Drink Mix Peach 30 x 13 g",
+   "slug": "liquid-i-v-reduced-sugar-electrolyte-drink-mix-peach-30-x-13-g",
+   "price": 4599,
+   "regularPrice": 4599,
+   "categories": [
+    227
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/351407930277918.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 16624,
+   "name": "Kirkland Signature Organic Coconut Water 12 x 330 ml",
+   "slug": "kirkland-signature-organic-coconut-water-12-x-330-ml",
+   "price": 2099,
+   "regularPrice": 2099,
+   "categories": [
+    229
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/473756908912670.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 14626,
+   "name": "Torres 20 Brandy 700 ml",
+   "slug": "torres-20-brandy-700-ml",
+   "price": 9934,
+   "regularPrice": 9934,
+   "categories": [
+    110
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/11021829046302.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 11346,
+   "name": "Personalized Birthday Name & Letter Decor",
+   "slug": "personalized-birthday-name-letter-decor",
+   "price": 9600,
+   "regularPrice": 9600,
+   "categories": [
+    168,
+    384,
+    395,
+    394,
+    397,
+    390
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/8609ca_dcc9b102172e4529b82e06813568ea94mv2.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 11344,
+   "name": "Happy Birthday Letters & Two Helium Bouquets",
+   "slug": "happy-birthday-letters-two-helium-bouquets",
+   "price": 17400,
+   "regularPrice": 17400,
+   "categories": [
+    392,
+    168,
+    384,
+    394,
+    390
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/cabo-delivery-balloons-059.png",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 11328,
+   "name": "Heart Balloon Bouquet & Rose Petal Surprise",
+   "slug": "heart-balloon-bouquet-rose-petal-surprise",
+   "price": 18600,
+   "regularPrice": 18600,
+   "categories": [
+    392,
+    168,
+    387
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/10/8609ca_6845815ea91e4d5d90a615cd9802eae0mv2.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 8755,
+   "name": "Private Violin Show in Cabo",
+   "slug": "private-violin-cabo",
+   "price": 0,
+   "regularPrice": 0,
+   "categories": [
+    258,
+    336
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/09/private-violin-cabo-hero.jpg",
+   "type": "external",
+   "inStock": true
+  },
+  {
+   "id": 8744,
+   "name": "In-Villa Massage – 90 Minutes",
+   "slug": "in-villa-massage-90-minutes-cabo",
+   "price": 17000,
+   "regularPrice": 17000,
+   "categories": [
+    258,
+    333
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/09/in-villa-massage-cabo-hero.jpg",
+   "type": "external",
+   "inStock": true
+  },
+  {
+   "id": 8743,
+   "name": "In-Villa Massage – 60 Minutes",
+   "slug": "in-villa-massage-60-minutes-cabo",
+   "price": 13000,
+   "regularPrice": 13000,
+   "categories": [
+    258,
+    333
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/09/in-villa-massage-cabo-hero.jpg",
+   "type": "external",
+   "inStock": true
+  },
+  {
+   "id": 8742,
+   "name": "Drone Photography Add-On in Cabo",
+   "slug": "drone-photography-add-on-cabo",
+   "price": 0,
+   "regularPrice": 0,
+   "categories": [
+    258,
+    335
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/09/cabo-photography-drone-hero.jpg",
+   "type": "external",
+   "inStock": true
+  },
+  {
+   "id": 8741,
+   "name": "Private DJ for Villa Events in Cabo",
+   "slug": "private-dj-villa-events-cabo",
+   "price": 0,
+   "regularPrice": 0,
+   "categories": [
+    258,
+    336
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/09/private-dj-cabo-hero.jpg",
+   "type": "external",
+   "inStock": true
+  },
+  {
+   "id": 5774,
+   "name": "Kirkland Signature Rotisserie Chicken",
+   "slug": "kirkland-signature-rotisserie-chicken",
+   "price": 1200,
+   "regularPrice": 1200,
+   "categories": [
+    254,
+    292,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_3f0bad63b2f64799b210cbde85310557mv2.webp",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5764,
+   "name": "Kirkland Signature Chicken Mole 1 kg approx",
+   "slug": "kirkland-signature-chicken-mole-1-kg-approx",
+   "price": 2200,
+   "regularPrice": 2200,
+   "categories": [
+    293,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_2b2b22f4a6ef421b9f16c7c6bd6e2284mv2.png",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5518,
+   "name": "Whole Filet in sealed USDA pack",
+   "slug": "whole-filet-in-sealed-usda-pack",
+   "price": 24900,
+   "regularPrice": 24900,
+   "categories": [
+    254,
+    253,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_87b811522cce49c993b6c82454cb32d8.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5516,
+   "name": "Tuna Steak Fillets (1 kg)",
+   "slug": "tuna-steak-fillets-1-kg",
+   "price": 2500,
+   "regularPrice": 2500,
+   "categories": [
+    254,
+    253,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_05eecea2755e4ad29eaac41260cffdc3.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5512,
+   "name": "Top Sirloin (4 pack)",
+   "slug": "top-sirloin-4-pack",
+   "price": 6000,
+   "regularPrice": 6000,
+   "categories": [
+    254,
+    253,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_0313c11c29404f128ce8b1c26d847790.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5280,
+   "name": "Vick VapoRub Ointment 50 g",
+   "slug": "vick-vaporub-ointment-50-g",
+   "price": 1200,
+   "regularPrice": 1200,
+   "categories": [
+    128,
+    276,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_4468f168a62a4d9f9d6dbc72d8b2d0f9.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5276,
+   "name": "Tylenol Paracetamol 500 mg 20 tablets",
+   "slug": "tylenol-paracetamol-500-mg-20-tablets",
+   "price": 1000,
+   "regularPrice": 1000,
+   "categories": [
+    128,
+    276,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_603580fe97e34dcaa8baec962f4378ddmv2.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5274,
+   "name": "Lip Balm Eucerin sensitive skin pH5 4.8 g",
+   "slug": "lip-balm-eucerin-sensitive-skin-ph5-4-8-g",
+   "price": 450,
+   "regularPrice": 450,
+   "categories": [
+    128,
+    276,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_ac62460f8d5d4582b8665ba0e9bf1faa.jpg",
+   "type": "simple",
+   "inStock": true
+  },
+  {
+   "id": 5032,
+   "name": "Enlightened Keto Collection Ice Cream Chocolate Peanut Butter Keto 473 ml",
+   "slug": "enlightened-keto-collection-ice-cream-chocolate-peanut-butter-keto-473-ml",
+   "price": 1400,
+   "regularPrice": 1400,
+   "categories": [
+    261,
+    186,
+    179
+   ],
+   "image": "https://deliverycabo.com/wp-content/uploads/2026/07/ee2946_7564a9563ff347e197c876672af10025mv2.png",
+   "type": "simple",
+   "inStock": true
+  }
+ ]
+}

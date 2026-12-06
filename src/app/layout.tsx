@@ -1,30 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Tracking } from "@/components/Tracking";
+import { CartProvider } from "@/components/store/CartProvider";
+import { Header } from "@/components/store/Header";
+import { Footer } from "@/components/store/Footer";
 import { site } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
+const storeDescription =
+  "Groceries, wine & spirits, pharmacy, flowers, cakes and experiences delivered to your villa, condo or resort in Los Cabos. Order online or on WhatsApp.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Pharmacy, IV Therapy & Doctor Delivered in Los Cabos | Cabo On Demand",
-  description: site.description,
+  title: { default: "Cabo On Demand | Grocery, Liquor & Pharmacy Delivery in Los Cabos", template: "%s | Cabo On Demand" },
+  description: storeDescription,
   openGraph: {
-    title: "Pharmacy, IV therapy and a doctor — delivered to your villa in Los Cabos",
-    description: site.description,
+    title: "Cabo On Demand — delivery to your villa in Los Cabos",
+    description: storeDescription,
     url: site.url,
     siteName: site.name,
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/photos/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Nurse attending guests receiving IV hydration on a villa terrace in Los Cabos",
-      },
-    ],
+    images: [{ url: "/photos/og.jpg", width: 1200, height: 630, alt: "Cabo On Demand delivery in Los Cabos" }],
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -36,7 +35,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body className="antialiased">
-        {children}
+        <CartProvider>
+          <Header />
+          {children}
+          <Footer />
+        </CartProvider>
         <Tracking />
       </body>
     </html>
