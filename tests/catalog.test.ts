@@ -15,7 +15,7 @@ test("products have unique slugs, integer cent prices and https images", () => {
     assert.ok(!slugs.has(p.slug), `duplicate slug ${p.slug}`);
     slugs.add(p.slug);
     assert.ok(Number.isInteger(p.price) && p.price >= 0, `bad price ${p.slug}`);
-    if (p.image) assert.match(p.image, /^https:\/\//);
+    if (p.image) assert.match(p.image, /^(https:\/\/|\/products\/\d+\.webp$)/);
   }
 });
 

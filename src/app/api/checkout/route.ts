@@ -63,7 +63,10 @@ export async function POST(req: Request) {
     form.set(`line_items[${i}][price_data][unit_amount]`, String(l.price));
     form.set(`line_items[${i}][price_data][product_data][name]`, l.name);
     form.set(`line_items[${i}][price_data][product_data][metadata][catalog_id]`, String(l.id));
-    if (product.image) form.set(`line_items[${i}][price_data][product_data][images][0]`, product.image);
+    if (product.image) {
+      const image = product.image.startsWith("/") ? `${origin}${product.image}` : product.image;
+      form.set(`line_items[${i}][price_data][product_data][images][0]`, image);
+    }
   });
   if (store.deliveryFeeCents > 0) {
     const i = lines.length;

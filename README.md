@@ -41,5 +41,6 @@ credentials are read.
 - Refresh: `npm run sync:catalog`, or run the **Sync catalog** GitHub Action
   (Actions tab → Run workflow), which commits the updated file to the branch.
 - Cigarettes & vapes are excluded on import.
-- Product images are still served from deliverycabo.com. Move them to our own
-  storage before that site is retired.
+- Product images are mirrored to `public/products/<id>.webp` (max 600 px, WebP)
+  by `npm run mirror:images`, and served from caboondemand.com. The Action runs
+  sync + mirror together; `src/data/image-manifest.json` skips unchanged images.

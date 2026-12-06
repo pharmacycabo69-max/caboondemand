@@ -11,7 +11,8 @@ export type Product = {
   price: number; // cents
   regularPrice: number; // cents
   categories: number[];
-  image: string | null;
+  image: string | null; // "/products/<id>.webp" once mirrored, else a remote URL
+  sourceImage?: string;
   type: string;
   inStock: boolean;
   description?: string;
