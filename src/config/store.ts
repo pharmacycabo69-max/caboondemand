@@ -1,0 +1,41 @@
+// Store settings for the Cabo On Demand delivery shop. Edit here.
+export const store = {
+  currency: "usd",
+  // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
+  minimumOrderCents: 7500,
+  // Flat delivery fee in cents added at checkout. 0 = no fee line is shown.
+  // PENDING owner decision: deliverycabo.com does not publish a fee.
+  deliveryFeeCents: Number(process.env.NEXT_PUBLIC_DELIVERY_FEE_CENTS ?? 0),
+  deliveryTime: "60–90 minutes",
+  hours: "8:00 AM – 10:00 PM, 7 days a week",
+  zones: ["Cabo San Lucas", "San José del Cabo", "Tourist Corridor", "Rolling Hills", "Todos Santos"],
+  // Legal drinking age in Mexico. Alcohol orders require ID at delivery.
+  alcoholMinAge: 18,
+  pageSize: 48,
+};
+
+export type DepartmentSlug = "groceries" | "liquor" | "pharmacy" | "celebrations" | "experiences";
+
+export type Department = {
+  slug: DepartmentSlug;
+  name: string;
+  tagline: string;
+  emoji: string;
+  // Source category ids (and all their descendants) that belong here.
+  // "groceries" is the catch-all for anything not matched by another department.
+  roots: number[];
+};
+
+// Order matters: a product goes to the first department that matches.
+export const departments: Department[] = [
+  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", roots: [258] },
+  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", roots: [139, 419, 283] },
+  { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", roots: [130, 80] },
+  { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", roots: [275, 414, 181, 192] },
+  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks, drinks and villa essentials", emoji: "🛒", roots: [] },
+];
+
+export const departmentBySlug = Object.fromEntries(departments.map((d) => [d.slug, d])) as Record<
+  DepartmentSlug,
+  Department
+>;

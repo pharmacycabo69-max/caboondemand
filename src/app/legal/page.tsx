@@ -24,7 +24,7 @@ export default function Legal() {
 
       <h2 className="mt-8 text-xl font-semibold text-brand-navy">Privacy</h2>
       <p className="mt-2">
-        When you message us, we use the details you share only to arrange and deliver your service. This site uses
+        When you message us or place an order, we use the details you share only to arrange and deliver your order or service. Card payments are processed by Stripe; we never see or store your full card number. This site uses
         advertising cookies and pixels (Meta, Google) to measure the performance of our ads, and stores campaign
         parameters (such as UTM tags) in your browser to identify how you found us.
       </p>

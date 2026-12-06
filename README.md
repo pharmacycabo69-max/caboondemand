@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cabo On Demand — caboondemand.com
 
-## Getting Started
+Next.js 15 + Tailwind 4 store for delivery in Los Cabos: groceries, wine & spirits,
+pharmacy & care, celebrations (flowers, cakes, balloons) and experiences, plus the
+medical services page (`/medical`: doctor, IV therapy, labs).
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.example .env.local   # fill in TEST keys only
+npm run dev                  # http://localhost:3000
+npm test                     # unit tests (order rules, catalog integrity)
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | What |
+| --- | --- |
+| `/` | Store home: departments and product shelves |
+| `/shop?d=&c=&q=&page=` | Catalog with department, category, search and pagination |
+| `/product/[slug]` | Product page (JSON-LD Product) |
+| `/cart`, `/checkout` | Cart (localStorage) and checkout |
+| `/api/checkout` | Creates a Stripe Checkout Session; prices come from the server catalog |
+| `/medical` | Original Cabo On Demand medical landing |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Checkout options:** pay by card (Stripe Checkout, test mode) or send the order on
+  WhatsApp (pre-filled message with items, total and delivery details).
+- **Rules:** $75 minimum order; alcohol requires an 18+ / ID confirmation; experiences
+  and items without a price are booked on WhatsApp. Settings live in `src/config/store.ts`.
+- **Stripe safety:** without `STRIPE_SECRET_KEY` card payment is disabled; live keys
+  (`sk_live_…`) are refused unless `STRIPE_ALLOW_LIVE=true`.
 
-## Learn More
+## Catalog
 
-To learn more about Next.js, take a look at the following resources:
+`src/data/catalog.json` holds the public catalog (products, categories, image URLs)
+imported from the deliverycabo.com WooCommerce Store API. No orders, customers or
+credentials are read.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Refresh: `npm run sync:catalog`, or run the **Sync catalog** GitHub Action
+  (Actions tab → Run workflow), which commits the updated file to the branch.
+- Cigarettes & vapes are excluded on import.
+- Product images are still served from deliverycabo.com. Move them to our own
+  storage before that site is retired.
