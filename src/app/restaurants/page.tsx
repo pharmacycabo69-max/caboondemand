@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/restaurants" },
 };
 
-const HERO = "https://www.cabosurprise.com/photos/anniversary.jpg";
+// Unsplash License, stored in public/photos/hero.
+const HERO = "/photos/hero/restaurant-dinner.webp";
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
 
 const steps = [
@@ -39,7 +40,7 @@ export default function RestaurantsPage() {
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <Image src={HERO} alt="Dinner table set on a terrace in Los Cabos" fill priority sizes="100vw" quality={80} className="-z-10 object-cover object-[70%_center]" />
+        <Image src={HERO} alt="Fine-dining table with plated dishes and red wine" fill priority sizes="100vw" quality={85} className="-z-10 object-cover object-[60%_center]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/10 md:bg-gradient-to-r md:from-brand-navy md:via-brand-navy/75 md:to-transparent" />
         <div className="mx-auto flex min-h-[520px] max-w-6xl flex-col justify-end px-4 pb-12 pt-40 md:min-h-[580px] md:justify-center md:py-24">
           <div className="max-w-xl">

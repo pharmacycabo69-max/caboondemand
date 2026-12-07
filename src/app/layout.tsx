@@ -6,6 +6,7 @@ import { Header } from "@/components/store/Header";
 import { Footer } from "@/components/store/Footer";
 import { MobileNav } from "@/components/store/MobileNav";
 import { CartToast } from "@/components/store/CartToast";
+import { WhatsAppFloat } from "@/components/store/WhatsAppFloat";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </div>
           <MobileNav />
+          <WhatsAppFloat />
           <CartToast />
         </CartProvider>
         <Tracking />

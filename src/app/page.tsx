@@ -10,7 +10,7 @@ import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/comp
 
 // Concierge services band (photos: Unsplash License / Cabo Surprise).
 const services = [
-  { href: "/restaurants", src: "https://www.cabosurprise.com/photos/anniversary.jpg", alt: "Dinner table on a terrace in Los Cabos", kicker: "Restaurants", title: "Cabo’s best tables, at your villa", cta: "See restaurants" },
+  { href: "/restaurants", src: "/photos/hero/restaurant-dinner.webp", alt: "Fine-dining table with plated dishes and wine", kicker: "Restaurants", title: "Cabo’s best tables, at your villa", cta: "See restaurants" },
   { href: "/villa-stocking", src: "/photos/hero/market.webp", alt: "Fresh tropical fruit", kicker: "Villa stocking", title: "A full fridge before you land", cta: "Plan my arrival" },
   { href: "/medical", src: "/photos/doctor.jpg", alt: "Doctor arriving at a villa", kicker: "Doctor & IV", title: "Care at your door, within the hour", cta: "Medical services" },
   { href: "/engagement-rings", src: "/photos/hero-ring.webp", alt: "Diamond engagement ring", kicker: "Engagement rings", title: "A custom ring for the proposal", cta: "Design a ring" },
@@ -38,7 +38,7 @@ export default function StoreHome() {
       {/* Hero: one large photo of Cabo. On desktop the copy sits on the sky and the ticket on the
           open water (bottom left), so El Arco and the yachts stay uncovered. On phones the photo
           is shown whole, under the copy. */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white lg:h-[clamp(680px,calc(100svh-118px),820px)]">
+      <section className="relative isolate overflow-hidden bg-brand-navy text-white lg:h-[calc(100svh-var(--chrome-h,145px))] lg:min-h-[560px]">
         <div className="mx-auto flex max-w-6xl flex-col px-4 pt-10 md:pt-14 lg:h-full lg:justify-between lg:py-10">
           <div className="[text-shadow:0_1px_14px_rgba(11,27,51,0.5)]">
             <p className="eyebrow !text-gold-light">Your concierge in Los Cabos</p>

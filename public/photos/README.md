@@ -16,3 +16,4 @@ AI-generated placeholders (gpt_image_2_5, no text or logos). Replace with real p
 
 Rules for any new photo (max ~200 KB): no licenses, certificates, clinic signage or health-authority logos. Get permission from anyone recognizable.
 - hero/cabo-arch-yachts-4k.webp (3840px, brightened HDR-style grade): Unsplash License, https://unsplash.com/photos/vhSIW3JrEKM (sailboats at El Arco, Cabo San Lucas)
+- hero/restaurant-dinner.webp: Unsplash License, https://unsplash.com/photos/JDjarj_oSyo (fine-dining table with wine; restaurants page and concierge card)

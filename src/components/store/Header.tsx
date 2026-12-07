@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { departments, store } from "@/config/store";
 import { formatPrice } from "@/lib/money";
 import { site } from "@/config/site";
@@ -48,6 +48,23 @@ export function Header() {
   const { count, ready } = useCart();
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Publish the height of the announcement bar + header as --chrome-h, so the home hero
+  // can fill exactly the rest of the screen whatever the font size or browser zoom.
+  useEffect(() => {
+    const bar = barRef.current;
+    const header = headerRef.current;
+    if (!bar || !header) return;
+    const update = () =>
+      document.documentElement.style.setProperty("--chrome-h", `${bar.offsetHeight + header.offsetHeight}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(bar);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -58,10 +75,10 @@ export function Header() {
 
   return (
     <>
-    <div className="bg-brand-navy px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-gold-light">
+    <div ref={barRef} className="bg-brand-navy px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-gold-light">
       Free delivery over {formatPrice(store.freeDeliveryFromCents)} <span className="mx-1.5 text-white/30">·</span> <span className="hidden sm:inline">Delivered across Los Cabos in </span>{store.deliveryTime}
     </div>
-    <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(15,35,65,0.08),0_8px_24px_-12px_rgba(15,35,65,0.15)]" : ""}`}>
+    <header ref={headerRef} className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(15,35,65,0.08),0_8px_24px_-12px_rgba(15,35,65,0.15)]" : ""}`}>
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6">
         <Link href="/" className="shrink-0 leading-none" aria-label={`${site.name} home`}>
           <span className="font-display text-[22px] font-medium tracking-tight text-brand-navy">
