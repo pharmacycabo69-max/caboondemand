@@ -2,35 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { departments, store } from "@/config/store";
 import { productsByIds, shelf } from "@/lib/catalog";
-import { SearchBox } from "@/components/store/SearchBox";
 import { PromoTicket } from "@/components/store/PromoTicket";
 import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
-
-// Hero mosaic photos: Unsplash License, stored in public/photos/hero.
-const mosaic: { src: string; alt: string; label: string; href?: string }[] = [
-  { src: "/photos/hero/cabo-arch.webp", alt: "The Arch of Cabo San Lucas at sunset", label: "All of Los Cabos" },
-  { src: "/photos/hero/champagne.webp", alt: "Champagne being poured into glasses", label: "Wine & spirits", href: "/shop?d=liquor" },
-  { src: "/photos/hero/steak.webp", alt: "Tomahawk steak", label: "Butcher's cuts", href: `/shop?d=groceries&c=${store.meatCategory}` },
-  { src: "/photos/hero/market.webp", alt: "Fresh tropical fruit at a market", label: "Market", href: "/shop?d=groceries" },
-  { src: "/photos/hero/ring.webp", alt: "Diamond engagement ring", label: "Rings", href: "/engagement-rings" },
-];
-
-// Hero quick links: the breadth of what we deliver, beyond the catalog.
-const everything = [
-  { label: "Market", href: "/shop?d=groceries" },
-  { label: "Wine & spirits", href: "/shop?d=liquor" },
-  { label: "Meat cuts", href: `/shop?d=groceries&c=${store.meatCategory}` },
-  { label: "Restaurants", href: "/restaurants" },
-  { label: "Villa stocking", href: "/villa-stocking" },
-  { label: "Doctor & IV", href: "/medical" },
-  { label: "Pharmacy", href: "/shop?d=pharmacy" },
-  { label: "Flowers & cakes", href: "/shop?d=celebrations" },
-  { label: "Experiences", href: "/shop?d=experiences" },
-  { label: "Engagement rings", href: "/engagement-rings" },
-];
 
 // Concierge services band (photos: Unsplash License / Cabo Surprise).
 const services = [
@@ -59,63 +35,43 @@ export default function StoreHome() {
 
   return (
     <main>
-      {/* Hero: text on clean navy, photo mosaic of what we deliver on the right. */}
-      <section className="bg-brand-navy text-white">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-20">
+      {/* Hero: one large photo of Cabo, copy on the left, animated free-delivery ticket. */}
+      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+        <Image
+          src="/photos/hero/cabo-yachts.webp"
+          alt="Sailboats anchored by El Arco in Cabo San Lucas at golden hour"
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="-z-20 object-cover object-[70%_center] brightness-[1.3] saturate-[1.1] hero-zoom"
+        />
+        <div className="absolute inset-0 -z-10 bg-brand-navy/45 lg:bg-[linear-gradient(90deg,rgba(11,27,51,0.82)_0%,rgba(11,27,51,0.5)_38%,transparent_68%)]" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-brand-navy/50 to-transparent" />
+
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-12 md:py-16 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 lg:py-20">
           <div className="max-w-xl">
             <p className="eyebrow !text-gold-light">Your concierge in Los Cabos</p>
-            <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight md:text-6xl">
+            <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight drop-shadow-[0_2px_24px_rgba(11,27,51,0.5)] md:text-6xl lg:text-[68px]">
               Anything in Cabo,
               <br />
               <span className="italic text-gold-light">delivered to you.</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">
-              Groceries and fine wine, butcher&apos;s cuts, dinner from top restaurants, a doctor at your villa, private experiences, even a custom ring.{" "}
-              <span className="text-white">If it&apos;s in Cabo, we&apos;ll get it.</span>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 md:text-lg">
+              Market, wine, restaurants, a doctor, even a custom ring. If it&apos;s in Cabo, we&apos;ll get it.
             </p>
-            <div className="mt-8">
-              <SearchBox size="lg" placeholder="What do you need in Cabo?" />
-            </div>
-            <nav aria-label="Everything we deliver" className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-              {everything.map((e) => (
-                <Link
-                  key={e.label}
-                  href={e.href}
-                  className="shrink-0 whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] text-white/85 transition hover:border-gold-light hover:text-gold-light"
-                >
-                  {e.label}
-                </Link>
-              ))}
-            </nav>
-            <p className="mt-6 text-sm text-white/65">
-              Can&apos;t find it?{" "}
-              <a href={whatsappHref("Hi, I'm looking for something in Cabo: ")} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-light underline-offset-4 hover:underline">
-                Tell us on WhatsApp and we&apos;ll find it for you
-              </a>
-              .
-            </p>
+            <a
+              href={whatsappHref("Hi, I'm looking for something in Cabo: ")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-gold-dark"
+            >
+              Ask your concierge <ArrowRightIcon className="h-4 w-4" />
+            </a>
           </div>
 
-          <div className="flex flex-col gap-3">
-          <PromoTicket />
-          {/* Mosaic: Cabo (tall) + four things we deliver, each a door into its section. */}
-          <div className="grid h-[340px] grid-cols-[1.25fr_1fr_1fr] grid-rows-2 gap-2.5 sm:h-[420px] md:gap-3 lg:h-[460px]">
-            {mosaic.map((m, i) => {
-              const tile = (
-                <>
-                  <Image src={m.src} alt={m.alt} fill priority={i === 0} sizes={i === 0 ? "(min-width: 1024px) 600px, 50vw" : "(min-width: 1024px) 440px, 40vw"} className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 right-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white md:bottom-4 md:left-4">{m.label}</span>
-                </>
-              );
-              const cls = `group relative overflow-hidden rounded-2xl bg-white/5 ${i === 0 ? "row-span-2" : ""}`;
-              return m.href ? (
-                <Link key={m.label} href={m.href} className={cls}>{tile}</Link>
-              ) : (
-                <div key={m.label} className={cls}>{tile}</div>
-              );
-            })}
-          </div>
+          <div className="w-full max-w-md lg:self-end lg:justify-self-end">
+            <PromoTicket />
           </div>
         </div>
       </section>
