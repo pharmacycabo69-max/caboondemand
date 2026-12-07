@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/config/site";
-import { departments, store } from "@/config/store";
+import { store } from "@/config/store";
+import { deliveryPages } from "@/config/delivery-pages";
 import { callHref, whatsappHref } from "@/lib/contact";
 
 const services = [
@@ -47,10 +48,11 @@ export function Footer() {
             <li>{store.zones.join(" · ")}</li>
           </ul>
         </div>
-        <FooterList title="Shop">
-          {departments.map((d) => (
-            <li key={d.slug}><Link className="transition hover:text-gold-light" href={`/shop?d=${d.slug}`}>{d.name}</Link></li>
+        <FooterList title="Delivery in Cabo">
+          {deliveryPages.map((p) => (
+            <li key={p.slug}><Link className="transition hover:text-gold-light" href={`/delivery/${p.slug}`}>{p.name}</Link></li>
           ))}
+          <li><Link className="transition hover:text-gold-light" href="/delivery">All delivery services</Link></li>
         </FooterList>
         <FooterList title="Concierge">
           {services.map((s) => (

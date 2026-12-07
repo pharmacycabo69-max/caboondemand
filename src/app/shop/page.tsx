@@ -19,7 +19,10 @@ function parse(sp: Awaited<SearchParams>) {
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const { dept, category } = parse(await searchParams);
   const name = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : undefined;
-  return { title: name ? `${name} delivery in Los Cabos` : "Shop", alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" } };
+  const description = dept && !category
+    ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
+    : "Shop 5,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
+  return { title: name ? `${name} delivery in Los Cabos` : "Shop", description, alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" } };
 }
 
 function href(params: { d?: string; c?: number; q?: string; page?: number }) {

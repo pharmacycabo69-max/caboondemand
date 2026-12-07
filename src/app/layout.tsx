@@ -14,14 +14,14 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
 
 const storeDescription =
-  "Groceries, wine & spirits, pharmacy, flowers, cakes and experiences delivered to your villa, condo or resort in Los Cabos. Order online or on WhatsApp.";
+  "Delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers and cakes, restaurant delivery, villa stocking and experiences, delivered to your villa, hotel or yacht. Order online or on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Cabo On Demand | Grocery, Liquor & Pharmacy Delivery in Los Cabos", template: "%s | Cabo On Demand" },
+  title: { default: "Cabo On Demand | Delivery in Cabo San Lucas & San José del Cabo", template: "%s | Cabo On Demand" },
   description: storeDescription,
   openGraph: {
-    title: "Cabo On Demand — delivery to your villa in Los Cabos",
+    title: "Cabo On Demand | Delivery in Cabo, to your villa",
     description: storeDescription,
     url: site.url,
     siteName: site.name,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { departments } from "@/config/store";
+import { deliveryPages } from "@/config/delivery-pages";
 import { catalogInfo, products } from "@/lib/catalog";
 
 /** Every public page: landing pages, departments and in-stock products. */
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1, "daily"),
+    page("/delivery", 0.9),
+    ...deliveryPages.map((p) => page(`/delivery/${p.slug}`, 0.9)),
     page("/shop", 0.9, "daily"),
     ...departments.map((d) => page(`/shop?d=${d.slug}`, 0.8, "daily")),
     page("/restaurants", 0.8),

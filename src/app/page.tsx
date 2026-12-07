@@ -7,6 +7,8 @@ import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
+import { conciergePages, deliveryPages, generalFaqs } from "@/config/delivery-pages";
+import { faqPage, jsonLd, localBusiness, website } from "@/lib/seo";
 
 // Concierge services band (photos: Unsplash License / Cabo Surprise).
 const services = [
@@ -35,6 +37,7 @@ export default function StoreHome() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(localBusiness(), website(), faqPage(generalFaqs)) }} />
       {/* Hero: one large photo of Cabo. On desktop the copy sits on the sky and the ticket on the
           open water (bottom left), so El Arco and the yachts stay uncovered. On phones the photo
           is shown whole, under the copy. */}
@@ -200,6 +203,43 @@ export default function StoreHome() {
         </div>
       </section>
 
+      {/* Delivery in Cabo: every service, linked, plus the common questions */}
+      <section className="mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
+          <div>
+            <p className="eyebrow">Delivery service in Los Cabos</p>
+            <h2 className="mt-2 font-display text-3xl font-medium leading-tight text-brand-navy md:text-[40px]">
+              Delivery in Cabo, <span className="italic text-gold-dark">all in one place.</span>
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              From groceries and cold beer to a birthday cake, medicine or dinner from your favorite restaurant, we deliver across Cabo San Lucas, San José del Cabo and the Tourist Corridor to villas, hotels and yachts.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2.5">
+              {[...deliveryPages.map((p) => ({ href: `/delivery/${p.slug}`, name: p.name })), ...conciergePages].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="inline-flex rounded-full border border-sand-dark bg-white px-4 py-2 text-sm font-medium text-brand-navy transition hover:border-gold hover:text-gold-dark">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/delivery" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-dark underline-offset-4 hover:text-brand-navy hover:underline">
+              All delivery services in Cabo <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="divide-y divide-sand-dark border-y border-sand-dark">
+            {generalFaqs.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-navy">
+                  {f.q}
+                  <span className="text-gold transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
