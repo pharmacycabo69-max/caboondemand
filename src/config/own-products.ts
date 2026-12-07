@@ -51,7 +51,7 @@ export const ownProducts: OwnProduct[] = [
     regularPrice: 99900,
     image: cs("/photos/ranch/red-dusk.jpg"),
     description:
-      "A private photo session on the beach in Los Cabos with two horses and a professional photographer. 1 hour with 30 photos ($999), 1.5 hours ($1,450) or 2 hours at sunset with 100 photos ($1,950).",
+      "A private photo session on the beach in Los Cabos with two horses and a professional photographer. 1 hour with 30 photos ($1,099), 1.5 hours ($1,595) or 2 hours at sunset with 100 photos ($2,145).",
     inStock: true,
     categories: [PHOTOGRAPHY],
     bookingUrl: cs("/deposit/?item=private-beach-horse-photoshoot"),
@@ -107,7 +107,7 @@ export const ownProducts: OwnProduct[] = [
     regularPrice: 79000,
     image: cs("/photos/anniversary.jpg"),
     description:
-      "A romantic three-course private dinner with chef, private area, floral decoration, candles and service. From $790 for two guests, up to 15 guests.",
+      "A romantic three-course private dinner with chef, private area, floral decoration, candles and service. From $869 for two guests, up to 15 guests.",
     inStock: true,
     categories: [RANCH_EVENTS],
     bookingUrl: cs("/deposit/?item=private-anniversary-dinner"),
@@ -132,7 +132,7 @@ export const ownProducts: OwnProduct[] = [
     price: 42500,
     regularPrice: 42500,
     image: cs("/photos/ranch/cabin-balcony.jpg"),
-    description: "Two private cabins at Rancho McCoy for up to four guests, with access to the ranch. $425 per night.",
+    description: "Two private cabins at Rancho McCoy for up to four guests, with access to the ranch. $468 per night.",
     inStock: true,
     categories: [RANCH_EVENTS],
     bookingUrl: cs("/deposit/?item=ranch-cabin-stay"),
@@ -157,7 +157,7 @@ export const ownProducts: OwnProduct[] = [
     regularPrice: 149000,
     image: cs("/photos/ranch/white-set-horse.jpg"),
     description:
-      "A private ranch space with DJ, bartender and service staff. From $1,490 for up to 5 guests, up to 30 guests; add themed decor, drinks, horses and photography.",
+      "A private ranch space with DJ, bartender and service staff. From $1,639 for up to 5 guests, up to 30 guests; add themed decor, drinks, horses and photography.",
     inStock: true,
     categories: [RANCH_EVENTS],
     bookingUrl: cs("/deposit/?item=bachelorette-ranch-party"),

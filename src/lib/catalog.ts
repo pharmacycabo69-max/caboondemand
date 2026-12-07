@@ -37,12 +37,13 @@ export function markup(cents: number, factor = store.priceMarkup): number {
   const raised = cents * factor;
   return raised >= 10000 ? Math.round(raised / 100) * 100 : Math.round(raised);
 }
+// Every price, own products included, gets the store markup.
 // Own products go first; without categories they fall into "home" (Villa Essentials).
 const data: RawCatalog = {
   ...synced,
   categories: [...synced.categories, ...ownCategories],
   products: [
-    ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple" })),
+    ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple", price: markup(p.price), regularPrice: markup(p.regularPrice) })),
     ...synced.products.map((p) => ({ ...p, price: markup(p.price), regularPrice: markup(p.regularPrice) })),
   ],
 };
