@@ -35,42 +35,49 @@ export default function StoreHome() {
 
   return (
     <main>
-      {/* Hero: one large photo of Cabo, copy on the left, animated free-delivery ticket. */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <Image
-          src="/photos/hero/cabo-yachts.webp"
-          alt="Sailboats anchored by El Arco in Cabo San Lucas at golden hour"
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className="-z-20 object-cover object-[70%_center] brightness-[1.3] saturate-[1.1] hero-zoom"
-        />
-        <div className="absolute inset-0 -z-10 bg-brand-navy/45 lg:bg-[linear-gradient(90deg,rgba(11,27,51,0.82)_0%,rgba(11,27,51,0.5)_38%,transparent_68%)]" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-brand-navy/50 to-transparent" />
-
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-12 md:py-16 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 lg:py-20">
-          <div className="max-w-xl">
+      {/* Hero: one large photo of Cabo. On desktop the copy sits on the sky and the ticket on the
+          open water (bottom left), so El Arco and the yachts stay uncovered. On phones the photo
+          is shown whole, under the copy. */}
+      <section className="relative isolate overflow-hidden bg-brand-navy text-white lg:h-[clamp(680px,calc(100svh-118px),820px)]">
+        <div className="mx-auto flex max-w-6xl flex-col px-4 pt-10 md:pt-14 lg:h-full lg:justify-between lg:py-10">
+          <div className="[text-shadow:0_1px_14px_rgba(11,27,51,0.5)]">
             <p className="eyebrow !text-gold-light">Your concierge in Los Cabos</p>
-            <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight drop-shadow-[0_2px_24px_rgba(11,27,51,0.5)] md:text-6xl lg:text-[68px]">
+            <h1 className="mt-4 font-display text-[44px] font-medium leading-[1.02] tracking-tight md:text-6xl lg:text-[52px] xl:text-[60px]">
               Anything in Cabo,
-              <br />
+              <br className="lg:hidden" />{" "}
               <span className="italic text-gold-light">delivered to you.</span>
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 md:text-lg">
-              Market, wine, restaurants, a doctor, even a custom ring. If it&apos;s in Cabo, we&apos;ll get it.
-            </p>
-            <a
-              href={whatsappHref("Hi, I'm looking for something in Cabo: ")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-gold-dark"
-            >
-              Ask your concierge <ArrowRightIcon className="h-4 w-4" />
-            </a>
+            <div className="mt-5 lg:flex lg:items-center lg:gap-8">
+              <p className="max-w-md text-base leading-relaxed text-white/90 md:text-lg">
+                Market, wine, restaurants, a doctor, even a custom ring. If it&apos;s in Cabo, we&apos;ll get it.
+              </p>
+              <a
+                href={whatsappHref("Hi, I'm looking for something in Cabo: ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-white shadow-lg shadow-black/20 transition [text-shadow:none] hover:bg-gold-dark lg:mt-0"
+              >
+                Ask your concierge <ArrowRightIcon className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
-          <div className="w-full max-w-md lg:self-end lg:justify-self-end">
+          {/* Photo: full-bleed block on phones, background of the whole hero on desktop. */}
+          <div className="relative -mx-4 mt-10 aspect-[3/2] overflow-hidden lg:absolute lg:inset-0 lg:-z-10 lg:m-0 lg:aspect-auto">
+            <Image
+              src="/photos/hero/cabo-arch-yachts-4k.webp"
+              alt="Sailboats anchored by El Arco in Cabo San Lucas at golden hour"
+              fill
+              priority
+              sizes="100vw"
+              quality={90}
+              className="object-cover object-[center_40%] hero-zoom"
+            />
+            {/* Desktop only: a soft shade behind the copy at the top, over the sky. */}
+            <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(11,27,51,0.62)_0%,rgba(11,27,51,0.3)_24%,transparent_42%)] lg:block" />
+          </div>
+
+          <div className="w-full max-w-md py-8 lg:max-w-[460px] lg:py-0">
             <PromoTicket />
           </div>
         </div>
