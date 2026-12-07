@@ -8,6 +8,7 @@ import { formatUSD } from "@/lib/money";
 import { TipSelector } from "@/components/store/TipSelector";
 import { tipLabel } from "@/lib/order";
 import { DeliveryProgress } from "@/components/store/DeliveryProgress";
+import { CartQuickAdds } from "@/components/store/CartQuickAdds";
 
 export default function CartPage() {
   const { items, subtotal, setQty, remove, ready, tip, tipAmount, deliveryFee } = useCart();
@@ -46,7 +47,8 @@ export default function CartPage() {
         {(() => { const n = items.reduce((t, i) => t + i.qty, 0); return `${n} ${n === 1 ? "item" : "items"}`; })()}
       </p>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[1.5fr_1fr]">
+        <div className="min-w-0">
         <ul className="divide-y divide-slate-100">
           {items.map((i) => (
             <li key={i.id} className="flex gap-4 py-4 first:pt-0">
@@ -74,6 +76,8 @@ export default function CartPage() {
             </li>
           ))}
         </ul>
+        <CartQuickAdds />
+        </div>
 
         <aside className="h-fit rounded-3xl bg-sand p-5 md:sticky md:top-32 md:p-6">
           <div className="flex justify-between text-sm"><span>Subtotal</span><span className="font-semibold">{formatUSD(subtotal)}</span></div>

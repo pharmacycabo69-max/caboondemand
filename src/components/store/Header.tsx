@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { departments, store } from "@/config/store";
 import { formatPrice } from "@/lib/money";
 import { site } from "@/config/site";
 import { useCart } from "./CartProvider";
+import { SearchBox } from "./SearchBox";
 import { BagIcon, SearchIcon } from "./Icons";
 
 function DepartmentNav() {
@@ -27,37 +28,13 @@ function DepartmentNav() {
       <Link href="/villa-stocking" className={chip(pathname === "/villa-stocking")}>
         Villa stocking
       </Link>
+      <Link href="/engagement-rings" className={chip(pathname === "/engagement-rings")}>
+        Engagement rings
+      </Link>
       <Link href="/medical" className={chip(active === "medical")}>
         Doctor & IV
       </Link>
     </nav>
-  );
-}
-
-function SearchForm({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?: () => void }) {
-  const router = useRouter();
-  const [q, setQ] = useState("");
-  return (
-    <form
-      role="search"
-      className="relative w-full"
-      onSubmit={(e) => {
-        e.preventDefault();
-        router.push(`/shop?q=${encodeURIComponent(q.trim())}`);
-        onDone?.();
-      }}
-    >
-      <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-      <input
-        type="search"
-        value={q}
-        autoFocus={autoFocus}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder="Search tequila, avocados, sunscreen…"
-        aria-label="Search products"
-        className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
-      />
-    </form>
   );
 }
 
@@ -86,7 +63,7 @@ export function Header() {
           </span>
         </Link>
         <div className="hidden flex-1 md:block">
-          <SearchForm />
+          <SearchBox />
         </div>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <button
@@ -115,7 +92,7 @@ export function Header() {
       </div>
       {searchOpen && (
         <div className="px-4 pb-3 md:hidden">
-          <SearchForm autoFocus onDone={() => setSearchOpen(false)} />
+          <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
         </div>
       )}
       <Suspense fallback={<div className="h-11" />}>

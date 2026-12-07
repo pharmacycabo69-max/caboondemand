@@ -28,7 +28,7 @@ export const services: Service[] = [
     title: "Pharmacy Delivery",
     description:
       "OTC and prescription medicine from a bilingual pharmacy, delivered to your room.",
-    price: "From $25 delivery",
+    price: "From $35 delivery",
     image: { src: "/photos/pharmacy.jpg", alt: "Courier handing a sealed pharmacy bag to a guest at a villa door in Los Cabos" },
     message: "Hi, I need medicine delivered",
   },

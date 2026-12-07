@@ -1,14 +1,25 @@
 // Store settings for the Cabo On Demand delivery shop. Edit here.
 export const store = {
   currency: "usd",
-  // Multiplier applied to every synced catalog price (1.10 = +10%). Own products in
-  // own-products.ts keep the exact price written there. Prices of $100+ round to whole dollars.
+  // Multiplier applied to every catalog price, own products included (1.10 = +10%).
+  // Prices of $100+ round to whole dollars.
   priceMarkup: 1.1,
+  // Extra multipliers on top of priceMarkup for products in these categories (and
+  // their subcategories). `exclude` skips products whose name matches.
+  categoryMarkups: [
+    // Tequila: "Tequila & Mezcal" without the mezcals.
+    { roots: [150], factor: 1.2, exclude: /mezcal/i },
+    // Wine: red, white, rosé and sparkling.
+    { roots: [161, 404, 405], factor: 1.2 },
+  ] as { roots: number[]; factor: number; exclude?: RegExp }[],
+  // One-tap extras shown in the cart (ice, limes, guacamole, Corona 12-pack, chips, water).
+  // Missing or out-of-stock ids are skipped.
+  quickAdds: [5300, 3580, 5738, 3742, 6324, 4716],
   // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
   minimumOrderCents: 7500,
   // Flat delivery fee in cents, waived from freeDeliveryFromCents. Same as the local market
-  // (deliverycabo.com: $25 villa delivery, free from $200). Override with the env vars.
-  deliveryFeeCents: Number(process.env.NEXT_PUBLIC_DELIVERY_FEE_CENTS || 2500),
+  // ($35 villa delivery, free from $200). Override with the env vars.
+  deliveryFeeCents: Number(process.env.NEXT_PUBLIC_DELIVERY_FEE_CENTS || 3500),
   freeDeliveryFromCents: Number(process.env.NEXT_PUBLIC_FREE_DELIVERY_FROM_CENTS || 20000),
   deliveryTime: "60–90 minutes",
   hours: "8:00 AM – 10:00 PM, 7 days a week",

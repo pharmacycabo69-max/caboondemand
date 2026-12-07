@@ -37,6 +37,21 @@ export function markup(cents: number, factor = store.priceMarkup): number {
   const raised = cents * factor;
   return raised >= 10000 ? Math.round(raised / 100) * 100 : Math.round(raised);
 }
+/** Store markup times any extra category markup (tequila, wine) that applies to the product. */
+const syncedParent = new Map(synced.categories.map((c) => [c.id, c.parent]));
+function markupFactor(p: { name: string; categories: number[] }): number {
+  const inTree = (id: number, roots: number[]) => {
+    for (let cur: number | undefined = id; cur; cur = syncedParent.get(cur)) if (roots.includes(cur)) return true;
+    return false;
+  };
+  let factor = store.priceMarkup;
+  for (const rule of store.categoryMarkups) {
+    if (rule.exclude?.test(p.name)) continue;
+    if (p.categories.some((id) => inTree(id, rule.roots))) factor *= rule.factor;
+  }
+  return factor;
+}
+
 // Every price, own products included, gets the store markup.
 // Own products go first; without categories they fall into "home" (Villa Essentials).
 const data: RawCatalog = {
@@ -44,7 +59,10 @@ const data: RawCatalog = {
   categories: [...synced.categories, ...ownCategories],
   products: [
     ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple", price: markup(p.price), regularPrice: markup(p.regularPrice) })),
-    ...synced.products.map((p) => ({ ...p, price: markup(p.price), regularPrice: markup(p.regularPrice) })),
+    ...synced.products.map((p) => {
+      const f = markupFactor(p);
+      return { ...p, price: markup(p.price, f), regularPrice: markup(p.regularPrice, f) };
+    }),
   ],
 };
 
@@ -129,20 +147,85 @@ function normalize(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
+// Guests type in Spanish too: map common words to the English catalog names.
+const SYNONYMS: Record<string, string[]> = {
+  cerveza: ["beer"], hielo: ["ice"], agua: ["water"], vino: ["wine"], tinto: ["red"], espumoso: ["sparkling"],
+  champana: ["champagne"], limon: ["lime", "lemon"], aguacate: ["avocado"], leche: ["milk"], huevo: ["egg"],
+  pan: ["bread"], refresco: ["soda"], cafe: ["coffee"], papa: ["chips", "potato"], botana: ["snack", "chips"],
+  fruta: ["fruit"], carne: ["meat", "beef"], pollo: ["chicken"], pescado: ["fish"], queso: ["cheese"],
+  bloqueador: ["sunscreen"], protector: ["sunscreen"], panal: ["diaper"], flor: ["flower", "rose"],
+  pastel: ["cake"], globo: ["balloon"], masaje: ["massage"], jugo: ["juice"], toalla: ["towel"],
+  totopo: ["tortilla chips", "nachos"], chela: ["beer"], ron: ["rum"], ginebra: ["gin"], medicina: ["medicine"], sunblock: ["sunscreen"], booze: ["liquor", "tequila", "vodka"],
+};
+
+/** Singular-ish form: "limones" → "limon", "beers" → "beer". */
+function stem(t: string) {
+  if (t.length > 5 && t.endsWith("es")) return t.slice(0, -2);
+  if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0, -1);
+  return t;
+}
+
+/** Each search word with its alternatives (singular form and synonyms). */
+function searchTerms(q: string): string[][] {
+  return normalize(q)
+    .split(/[^a-z0-9ñ]+/)
+    .filter(Boolean)
+    .map((t) => {
+      const alts = new Set([t, stem(t), stem(stem(t))]);
+      for (const a of [...alts]) for (const s of SYNONYMS[a] ?? []) alts.add(s);
+      return [...alts];
+    });
+}
+
+const searchIndex = new Map<number, { name: string; cats: string }>();
+function indexOf(p: Product) {
+  let entry = searchIndex.get(p.id);
+  if (!entry) {
+    const cats = new Set(p.categories.flatMap(ancestors).map((id) => categoryById.get(id)?.name ?? ""));
+    entry = { name: ` ${normalize(p.name)}`, cats: ` ${normalize([...cats].join(" "))}` };
+    searchIndex.set(p.id, entry);
+  }
+  return entry;
+}
+
+/** 0 when a word is missing; otherwise higher for word-start name hits than category-only hits. */
+function matchScore(p: Product, terms: string[][]): number {
+  const { name, cats } = indexOf(p);
+  let score = p.image ? 0.5 : 0;
+  for (const alts of terms) {
+    let best = 0;
+    for (const t of alts) {
+      const inCats = cats.includes(` ${t}`);
+      // Name and category both match ("Bag of ice" in "Ice & Plastics") beats a passing mention.
+      if (name.includes(` ${t}`)) best = Math.max(best, (inCats ? 4 : 3) + (` ${name} `.includes(` ${t} `) ? 0.5 : 0));
+      else if (name.includes(t)) best = Math.max(best, 2);
+      else if (inCats) best = Math.max(best, 1);
+    }
+    if (!best) return 0;
+    score += best;
+  }
+  // Shorter names are more specific: "Bag of ice" before "Champagne with Ice Bucket".
+  return score + 1 - Math.min(name.length, 100) / 100;
+}
+
 export type Query = { dept?: DepartmentSlug; category?: number; q?: string; page?: number; pageSize?: number };
 
 export function searchProducts({ dept, category, q, page = 1, pageSize = 48 }: Query) {
-  const terms = q ? normalize(q).split(/\s+/).filter(Boolean) : [];
+  const terms = q ? searchTerms(q) : [];
+  const scores = new Map<number, number>();
   const filtered = products.filter((p) => {
     if (!p.inStock) return false;
     if (dept && p.department !== dept) return false;
     if (category && !p.categories.some((c) => ancestors(c).includes(category))) return false;
     if (terms.length) {
-      const name = normalize(p.name);
-      if (!terms.every((t) => name.includes(t))) return false;
+      const score = matchScore(p, terms);
+      if (!score) return false;
+      scores.set(p.id, score);
     }
     return true;
   });
+  // Best matches first: name hits before category-only hits, products with photos first.
+  if (terms.length) filtered.sort((a, b) => scores.get(b.id)! - scores.get(a.id)!);
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(Math.max(1, page), pages);
   return {

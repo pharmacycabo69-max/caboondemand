@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/components/store/CartProvider";
 import { store } from "@/config/store";
 import { formatUSD } from "@/lib/money";
@@ -20,6 +20,18 @@ import {
   type CustomerDetails,
 } from "@/lib/order";
 import { trackContact, whatsappHref } from "@/lib/contact";
+
+// Contact and address are remembered on this device so the next order is one tap.
+const SAVED_KEY = "cod-customer";
+const SAVED_FIELDS = ["name", "phone", "email", "zone", "address"] as const;
+
+function rememberCustomer(form: CustomerDetails) {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(Object.fromEntries(SAVED_FIELDS.map((k) => [k, form[k] ?? ""]))));
+  } catch {
+    /* private mode: nothing to remember */
+  }
+}
 
 const empty: CustomerDetails = { name: "", phone: "", email: "", address: "", zone: "", deliveryTime: "", notes: "", ageConfirmed: false };
 
@@ -41,6 +53,19 @@ export default function CheckoutPage() {
     return { ...empty, deliveryDate: first.date, deliverySlot: first.slot };
   });
   const [errors, setErrors] = useState<string[]>([]);
+  const [returning, setReturning] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "null") as Partial<CustomerDetails> | null;
+      if (!saved?.name) return;
+      const zone = saved.zone && (store.zones as readonly string[]).includes(saved.zone) ? saved.zone : "";
+      setForm((f) => ({ ...f, ...saved, zone }));
+      setReturning(true);
+    } catch {
+      /* ignore a corrupt entry */
+    }
+  }, []);
   const [busy, setBusy] = useState(false);
 
   const lines = items.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, department: i.department }));
@@ -73,6 +98,7 @@ export default function CheckoutPage() {
 
   async function payByCard() {
     if (!check()) return;
+    rememberCustomer(form);
     setBusy(true);
     try {
       const res = await fetch("/api/checkout", {
@@ -94,6 +120,7 @@ export default function CheckoutPage() {
 
   function orderOnWhatsApp() {
     if (!check()) return;
+    rememberCustomer(form);
     trackContact("whatsapp", "checkout-order");
     window.open(whatsappHref(whatsappOrderMessage(lines, withSchedule(), deliveryFee, tip), true), "_blank", "noopener,noreferrer");
   }
@@ -116,7 +143,9 @@ export default function CheckoutPage() {
     <main className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:py-10">
       <form className="order-2 min-w-0 space-y-4 md:order-1" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
         <h1 className="font-display text-3xl font-semibold text-brand-navy">Delivery details</h1>
-        <p className="-mt-2 text-sm text-slate-500">Order now for today, or schedule it for the day you arrive.</p>
+        <p className="-mt-2 text-sm text-slate-500">
+          {returning ? `Welcome back, ${form.name.split(" ")[0]}. We filled in your details from last time.` : "Order now for today, or schedule it for the day you arrive."}
+        </p>
         <label className={label}>Full name<input className={input} value={form.name} onChange={set("name")} autoComplete="name" required /></label>
         <label className={label}>WhatsApp / phone<input className={input} value={form.phone} onChange={set("phone")} autoComplete="tel" inputMode="tel" required /></label>
         <label className={label}>Email (for your receipt, optional)<input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" /></label>
@@ -127,7 +156,7 @@ export default function CheckoutPage() {
             {store.zones.map((z) => <option key={z} value={z}>{z}</option>)}
           </select>
         </label>
-        <label className={label}>Villa, hotel or address<textarea className={input} rows={2} value={form.address} onChange={set("address")} placeholder="Villa name, unit, neighborhood (e.g. Villa Azul, Pedregal)" required /></label>
+        <label className={label}>Villa, hotel or address<textarea className={input} rows={2} value={form.address} onChange={set("address")} autoComplete="street-address" placeholder="Villa name, unit, neighborhood (e.g. Villa Azul, Pedregal)" required /></label>
 
         <fieldset className="min-w-0 space-y-3">
           <legend className={label}>Delivery day</legend>
