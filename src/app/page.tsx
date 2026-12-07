@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { departments, store } from "@/config/store";
 import { productsByIds, shelf } from "@/lib/catalog";
-import { ContactButton } from "@/components/ContactButton";
 import { SearchBox } from "@/components/store/SearchBox";
 import { PromoTicket } from "@/components/store/PromoTicket";
 import { whatsappHref } from "@/lib/contact";
@@ -31,6 +30,14 @@ const everything = [
   { label: "Flowers & cakes", href: "/shop?d=celebrations" },
   { label: "Experiences", href: "/shop?d=experiences" },
   { label: "Engagement rings", href: "/engagement-rings" },
+];
+
+// Concierge services band (photos: Unsplash License / Cabo Surprise).
+const services = [
+  { href: "/restaurants", src: "https://www.cabosurprise.com/photos/anniversary.jpg", alt: "Dinner table on a terrace in Los Cabos", kicker: "Restaurants", title: "Cabo’s best tables, at your villa", cta: "See restaurants" },
+  { href: "/villa-stocking", src: "/photos/hero/market.webp", alt: "Fresh tropical fruit", kicker: "Villa stocking", title: "A full fridge before you land", cta: "Plan my arrival" },
+  { href: "/medical", src: "/photos/doctor.jpg", alt: "Doctor arriving at a villa", kicker: "Doctor & IV", title: "Care at your door, within the hour", cta: "Medical services" },
+  { href: "/engagement-rings", src: "/photos/hero-ring.webp", alt: "Diamond engagement ring", kicker: "Engagement rings", title: "A custom ring for the proposal", cta: "Design a ring" },
 ];
 
 const shelfCopy: Record<string, string> = {
@@ -156,20 +163,33 @@ export default function StoreHome() {
         </div>
       </section>
 
-      {/* Villa stocking promo */}
-      <section className="mx-auto max-w-6xl px-4 pt-14">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-sand px-6 py-8 lg:flex-row lg:items-center md:px-12 md:py-10">
+      {/* Concierge services: what we do beyond the catalog */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 md:pt-24">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Arriving soon?</p>
-            <h2 className="mt-2 font-display text-2xl font-medium text-brand-navy md:text-3xl">Walk into a fully stocked villa.</h2>
-            <p className="mt-2 max-w-lg text-sm text-slate-600">Send your list, pick your arrival time, and we&apos;ll have the fridge, bar and pantry ready before you land.</p>
+            <p className="eyebrow">Beyond the store</p>
+            <h2 className="mt-2 max-w-2xl font-display text-3xl font-medium leading-tight text-brand-navy md:text-[40px]">
+              Your concierge for <span className="italic text-gold-dark">everything else.</span>
+            </h2>
           </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link href="/villa-stocking" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-navy px-7 font-semibold text-white transition hover:bg-brand-navy/90">
-              Plan my arrival <ArrowRightIcon className="h-4 w-4" />
+          <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+            Dinner from the best tables in town, a stocked villa on arrival, a doctor at your door or the ring for the proposal. One message is all it takes.
+          </p>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+          {services.map((s) => (
+            <Link key={s.href} href={s.href} className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-brand-navy">
+              <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/55 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white md:p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light">{s.kicker}</p>
+                <p className="mt-1.5 font-display text-[17px] leading-snug sm:text-xl md:text-2xl">{s.title}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 transition group-hover:text-gold-light">
+                  {s.cta} <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
             </Link>
-            <ContactButton kind="whatsapp" label="Send my list" message="Hi, I'd like to stock my villa before arrival" variant="card" className="h-12 whitespace-nowrap !rounded-full bg-white" />
-          </div>
+          ))}
         </div>
       </section>
 
@@ -217,21 +237,6 @@ export default function StoreHome() {
         </div>
       </section>
 
-      {/* Medical promo */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <Link href="/medical" className="group grid overflow-hidden rounded-3xl bg-brand-navy text-white md:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/photos/doctor.jpg" alt="Doctor arriving at a villa in Los Cabos" loading="lazy" className="h-56 w-full object-cover md:h-full" />
-          <div className="p-7 md:p-12">
-            <p className="eyebrow !text-gold-light">Cabo On Demand Medical</p>
-            <h2 className="mt-3 font-display text-2xl font-medium md:text-4xl">A doctor, IV therapy or prescription, at your villa.</h2>
-            <p className="mt-3 text-sm text-white/70">Bilingual nurses and physicians, usually within the hour, priced in USD up front.</p>
-            <span className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-gold px-6 font-semibold text-white transition group-hover:bg-gold-dark">
-              Doctor & IV services <ArrowRightIcon className="h-4 w-4" />
-            </span>
-          </div>
-        </Link>
-      </section>
     </main>
   );
 }

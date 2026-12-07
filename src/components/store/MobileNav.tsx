@@ -28,7 +28,7 @@ export function MobileNav() {
           <BagIcon />
           Cart
           {ready && count > 0 && (
-            <span className="absolute left-1/2 top-1 ml-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">
+            <span className="absolute left-1/2 top-1 ml-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-white">
               {count}
             </span>
           )}

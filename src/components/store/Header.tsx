@@ -89,7 +89,7 @@ export function Header() {
             <BagIcon />
             <span className="hidden text-sm font-semibold md:inline">Cart</span>
             {ready && count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[11px] font-bold text-white md:static md:bg-white md:text-brand-navy">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-bold text-white md:static md:bg-white md:text-brand-navy">
                 {count}
               </span>
             )}

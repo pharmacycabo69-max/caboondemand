@@ -82,22 +82,21 @@ export default async function ProductPage({ params }: { params: Params }) {
               <img src={product.image} alt={product.name} className="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
             )}
             {product.regularPrice > product.price && (
-              <span className="absolute left-4 top-4 rounded-full bg-coral px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Sale</span>
+              <span className="absolute left-4 top-4 rounded-full bg-brand-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">Sale</span>
             )}
           </div>
           <div className="md:py-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-green">{category?.name ?? dept.name}</p>
-            <h1 className="mt-2 font-display text-[28px] font-semibold leading-tight text-brand-navy md:text-4xl">{product.name}</h1>
+            <p className="eyebrow">{category?.name ?? dept.name}</p>
+            <h1 className="mt-2 font-display text-[30px] font-medium leading-tight tracking-tight text-brand-navy md:text-[42px]">{product.name}</h1>
             <p className="mt-4 flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "Price on request"}</span>
+              <span className="font-display text-[34px] font-medium tabular-nums text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "Price on request"}</span>
               {product.regularPrice > product.price && (
                 <span className="text-lg text-slate-400 line-through">{formatPrice(product.regularPrice)}</span>
               )}
             </p>
             {product.description && <p className="mt-5 leading-relaxed text-slate-600">{product.description}</p>}
             {isAlcohol && (
-              <p className="mt-5 flex gap-2 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-                <span aria-hidden>🪪</span>
+              <p className="mt-5 border-l-2 border-gold bg-sand/70 py-3 pl-4 pr-3 text-sm text-slate-700">
                 Alcohol is sold only to adults {store.alcoholMinAge}+. A valid government ID is required at delivery.
               </p>
             )}

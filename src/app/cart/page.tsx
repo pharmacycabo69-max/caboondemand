@@ -21,7 +21,7 @@ export default function CartPage() {
     return (
       <main className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 py-16 text-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sand text-brand-green"><BagIcon className="h-7 w-7" /></span>
-        <h1 className="mt-5 font-display text-3xl font-semibold text-brand-navy">Your cart is empty</h1>
+        <h1 className="mt-5 font-display text-3xl font-medium text-brand-navy">Your cart is empty</h1>
         <p className="mt-2 text-slate-600">Groceries, drinks, flowers and more, delivered to your villa.</p>
         <Link href="/shop" className="mt-7 inline-flex h-14 items-center rounded-full bg-brand-navy px-8 font-semibold text-white">Start shopping</Link>
       </main>
@@ -42,7 +42,7 @@ export default function CartPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 md:py-10">
-      <h1 className="font-display text-3xl font-semibold text-brand-navy">Your cart</h1>
+      <h1 className="font-display text-3xl font-medium text-brand-navy">Your cart</h1>
       <p className="mt-1 text-sm text-slate-500">
         {(() => { const n = items.reduce((t, i) => t + i.qty, 0); return `${n} ${n === 1 ? "item" : "items"}`; })()}
       </p>

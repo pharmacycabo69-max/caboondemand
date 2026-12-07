@@ -142,7 +142,7 @@ export default function CheckoutPage() {
   return (
     <main className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:py-10">
       <form className="order-2 min-w-0 space-y-4 md:order-1" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
-        <h1 className="font-display text-3xl font-semibold text-brand-navy">Delivery details</h1>
+        <h1 className="font-display text-3xl font-medium text-brand-navy">Delivery details</h1>
         <p className="-mt-2 text-sm text-slate-500">
           {returning ? `Welcome back, ${form.name.split(" ")[0]}. We filled in your details from last time.` : "Order now for today, or schedule it for the day you arrive."}
         </p>
@@ -246,7 +246,7 @@ export default function CheckoutPage() {
       </form>
 
       <aside className="order-1 h-fit rounded-3xl bg-sand p-5 md:sticky md:top-32 md:order-2 md:p-6">
-        <h2 className="font-display text-xl font-semibold text-brand-navy">Order summary</h2>
+        <h2 className="font-display text-xl font-medium text-brand-navy">Order summary</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {items.map((i) => (
             <li key={i.id} className="flex justify-between gap-3">

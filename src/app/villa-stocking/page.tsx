@@ -64,8 +64,8 @@ export default function VillaStockingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <section className="bg-brand-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 md:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-coral">Villa stocking · Los Cabos</p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-tight md:text-5xl">Arrive to a stocked villa.</h1>
+          <p className="eyebrow !text-gold-light">Villa stocking · Los Cabos</p>
+          <h1 className="mt-3 max-w-2xl font-display text-4xl font-medium leading-tight md:text-5xl">Arrive to a stocked villa.</h1>
           <p className="mt-4 max-w-xl text-white/80">
             Order your groceries before the trip, pick your arrival day, and we’ll have water, coffee, breakfast and drinks waiting for you in{" "}
             {store.zones.slice(0, 3).join(", ")} and beyond.
@@ -86,7 +86,7 @@ export default function VillaStockingPage() {
         {steps.map(([title, text], i) => (
           <div key={title} className="rounded-3xl bg-sand p-6">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy text-sm font-bold text-white">{i + 1}</span>
-            <h2 className="mt-4 font-display text-xl font-semibold text-brand-navy">{title}</h2>
+            <h2 className="mt-4 font-display text-xl font-medium text-brand-navy">{title}</h2>
             <p className="mt-1 text-sm text-slate-600">{text}</p>
           </div>
         ))}
@@ -103,7 +103,7 @@ export default function VillaStockingPage() {
       ))}
 
       <section className="mx-auto max-w-3xl px-4 py-12">
-        <h2 className="font-display text-3xl font-semibold text-brand-navy">Villa stocking questions</h2>
+        <h2 className="font-display text-3xl font-medium text-brand-navy">Villa stocking questions</h2>
         <div className="mt-6 divide-y divide-slate-200">
           {faqs.map((f) => (
             <details key={f.q} className="group py-4">

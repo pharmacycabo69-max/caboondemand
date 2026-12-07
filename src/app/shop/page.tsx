@@ -46,14 +46,14 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
   return (
     <main>
-      <section className="bg-sand">
-        <div className="mx-auto max-w-6xl px-4 py-7 md:py-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-green">{deptInfo ? "Department" : "Shop"}</p>
-          <h1 className="mt-1 font-display text-3xl font-semibold text-brand-navy md:text-4xl">
+      <section className="bg-brand-navy text-white">
+        <div className="mx-auto max-w-6xl px-4 py-9 md:py-12">
+          <p className="eyebrow !text-gold-light">{deptInfo ? "Department" : "Shop"}</p>
+          <h1 className="mt-2 font-display text-[34px] font-medium leading-tight md:text-5xl">
             {title}
-            {q && <span className="font-sans text-xl font-normal text-slate-500"> · “{q}”</span>}
+            {q && <span className="font-sans text-xl font-normal text-white/50"> · “{q}”</span>}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-white/60">
             {deptInfo && !category ? `${deptInfo.tagline} · ` : ""}
             {result.total.toLocaleString("en-US")} products
           </p>
@@ -95,7 +95,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </div>
         ) : (
           <div className="mx-auto max-w-md py-16 text-center">
-            <p className="font-display text-2xl font-semibold text-brand-navy">Nothing found</p>
+            <p className="font-display text-2xl font-medium text-brand-navy">Nothing found</p>
             <p className="mt-2 text-slate-600">Can’t find it? Message us on WhatsApp and we’ll source it for you.</p>
             <ContactButton kind="whatsapp" label="Ask on WhatsApp" message={`Hi, I'm looking for: ${q ?? ""}`} className="mt-6 !rounded-full" />
           </div>

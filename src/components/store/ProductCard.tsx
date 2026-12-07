@@ -12,7 +12,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     <div className="group flex flex-col">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden rounded-2xl bg-ivory ring-1 ring-sand-dark/70 transition-shadow group-hover:shadow-lg group-hover:shadow-brand-navy/5"
+        className="relative block aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-sand-dark transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-brand-navy/10 group-hover:ring-gold/40"
       >
         {product.image ? (
           // Catalog images are pre-sized WebP files; skip Vercel image optimization.
@@ -21,7 +21,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             src={product.image}
             alt={product.name}
             loading={priority ? "eager" : "lazy"}
-            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${photo ? "object-cover" : "object-contain p-4 mix-blend-multiply"}`}
+            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${photo ? "object-cover" : "object-contain p-5 mix-blend-multiply"}`}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-sm text-slate-400">No image</div>
@@ -32,21 +32,21 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-1.5 px-0.5 pt-2.5">
+      <div className="flex flex-1 flex-col gap-1 px-0.5 pt-3">
+        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-[2.5rem] text-[13px] leading-5 text-slate-700 transition hover:text-brand-navy">
+          {product.name}
+        </Link>
         <div className="flex items-baseline gap-2">
           {product.price > 0 ? (
             <>
-              <span className="text-base font-semibold text-brand-navy">{formatPrice(product.price)}</span>
+              <span className="font-display text-lg font-medium tabular-nums text-brand-navy">{formatPrice(product.price)}</span>
               {onSale && <span className="text-xs text-slate-400 line-through">{formatPrice(product.regularPrice)}</span>}
             </>
           ) : (
             <span className="text-sm font-semibold text-brand-navy">Price on request</span>
           )}
         </div>
-        <Link href={`/product/${product.slug}`} className="line-clamp-2 min-h-[2.5rem] text-[13px] leading-5 text-slate-600 hover:text-brand-navy">
-          {product.name}
-        </Link>
-        <div className="mt-auto pt-1">
+        <div className="mt-auto pt-2">
           {product.purchasable ? (
             <AddToCartButton
               item={{

@@ -19,7 +19,7 @@ export function DeliveryProgress({ className = "" }: { className?: string }) {
     message = <>Add <b>{formatUSD(min - subtotal)}</b> to reach the {formatUSD(min)} order minimum.</>;
   } else if (free > 0 && subtotal < free) {
     goal = free;
-    tone = "bg-amber-400";
+    tone = "bg-gold";
     message = <>Add <b>{formatUSD(free - subtotal)}</b> more for <b>free delivery</b>.</>;
   } else {
     goal = Math.max(1, subtotal);
