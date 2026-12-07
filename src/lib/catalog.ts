@@ -34,8 +34,8 @@ type RawCatalog = {
 
 const synced = raw as RawCatalog;
 
-// Approved products from our own suppliers (Own Catalog Engine, scripts/import-own-catalog.mjs).
-// Only visible statuses reach the site; prices are our own retail prices (no markup applied).
+// Own Catalog Engine products (scripts/import-own-catalog.ts). Only visible statuses reach the
+// site; retailPrice is already our final price (no markup applied here).
 const ownCatalog = (ownCatalogRaw as OwnCatalogProduct[]).filter((p) => isVisible(p.status));
 
 /** Applies store.priceMarkup; $100+ prices round to whole dollars, smaller ones to cents. */
@@ -133,6 +133,14 @@ const cleanText = (text: string) => text.replace(/\bwith Delivery ?Cabo\b/gi, "w
 
 const sourceSlugs = new Set(data.products.map((p) => p.slug));
 
+/** Our own short text for products without a description (we never reuse a source's copy). */
+function defaultDescription(name: string, department: DepartmentSlug) {
+  const where = "delivered to your villa, condo, hotel or yacht in Cabo San Lucas, San José del Cabo and the Tourist Corridor.";
+  if (department === "liquor") return `${name}, ${where} Adults ${store.alcoholMinAge}+ only: the person receiving the order shows a valid ID at delivery.`;
+  if (department === "pharmacy") return `${name}, ${where} Over-the-counter product: read the label, and ask a pharmacist or doctor if you're unsure.`;
+  return `${name}, ${where}`;
+}
+
 export const products: Product[] = data.products.map((p) => {
   const department = departmentOfCategories(p.categories);
   const slug = cleanSlug(p.slug);
@@ -141,7 +149,7 @@ export const products: Product[] = data.products.map((p) => {
     // Fall back to the source slug if the clean one is taken by another product.
     slug: slug !== p.slug && sourceSlugs.has(slug) ? p.slug : slug,
     name: cleanName(p.name),
-    description: p.description ? cleanText(p.description) : p.description,
+    description: p.description ? cleanText(p.description) : defaultDescription(cleanName(p.name), department),
     department,
     // Experiences and items without a price are booked/quoted on WhatsApp.
     purchasable: p.inStock && p.price > 0 && department !== "experiences",
@@ -166,8 +174,9 @@ export function getProduct(slug: string) {
   return productBySlug.get(slug);
 }
 
+/** Ids below 800000 are the historical product ids (old carts, config lists): same product + 800000. */
 export function getProductById(id: number) {
-  return productById.get(id);
+  return productById.get(id) ?? (id > 0 && id < 100000 ? productById.get(800000 + id) : undefined);
 }
 
 export function getCategory(id: number) {

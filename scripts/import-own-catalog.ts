@@ -78,6 +78,7 @@ function normalize(r: Record<string, unknown>): Partial<OwnCatalogProduct> {
     supplierProductId: str("supplierProductId"),
     supplierCost: cents(r.supplierCost),
     retailPrice: cents(r.retailPrice),
+    priceBasis: str("priceBasis") as OwnCatalogProduct["priceBasis"],
     currency: (str("currency") ?? "USD") as "USD",
     taxClass: str("taxClass"),
     image: str("image"),

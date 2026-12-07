@@ -18,7 +18,6 @@ export function PromoTicket() {
     <div className="ticket-anim relative drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]">
       <Link
         href="/shop"
-        aria-label={`Free delivery on orders over ${formatPrice(store.freeDeliveryFromCents)}. Start shopping`}
         style={{ WebkitMask: notchMask, mask: notchMask }}
         className="ticket-shine group relative flex overflow-hidden rounded-2xl bg-gradient-to-br from-[#f6ebd0] via-gold-light to-[#c9a96e] text-brand-navy [--cut:112px] sm:[--cut:136px]"
       >

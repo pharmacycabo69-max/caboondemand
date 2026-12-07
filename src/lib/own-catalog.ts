@@ -1,7 +1,10 @@
 // Own Catalog Engine V1: the schema and validation for products Cabo On Demand sells from
 // its own, authorized sources. Used by the site (src/lib/catalog.ts) and by the importer
-// (scripts/import-own-catalog.mjs). No source-store data: every product needs a supplier,
-// our own retail price, and an image we have the right to use (or none).
+// (scripts/import-own-catalog.ts). Every product needs our own retail price and an image we
+// have the right to use (or none). Prices come from a supplier cost (priceBasis "supplier_cost",
+// the default: supplier + cost required) or, until suppliers are confirmed, from a market
+// reference price plus our markup (priceBasis "market_reference": no supplier or cost yet,
+// flagged as a warning). Never source-store photos or descriptions.
 //
 // Only status "published" products are shown and sold; "out_of_stock" and "on_request" are
 // shown but not sold online. Everything else stays private.
@@ -11,6 +14,9 @@ export type Status = (typeof STATUSES)[number];
 
 export const IMAGE_RIGHTS = ["own_photo", "supplier_licensed", "manufacturer_licensed", "stock_licensed", "none"] as const;
 export type ImageRights = (typeof IMAGE_RIGHTS)[number];
+
+export const PRICE_BASES = ["supplier_cost", "market_reference"] as const;
+export type PriceBasis = (typeof PRICE_BASES)[number];
 
 export type OwnCatalogProduct = {
   id: number; // 800000–899999
@@ -25,16 +31,17 @@ export type OwnCatalogProduct = {
   presentation?: string; // e.g. "Bottle", "Pack of 6"
   size?: string; // e.g. "750"
   unit?: string; // e.g. "ml"
-  supplier: string; // supplier id from src/data/suppliers.json
+  supplier?: string; // supplier id from src/data/suppliers.json (required for supplier_cost)
   supplierProductId?: string;
-  supplierCost: number; // cents, what we pay
+  supplierCost?: number; // cents, what we pay (required for supplier_cost)
   retailPrice: number; // cents, what the customer pays (our own price)
+  priceBasis?: PriceBasis; // default supplier_cost
   currency: "USD";
   taxClass?: string; // e.g. "IVA 16%", "IVA 0%", "IEPS"
   image?: string; // path under /photos/products/ or an https URL we may use
   imageSource?: string; // who took/licensed it
   imageRights: ImageRights;
-  verifiedAt: string; // YYYY-MM-DD: last time price and availability were checked
+  verifiedAt?: string; // YYYY-MM-DD: last time price and availability were checked with a supplier
   status: Status;
 };
 
@@ -42,7 +49,7 @@ export type OwnCatalogProduct = {
 export const MIN_MARGIN = 0.15;
 
 export const grossMargin = (p: Pick<OwnCatalogProduct, "supplierCost" | "retailPrice">) =>
-  p.retailPrice > 0 ? (p.retailPrice - p.supplierCost) / p.retailPrice : 0;
+  p.retailPrice > 0 && p.supplierCost !== undefined ? (p.retailPrice - p.supplierCost) / p.retailPrice : 0;
 
 /** Errors block import or publication; warnings are shown in the preview. */
 export function validateProduct(p: Partial<OwnCatalogProduct>, knownCategories: Set<number>, knownSuppliers: Set<string>) {
@@ -51,7 +58,13 @@ export function validateProduct(p: Partial<OwnCatalogProduct>, knownCategories: 
   const req = (k: keyof OwnCatalogProduct) => {
     if (p[k] === undefined || p[k] === null || p[k] === "") errors.push(`${k} is required`);
   };
-  (["id", "sku", "name", "slug", "category", "supplier", "supplierCost", "retailPrice", "currency", "imageRights", "verifiedAt", "status"] as const).forEach(req);
+  (["id", "sku", "name", "slug", "category", "retailPrice", "currency", "imageRights", "status"] as const).forEach(req);
+  if (p.priceBasis !== undefined && !PRICE_BASES.includes(p.priceBasis)) errors.push(`priceBasis must be one of ${PRICE_BASES.join(", ")}`);
+  if (p.priceBasis === "market_reference") {
+    warnings.push("priced from a market reference: supplier and cost not confirmed yet");
+  } else {
+    (["supplier", "supplierCost", "verifiedAt"] as const).forEach(req);
+  }
 
   if (p.id !== undefined && !(Number.isInteger(p.id) && p.id >= 800000 && p.id < 900000)) errors.push("id must be an integer 800000–899999");
   if (p.slug && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) errors.push("slug must be lowercase words joined by -");

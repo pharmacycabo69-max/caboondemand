@@ -35,3 +35,34 @@ test("catalog holds no customer or order data", () => {
   const keys = new Set(catalog.products.flatMap((p: object) => Object.keys(p)));
   for (const k of ["email", "billing", "shipping", "customer", "orders"]) assert.ok(!keys.has(k));
 });
+
+test("every own-catalog product passes the Own Catalog Engine validation", async () => {
+  const { validateProduct } = await import("../src/lib/own-catalog.ts");
+  const cats = new Set<number>(catalog.categories.map((c: { id: number }) => c.id));
+  const suppliers = new Set<string>(JSON.parse(readFileSync(new URL("../src/data/suppliers.json", import.meta.url), "utf8")).map((s: { id: string }) => s.id));
+  const ids = new Set<number>();
+  const slugs = new Set<string>();
+  for (const p of ownCatalog) {
+    const { errors } = validateProduct(p, cats, suppliers);
+    assert.deepEqual(errors, [], `${p.sku}: ${errors.join("; ")}`);
+    assert.ok(!ids.has(p.id) && !slugs.has(p.slug), `duplicate ${p.sku}`);
+    ids.add(p.id);
+    slugs.add(p.slug);
+    assert.ok(!p.image, `${p.sku}: images must be our own (none imported)`);
+  }
+});
+
+test("no prescription-only medicines are sold online", () => {
+  const rx = /amoxi|azitro|ciproflox|cefalex|clonazep|alprazol|diazep|tramadol|zolpidem|sildenaf|tadalaf|viagra|ozempic|semaglut|insulin|prednis|antibiot/i;
+  assert.deepEqual(ownCatalog.filter((p: { name: string }) => rx.test(p.name)).map((p: { name: string }) => p.name), []);
+});
+
+test("retired and renamed legacy slugs never collide with live products", () => {
+  const legacy = JSON.parse(readFileSync(new URL("../src/data/legacy-slugs.json", import.meta.url), "utf8"));
+  const live = new Set(ownCatalog.map((p: { slug: string }) => p.slug));
+  for (const s of legacy.retired) assert.ok(!live.has(s), `retired slug is live: ${s}`);
+  for (const [from, to] of Object.entries(legacy.renamed)) {
+    assert.ok(!live.has(from), `renamed slug is live: ${from}`);
+    assert.ok(live.has(to as string), `redirect target missing: ${to}`);
+  }
+});

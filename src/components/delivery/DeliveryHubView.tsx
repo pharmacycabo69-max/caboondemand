@@ -78,8 +78,7 @@ export function DeliveryHubView({ locale }: { locale: Locale }) {
           {pages.map((p) => (
             <li key={p.slug}>
               <Link href={p.path} className="group flex h-full gap-4 rounded-3xl border border-sand-dark bg-white p-4 transition hover:border-gold/50 hover:shadow-lg hover:shadow-brand-navy/5">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl bg-sand object-cover" />
+                <Image src={p.image} alt="" width={80} height={80} sizes="80px" className="h-20 w-20 shrink-0 rounded-2xl bg-sand object-cover" />
                 <div className="min-w-0">
                   <p className="font-display text-lg leading-tight text-brand-navy">{t.cardName(p.name)}</p>
                   <p className="mt-1 line-clamp-2 text-sm text-slate-600">{p.items.slice(0, 4).join(", ")}</p>

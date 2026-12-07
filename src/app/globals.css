@@ -65,7 +65,8 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  /* gold-dark: 4.9:1 on white (WCAG AA for small text); gold alone is 3.1:1. */
+  color: var(--color-gold-dark);
 }
 
 ::selection {

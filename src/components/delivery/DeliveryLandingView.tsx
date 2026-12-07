@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { store } from "@/config/store";
 import { shelf, stockedDepartments } from "@/lib/catalog";
@@ -81,8 +82,7 @@ export function DeliveryLandingView({ page }: { page: LocalizedPage }) {
             </div>
           </div>
           <div className="relative hidden aspect-square overflow-hidden rounded-3xl bg-white md:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={page.image} alt={page.imageAlt} className="h-full w-full object-cover" />
+            <Image src={page.image} alt={page.imageAlt} fill priority sizes="(min-width: 768px) 450px, 0px" className="object-cover" />
           </div>
         </div>
       </section>

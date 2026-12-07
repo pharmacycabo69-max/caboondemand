@@ -1,1 +1,1 @@
-id,sku,gtin,brand,name,slug,category,description,ingredients,presentation,size,unit,supplier,supplierProductId,supplierCost,retailPrice,currency,taxClass,image,imageSource,imageRights,verifiedAt,status
+id,sku,gtin,brand,name,slug,category,description,ingredients,presentation,size,unit,supplier,supplierProductId,supplierCost,retailPrice,priceBasis,currency,taxClass,image,imageSource,imageRights,verifiedAt,status
