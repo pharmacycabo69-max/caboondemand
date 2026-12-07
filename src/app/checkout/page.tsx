@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/store/CartProvider";
+import { track } from "@/lib/analytics";
 import { store } from "@/config/store";
 import { formatUSD } from "@/lib/money";
 import {
@@ -67,6 +68,12 @@ export default function CheckoutPage() {
     }
   }, []);
   const [busy, setBusy] = useState(false);
+  const [checkoutTracked, setCheckoutTracked] = useState(false);
+  useEffect(() => {
+    if (!ready || checkoutTracked || !items.length) return;
+    setCheckoutTracked(true);
+    track.beginCheckout(items);
+  }, [ready, items, checkoutTracked]);
 
   const lines = items.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, department: i.department }));
   const alcohol = hasAlcohol(lines);
@@ -99,6 +106,8 @@ export default function CheckoutPage() {
   async function payByCard() {
     if (!check()) return;
     rememberCustomer(form);
+    track.addShippingInfo(items, form.zone ?? "");
+    track.addPaymentInfo(items);
     setBusy(true);
     try {
       const res = await fetch("/api/checkout", {

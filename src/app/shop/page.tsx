@@ -5,6 +5,7 @@ import { departmentCategories, getCategory, searchProducts } from "@/lib/catalog
 import { ProductCard } from "@/components/store/ProductCard";
 import { ExperienceBanner } from "@/components/store/ExperienceBanner";
 import { ContactButton } from "@/components/ContactButton";
+import { TrackSearch, TrackViewItemList } from "@/components/analytics/TrackEvents";
 
 type SearchParams = Promise<{ d?: string; c?: string; q?: string; page?: string }>;
 
@@ -56,6 +57,11 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
   return (
     <main>
+      {q && <TrackSearch term={q} />}
+      <TrackViewItemList
+        listName={q ? "search" : (title ?? "shop")}
+        items={result.items.slice(0, 20).map((p) => ({ id: p.id, name: p.name, price: p.price, department: p.department }))}
+      />
       <section className="bg-brand-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-9 md:py-12">
           <p className="eyebrow !text-gold-light">{deptInfo ? "Department" : "Shop"}</p>

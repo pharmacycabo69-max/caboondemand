@@ -10,11 +10,19 @@ import { TipSelector } from "@/components/store/TipSelector";
 import { tipLabel } from "@/lib/order";
 import { DeliveryProgress } from "@/components/store/DeliveryProgress";
 import { CartQuickAdds } from "@/components/store/CartQuickAdds";
+import { useEffect, useRef } from "react";
+import { track } from "@/lib/analytics";
 
 export default function CartPage() {
   const { items, subtotal, setQty, remove, ready, tip, tipAmount, deliveryFee } = useCart();
   const total = subtotal + deliveryFee + tipAmount;
   const short = store.minimumOrderCents - subtotal;
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (!ready || viewed.current || !items.length) return;
+    viewed.current = true;
+    track.viewCart(items);
+  }, [ready, items]);
 
   if (!ready) return <main className="mx-auto min-h-[50vh] max-w-4xl px-4 py-12" />;
 

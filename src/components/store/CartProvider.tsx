@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { DepartmentSlug } from "@/config/store";
 import { deliveryFeeFor, tipCents, type TipChoice } from "@/lib/order";
+import { track } from "@/lib/analytics";
 import { store } from "@/config/store";
 
 export type CartItem = {
@@ -80,6 +81,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const add = useCallback((item: Omit<CartItem, "qty">, qty = 1) => {
     setLastAdded({ name: item.name, at: Date.now() });
+    track.addToCart({ ...item, qty });
     setItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
       if (existing) {
@@ -90,12 +92,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setQty = useCallback((id: number, qty: number) => {
-    setItems((prev) =>
-      qty <= 0 ? prev.filter((i) => i.id !== id) : prev.map((i) => (i.id === id ? { ...i, qty: Math.min(MAX_QTY, qty) } : i)),
-    );
+    setItems((prev) => {
+      const before = prev.find((i) => i.id === id);
+      if (before && qty < before.qty) track.removeFromCart({ ...before, qty: before.qty - Math.max(0, qty) });
+      return qty <= 0 ? prev.filter((i) => i.id !== id) : prev.map((i) => (i.id === id ? { ...i, qty: Math.min(MAX_QTY, qty) } : i));
+    });
   }, []);
 
-  const remove = useCallback((id: number) => setItems((prev) => prev.filter((i) => i.id !== id)), []);
+  const remove = useCallback(
+    (id: number) =>
+      setItems((prev) => {
+        const before = prev.find((i) => i.id === id);
+        if (before) track.removeFromCart(before);
+        return prev.filter((i) => i.id !== id);
+      }),
+    [],
+  );
   const clear = useCallback(() => setItems([]), []);
   const dismissToast = useCallback(() => setLastAdded(null), []);
   const setTip = useCallback((next: TipChoice) => {

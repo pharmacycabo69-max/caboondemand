@@ -7,6 +7,7 @@ import { currentSlug, getCategory, getProduct, searchProducts } from "@/lib/cata
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
 import { ProductImage } from "@/components/store/ProductArt";
+import { TrackViewItem } from "@/components/analytics/TrackEvents";
 import { ContactButton } from "@/components/ContactButton";
 import { Shelf } from "@/components/store/Shelf";
 import { ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
@@ -60,6 +61,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   return (
     <main>
+      <TrackViewItem item={{ id: product.id, name: product.name, price: product.price, department: product.department }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-6xl px-4 pt-4 md:pt-8">
         <nav className="no-scrollbar flex gap-1.5 overflow-x-auto whitespace-nowrap text-xs text-slate-500" aria-label="Breadcrumb">

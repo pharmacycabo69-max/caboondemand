@@ -7,6 +7,7 @@ import type { DepartmentSlug } from "@/config/store";
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "./AddToCartButton";
 import { ProductImage } from "./ProductArt";
+import { track } from "@/lib/analytics";
 import { ArrowRightIcon, SearchIcon } from "./Icons";
 
 type Hit = {
@@ -76,6 +77,7 @@ export function SearchBox({
 
   const go = (query: string) => {
     setOpen(false);
+    track.search(query.trim());
     router.push(`/shop?q=${encodeURIComponent(query.trim())}`);
     onDone?.();
   };

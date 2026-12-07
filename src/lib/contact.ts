@@ -55,9 +55,10 @@ declare global {
 
 export function trackContact(method: "whatsapp" | "call", label: string) {
   window.fbq?.("track", "Contact", { method, label });
+  window.gtag?.("event", method === "whatsapp" ? "whatsapp_click" : "phone_click", { link_label: label });
+  window.gtag?.("event", "generate_lead", { lead_source: method });
   const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
   const convLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-  window.gtag?.("event", "Contact", { method, label });
   if (adsId && convLabel) {
     window.gtag?.("event", "conversion", { send_to: `${adsId}/${convLabel}` });
   }

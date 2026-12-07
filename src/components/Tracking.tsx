@@ -6,6 +6,8 @@ import { captureAttribution } from "@/lib/contact";
 
 const META_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
+const TAG_ID = GA4_ID || ADS_ID;
 
 export function Tracking() {
   useEffect(() => captureAttribution(), []);
@@ -18,12 +20,14 @@ export function Tracking() {
           fbq('init','${META_ID}');fbq('track','PageView');
         `}</Script>
       )}
-      {ADS_ID && (
+      {TAG_ID && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`} strategy="lazyOnload" />
-          <Script id="google-ads" strategy="lazyOnload">{`
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${TAG_ID}`} strategy="afterInteractive" />
+          <Script id="google-tag" strategy="afterInteractive">{`
             window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-            window.gtag=gtag;gtag('js',new Date());gtag('config','${ADS_ID}');
+            window.gtag=gtag;gtag('js',new Date());
+            ${GA4_ID ? `gtag('config','${GA4_ID}');` : ""}
+            ${ADS_ID ? `gtag('config','${ADS_ID}');` : ""}
           `}</Script>
         </>
       )}
