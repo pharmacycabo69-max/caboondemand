@@ -2,13 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { departments, store } from "@/config/store";
 import { productsByIds, shelf } from "@/lib/catalog";
-import { formatPrice } from "@/lib/money";
 import { ContactButton } from "@/components/ContactButton";
+import { SearchBox } from "@/components/store/SearchBox";
+import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
 
-const HERO = "/photos/hero-market.webp"; // Unsplash License, photo-1677783074667
+const HERO = "/photos/hero-berries-v2.webp"; // Unsplash License, photo-1758652561808 (flipped, widened)
+
+// Hero quick links: the breadth of what we deliver, beyond the catalog.
+const everything = [
+  { label: "Market", href: "/shop?d=groceries" },
+  { label: "Wine & spirits", href: "/shop?d=liquor" },
+  { label: "Meat cuts", href: `/shop?d=groceries&c=${store.meatCategory}` },
+  { label: "Restaurants", href: "/restaurants" },
+  { label: "Villa stocking", href: "/villa-stocking" },
+  { label: "Doctor & IV", href: "/medical" },
+  { label: "Pharmacy", href: "/shop?d=pharmacy" },
+  { label: "Flowers & cakes", href: "/shop?d=celebrations" },
+  { label: "Experiences", href: "/shop?d=experiences" },
+  { label: "Engagement rings", href: "/engagement-rings" },
+];
 
 const shelfCopy: Record<string, string> = {
   liquor: "Tequila, wine and champagne, delivered cold",
@@ -29,45 +44,44 @@ export default function StoreHome() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <Image
-          src={HERO}
-          alt="Market stall piled high with fresh tropical fruit"
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className="-z-10 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/10 md:bg-gradient-to-r md:from-brand-navy/90 md:via-brand-navy/45 md:to-transparent" />
-        <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-end px-4 pb-12 pt-40 md:min-h-[640px] md:justify-center md:py-24">
-          <div className="max-w-xl">
-            <p className="eyebrow !text-gold-light">Private delivery & concierge · Los Cabos</p>
+      {/* Hero: "anything in Cabo, we've got it" — search first, then everything we offer. */}
+      <section className="relative isolate bg-brand-navy text-white">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <Image src={HERO} alt="" fill priority sizes="100vw" quality={80} className="object-cover object-[88%_center] md:object-right" />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/75 to-brand-navy/20 md:bg-gradient-to-r md:from-brand-navy/95 md:via-brand-navy/60 md:to-transparent" />
+        </div>
+        <div className="mx-auto flex min-h-[600px] max-w-6xl flex-col justify-end px-4 pb-12 pt-32 md:min-h-[660px] md:justify-center md:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow !text-gold-light">Your concierge in Los Cabos</p>
             <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
-              Your Cabo stay,
+              Anything in Cabo,
               <br />
-              <span className="italic text-gold-light">effortlessly delivered.</span>
+              <span className="italic text-gold-light">delivered to you.</span>
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/80 md:text-lg">
-              Fine wine and tequila, gourmet groceries, flowers and in-villa experiences, at your door in {store.deliveryTime}.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+              Groceries and fine wine, butcher&apos;s cuts, dinner from top restaurants, a doctor at your villa, private experiences, even a custom ring.{" "}
+              <span className="text-white">If it&apos;s in Cabo, we&apos;ll get it.</span>
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/shop"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-gold-dark"
-              >
-                Shop the collection <ArrowRightIcon className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/shop?d=experiences"
-                className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-8 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
-              >
-                Book an experience
-              </Link>
+            <div className="mt-8 max-w-xl">
+              <SearchBox size="lg" placeholder="What do you need in Cabo?" />
             </div>
-            <p className="mt-5 text-xs tracking-wide text-white/60">
-              Free delivery over {formatPrice(store.freeDeliveryFromCents)} · Minimum order {formatPrice(store.minimumOrderCents)} · Prices in USD
+            <nav aria-label="Everything we deliver" className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+              {everything.map((e) => (
+                <Link
+                  key={e.label}
+                  href={e.href}
+                  className="shrink-0 whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-4 py-2 text-sm text-white/90 backdrop-blur-sm transition hover:border-gold-light hover:text-gold-light"
+                >
+                  {e.label}
+                </Link>
+              ))}
+            </nav>
+            <p className="mt-6 text-sm text-white/70">
+              Can&apos;t find it?{" "}
+              <a href={whatsappHref("Hi, I'm looking for something in Cabo: ")} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-light underline-offset-4 hover:underline">
+                Tell us on WhatsApp and we&apos;ll find it for you
+              </a>
+              .
             </p>
           </div>
         </div>

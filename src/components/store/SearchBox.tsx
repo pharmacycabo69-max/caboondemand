@@ -21,7 +21,18 @@ type Hit = {
 const POPULAR = ["Tequila", "Beer", "Bag of ice", "Sunscreen", "Champagne", "Avocado"];
 
 /** Header search: results (with one-tap add to cart) appear while typing. */
-export function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone?: () => void }) {
+export function SearchBox({
+  autoFocus = false,
+  onDone,
+  size = "md",
+  placeholder = "Search tequila, ice, sunscreen…",
+}: {
+  autoFocus?: boolean;
+  onDone?: () => void;
+  size?: "md" | "lg";
+  placeholder?: string;
+}) {
+  const lg = size === "lg";
   const router = useRouter();
   const listId = useId();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -78,7 +89,7 @@ export function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; 
           if (term) go(term);
         }}
       >
-        <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <SearchIcon className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 ${lg ? "left-5 h-5 w-5" : "left-3.5 h-4 w-4"}`} />
         <input
           type="search"
           value={q}
@@ -89,19 +100,23 @@ export function SearchBox({ autoFocus = false, onDone }: { autoFocus?: boolean; 
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-          placeholder="Search tequila, ice, sunscreen…"
+          placeholder={placeholder}
           aria-label="Search products"
           aria-controls={listId}
           autoComplete="off"
           enterKeyHint="search"
-          className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-base outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20 md:text-sm"
+          className={`w-full rounded-full border outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20 ${
+            lg
+              ? "border-white/20 bg-white py-4 pl-14 pr-5 text-base text-brand-navy shadow-2xl shadow-black/30 placeholder:text-slate-400 md:text-lg"
+              : "border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-base md:text-sm"
+          }`}
         />
       </form>
 
       {open && (
         <div
           id={listId}
-          className="absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl shadow-brand-navy/15"
+          className="absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 text-left text-ink shadow-2xl shadow-brand-navy/15"
         >
           {!showResults ? (
             <div className="p-2">
