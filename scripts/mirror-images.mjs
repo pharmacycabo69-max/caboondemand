@@ -13,8 +13,17 @@ const MANIFEST = new URL("src/data/image-manifest.json", root);
 const OUT_DIR = new URL("public/products/", root);
 const CONCURRENCY = 8;
 const SIZE = 600;
+// Experiences are shown as full-width photo banners, so they are kept large and sharper.
+const PHOTO_ROOTS = new Set([258]);
+const PHOTO_SIZE = 2000;
 
 const catalog = JSON.parse(await readFile(CATALOG, "utf8"));
+const parentOf = new Map(catalog.categories.map((c) => [c.id, c.parent]));
+const isPhoto = (p) =>
+  p.categories.some((id) => {
+    for (let c = id, n = 0; c && n < 20; c = parentOf.get(c), n++) if (PHOTO_ROOTS.has(c)) return true;
+    return false;
+  });
 const manifest = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "{}"));
 await mkdir(OUT_DIR, { recursive: true });
 
@@ -28,7 +37,10 @@ async function mirror(p) {
   p.sourceImage = source;
   const file = new URL(`${p.id}.webp`, OUT_DIR);
   const local = `/products/${p.id}.webp`;
-  if (manifest[p.id] === source && (await exists(file))) {
+  const photo = isPhoto(p);
+  // Large images are recorded as "<url>#<size>" so a size change re-mirrors them.
+  const key = photo ? `${source}#${PHOTO_SIZE}` : source;
+  if (manifest[p.id] === key && (await exists(file))) {
     p.image = local;
     skipped++;
     return;
@@ -39,12 +51,12 @@ async function mirror(p) {
     const input = Buffer.from(await res.arrayBuffer());
     const out = await sharp(input)
       .rotate()
-      .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
+      .resize(photo ? PHOTO_SIZE : SIZE, photo ? PHOTO_SIZE : SIZE, { fit: "inside", withoutEnlargement: true })
       .flatten({ background: "#ffffff" })
-      .webp({ quality: 72 })
+      .webp({ quality: photo ? 82 : 72 })
       .toBuffer();
     await writeFile(file, out);
-    manifest[p.id] = source;
+    manifest[p.id] = key;
     p.image = local;
     mirrored++;
   } catch (err) {

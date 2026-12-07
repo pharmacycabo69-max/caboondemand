@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand-navy: #0f2341;
-  --color-brand-green: #1f8a70;
-  --color-brand-green-dark: #187058;
-  --color-sand: #f6f1e9;
-  --color-sand-dark: #ece3d4;
+  --color-brand-navy: #0b1b33;
+  --color-brand-green: #8c6c3c;
+  --color-brand-green-dark: #735a31;
+  --color-sand: #f7f2ea;
+  --color-sand-dark: #ebe2d3;
+  --color-ivory: #fbf9f5;
+  --color-gold: #b08d57;
+  --color-gold-dark: #8c6c3c;
+  --color-gold-light: #e3d2b0;
   --color-coral: #e86f4f;
   --color-ink: #1e293b;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -53,4 +57,18 @@ body {
 }
 .animate-toast {
   animation: toast-in 0.2s ease-out;
+}
+
+/* Small uppercase label above headings. */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-brand-navy);
 }

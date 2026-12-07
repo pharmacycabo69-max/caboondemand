@@ -11,7 +11,7 @@ type Props = {
 };
 
 const styles = {
-  primary: "bg-brand-green text-white hover:bg-[#187058]",
+  primary: "bg-brand-green text-white hover:bg-brand-green-dark",
   outline: "border border-white/60 text-white hover:bg-white/10",
   light: "bg-white text-brand-navy hover:bg-slate-100",
   card: "border border-brand-green text-brand-green hover:bg-brand-green hover:text-white",

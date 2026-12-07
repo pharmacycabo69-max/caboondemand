@@ -1,6 +1,9 @@
 // Store settings for the Cabo On Demand delivery shop. Edit here.
 export const store = {
   currency: "usd",
+  // Multiplier applied to every synced catalog price (1.10 = +10%). Own products in
+  // own-products.ts keep the exact price written there. Prices of $100+ round to whole dollars.
+  priceMarkup: 1.1,
   // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
   minimumOrderCents: 7500,
   // Flat delivery fee in cents, waived from freeDeliveryFromCents. Same as the local market

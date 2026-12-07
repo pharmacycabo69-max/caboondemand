@@ -1,6 +1,6 @@
 import "server-only";
 import raw from "@/data/catalog.json";
-import { departments, type DepartmentSlug } from "@/config/store";
+import { departments, store, type DepartmentSlug } from "@/config/store";
 import { ownCategories, ownProducts } from "@/config/own-products";
 
 export type Category = { id: number; name: string; slug: string; parent: number; count: number };
@@ -30,13 +30,20 @@ type RawCatalog = {
 };
 
 const synced = raw as RawCatalog;
+
+/** Applies store.priceMarkup; $100+ prices round to whole dollars, smaller ones to cents. */
+export function markup(cents: number, factor = store.priceMarkup): number {
+  if (!cents) return cents;
+  const raised = cents * factor;
+  return raised >= 10000 ? Math.round(raised / 100) * 100 : Math.round(raised);
+}
 // Own products go first; without categories they fall into "home" (Villa Essentials).
 const data: RawCatalog = {
   ...synced,
   categories: [...synced.categories, ...ownCategories],
   products: [
     ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple" })),
-    ...synced.products,
+    ...synced.products.map((p) => ({ ...p, price: markup(p.price), regularPrice: markup(p.regularPrice) })),
   ],
 };
 

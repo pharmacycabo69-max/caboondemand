@@ -48,7 +48,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (Array.isArray(saved)) setItems(saved);
+      if (Array.isArray(saved) && saved.length) {
+        setItems(saved);
+        // Refresh saved display prices; drop items that can no longer be bought.
+        fetch(`/api/prices?ids=${saved.map((i: CartItem) => i.id).join(",")}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data: { prices: Record<number, number | null> } | null) => {
+            if (!data) return;
+            setItems((prev) =>
+              prev.flatMap((i) => {
+                const price = data.prices[i.id];
+                if (price === null) return [];
+                return [{ ...i, price: price ?? i.price }];
+              }),
+            );
+          })
+          .catch(() => {});
+      }
       const savedTip = JSON.parse(localStorage.getItem(TIP_KEY) ?? "null");
       if (savedTip && typeof savedTip.kind === "string") setTipState(savedTip);
     } catch {}

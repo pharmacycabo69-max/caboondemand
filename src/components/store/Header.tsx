@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { departments } from "@/config/store";
+import { departments, store } from "@/config/store";
+import { formatPrice } from "@/lib/money";
 import { site } from "@/config/site";
 import { useCart } from "./CartProvider";
 import { BagIcon, SearchIcon } from "./Icons";
@@ -14,7 +15,7 @@ function DepartmentNav() {
   const active = pathname === "/shop" ? params.get("d") : pathname === "/medical" ? "medical" : null;
   const chip = (on: boolean) =>
     `whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-      on ? "bg-brand-navy text-white" : "bg-sand text-slate-700 hover:bg-sand-dark"
+      on ? "bg-brand-navy text-white" : "border border-sand-dark bg-white text-slate-700 hover:border-gold/60 hover:text-brand-navy"
     }`;
   return (
     <nav aria-label="Departments" className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
@@ -54,7 +55,7 @@ function SearchForm({ autoFocus = false, onDone }: { autoFocus?: boolean; onDone
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search tequila, avocados, sunscreen…"
         aria-label="Search products"
-        className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-brand-green focus:bg-white focus:ring-2 focus:ring-brand-green/20"
+        className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
       />
     </form>
   );
@@ -73,11 +74,15 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(15,35,65,0.08),0_8px_24px_-12px_rgba(15,35,65,0.15)]" : ""}`}>
+    <>
+    <div className="bg-brand-navy px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-gold-light">
+      Free delivery over {formatPrice(store.freeDeliveryFromCents)} <span className="mx-1.5 text-white/30">·</span> <span className="hidden sm:inline">Delivered across Los Cabos in </span>{store.deliveryTime}
+    </div>
+    <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(15,35,65,0.08),0_8px_24px_-12px_rgba(15,35,65,0.15)]" : ""}`}>
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6">
         <Link href="/" className="shrink-0 leading-none" aria-label={`${site.name} home`}>
-          <span className="font-display text-[22px] font-semibold tracking-tight text-brand-navy">
-            Cabo <span className="text-brand-green">On Demand</span>
+          <span className="font-display text-[22px] font-medium tracking-tight text-brand-navy">
+            Cabo <span className="italic text-gold">On Demand</span>
           </span>
         </Link>
         <div className="hidden flex-1 md:block">
@@ -117,5 +122,6 @@ export function Header() {
         <DepartmentNav />
       </Suspense>
     </header>
+    </>
   );
 }

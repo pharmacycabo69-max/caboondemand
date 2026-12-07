@@ -14,7 +14,7 @@ export function AddToCartButton({ item, size = "sm" }: Props) {
   if (qty > 0) {
     return (
       <div
-        className={`flex w-full items-center justify-between rounded-full bg-brand-green text-white ${lg ? "h-14 px-2 text-base" : "h-10 px-1 text-sm"}`}
+        className={`flex w-full items-center justify-between rounded-full bg-brand-navy text-white ${lg ? "h-14 px-2 text-base" : "h-10 px-1 text-sm"}`}
       >
         <button type="button" onClick={() => setQty(item.id, qty - 1)} aria-label={`Remove one ${item.name}`} className={`flex items-center justify-center rounded-full hover:bg-white/15 ${lg ? "h-10 w-10" : "h-8 w-8"}`}>
           <MinusIcon className="h-4 w-4" />
@@ -33,8 +33,8 @@ export function AddToCartButton({ item, size = "sm" }: Props) {
       onClick={() => add(item)}
       className={`flex w-full items-center justify-center gap-1.5 rounded-full font-semibold transition active:scale-[0.98] ${
         lg
-          ? "h-14 bg-brand-green text-base text-white hover:bg-brand-green-dark"
-          : "h-10 border border-brand-green/30 bg-white text-sm text-brand-green hover:bg-brand-green hover:text-white"
+          ? "h-14 bg-brand-navy text-base text-white hover:bg-brand-navy/90"
+          : "h-10 border border-brand-navy/15 bg-white text-sm text-brand-navy hover:border-brand-navy hover:bg-brand-navy hover:text-white"
       }`}
     >
       <PlusIcon className="h-4 w-4" />

@@ -113,8 +113,8 @@ export default function CheckoutPage() {
   const label = "block text-sm font-medium text-slate-700";
 
   return (
-    <main className="mx-auto grid max-w-5xl gap-6 px-4 py-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:py-10">
-      <form className="order-2 space-y-4 md:order-1" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
+    <main className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:py-10">
+      <form className="order-2 min-w-0 space-y-4 md:order-1" onSubmit={(e) => { e.preventDefault(); payByCard(); }} noValidate>
         <h1 className="font-display text-3xl font-semibold text-brand-navy">Delivery details</h1>
         <p className="-mt-2 text-sm text-slate-500">Order now for today, or schedule it for the day you arrive.</p>
         <label className={label}>Full name<input className={input} value={form.name} onChange={set("name")} autoComplete="name" required /></label>
@@ -129,7 +129,7 @@ export default function CheckoutPage() {
         </label>
         <label className={label}>Villa, hotel or address<textarea className={input} rows={2} value={form.address} onChange={set("address")} placeholder="Villa name, unit, neighborhood (e.g. Villa Azul, Pedregal)" required /></label>
 
-        <fieldset className="space-y-3">
+        <fieldset className="min-w-0 space-y-3">
           <legend className={label}>Delivery day</legend>
           <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
             {quickDates.map((d) => (
@@ -160,7 +160,7 @@ export default function CheckoutPage() {
           </label>
         </fieldset>
 
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className={label}>Delivery time <span className="font-normal text-slate-500">(Cabo time)</span></legend>
           {slots.length ? (
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">

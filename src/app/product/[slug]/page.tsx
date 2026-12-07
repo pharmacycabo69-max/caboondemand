@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { departmentBySlug, store } from "@/config/store";
 import { site } from "@/config/site";
 import { getCategory, getProduct, searchProducts } from "@/lib/catalog";
-import { formatUSD } from "@/lib/money";
+import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
 import { ContactButton } from "@/components/ContactButton";
 import { Shelf } from "@/components/store/Shelf";
@@ -89,9 +89,9 @@ export default async function ProductPage({ params }: { params: Params }) {
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-green">{category?.name ?? dept.name}</p>
             <h1 className="mt-2 font-display text-[28px] font-semibold leading-tight text-brand-navy md:text-4xl">{product.name}</h1>
             <p className="mt-4 flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-brand-navy">{product.price > 0 ? formatUSD(product.price) : "Price on request"}</span>
+              <span className="text-3xl font-bold text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "Price on request"}</span>
               {product.regularPrice > product.price && (
-                <span className="text-lg text-slate-400 line-through">{formatUSD(product.regularPrice)}</span>
+                <span className="text-lg text-slate-400 line-through">{formatPrice(product.regularPrice)}</span>
               )}
             </p>
             {product.description && <p className="mt-5 leading-relaxed text-slate-600">{product.description}</p>}
@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <ul className={`mt-8 divide-y ${isExperience ? "hidden" : ""} divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600`}>
               <li className="flex items-center gap-3 p-4"><ClockIcon className="h-5 w-5 text-brand-green" />Delivery in {store.deliveryTime} · {store.hours}</li>
               <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 text-brand-green" />{store.zones.join(" · ")}</li>
-              <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 text-brand-green" />Minimum order {formatUSD(store.minimumOrderCents)} · secure checkout</li>
+              <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 text-brand-green" />Minimum order {formatPrice(store.minimumOrderCents)} · secure checkout</li>
             </ul>
           </div>
         </div>
@@ -138,7 +138,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
         <div className="flex items-center gap-3">
           <div className="min-w-0 shrink-0">
-            <p className="text-lg font-bold leading-none text-brand-navy">{product.price > 0 ? formatUSD(product.price) : "On request"}</p>
+            <p className="text-lg font-bold leading-none text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "On request"}</p>
             <p className="mt-1 text-[11px] text-slate-500">{store.deliveryTime} delivery</p>
           </div>
           <div className="flex-1">

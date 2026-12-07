@@ -49,7 +49,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "private-beach-horse-photoshoot",
     price: 99900,
     regularPrice: 99900,
-    image: cs("/photos/og-private-beach-horse-photoshoot.jpg"),
+    image: cs("/photos/ranch/red-dusk.jpg"),
     description:
       "A private photo session on the beach in Los Cabos with two horses and a professional photographer. 1 hour with 30 photos ($999), 1.5 hours ($1,450) or 2 hours at sunset with 100 photos ($1,950).",
     inStock: true,
@@ -105,7 +105,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "private-anniversary-dinner-cabo",
     price: 79000,
     regularPrice: 79000,
-    image: cs("/photos/og-private-anniversary-dinner.jpg"),
+    image: cs("/photos/anniversary.jpg"),
     description:
       "A romantic three-course private dinner with chef, private area, floral decoration, candles and service. From $790 for two guests, up to 15 guests.",
     inStock: true,
@@ -118,7 +118,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "ranch-wedding-reception-cabo",
     price: 650000,
     regularPrice: 650000,
-    image: cs("/photos/og-ranch-wedding-reception.jpg"),
+    image: cs("/photos/ranch/long-table.jpg"),
     description:
       "Exclusive use of Rancho McCoy in Cabo San Lucas for six hours, with furniture, decoration, dinner, DJ, lighting and service. Up to 180 guests.",
     inStock: true,
@@ -131,7 +131,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "private-ranch-cabin-stay",
     price: 42500,
     regularPrice: 42500,
-    image: cs("/photos/og-ranch-cabin-stay.jpg"),
+    image: cs("/photos/ranch/cabin-balcony.jpg"),
     description: "Two private cabins at Rancho McCoy for up to four guests, with access to the ranch. $425 per night.",
     inStock: true,
     categories: [RANCH_EVENTS],
@@ -143,7 +143,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "private-beach-horse-experience",
     price: 160000,
     regularPrice: 160000,
-    image: cs("/photos/og-private-beach-horse-experience.jpg"),
+    image: cs("/photos/ranch/rider-ranch.jpg"),
     description: "A private horseback experience on the beach for up to four riders, with four horses, a guide and full coordination.",
     inStock: true,
     categories: [RANCH_EVENTS],
@@ -155,7 +155,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "bachelorette-ranch-party-cabo",
     price: 149000,
     regularPrice: 149000,
-    image: cs("/photos/og-bachelorette-ranch-party.jpg"),
+    image: cs("/photos/ranch/white-set-horse.jpg"),
     description:
       "A private ranch space with DJ, bartender and service staff. From $1,490 for up to 5 guests, up to 30 guests; add themed decor, drinks, horses and photography.",
     inStock: true,

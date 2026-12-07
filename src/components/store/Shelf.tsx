@@ -7,13 +7,13 @@ import { ArrowRightIcon } from "./Icons";
 export function Shelf({ title, subtitle, href, products }: { title: string; subtitle?: string; href: string; products: Product[] }) {
   if (!products.length) return null;
   return (
-    <section className="mx-auto max-w-6xl py-6 md:py-8">
+    <section className="mx-auto max-w-6xl py-8 md:py-10">
       <div className="flex items-end justify-between gap-4 px-4">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-brand-navy md:text-[28px]">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+          {subtitle && <p className="eyebrow">{subtitle}</p>}
+          <h2 className="mt-1.5 font-display text-2xl font-medium text-brand-navy md:text-[32px]">{title}</h2>
         </div>
-        <Link href={href} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-green hover:underline">
+        <Link href={href} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-navy underline-offset-4 hover:text-gold hover:underline">
           See all <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </div>
