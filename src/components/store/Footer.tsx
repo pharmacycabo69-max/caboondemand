@@ -53,6 +53,7 @@ export function Footer() {
             <li key={p.slug}><Link className="transition hover:text-gold-light" href={`/delivery/${p.slug}`}>{p.name}</Link></li>
           ))}
           <li><Link className="transition hover:text-gold-light" href="/delivery">All delivery services</Link></li>
+          <li><Link className="transition hover:text-gold-light" href="/es/delivery" hrefLang="es" lang="es">Servicio a domicilio (español)</Link></li>
         </FooterList>
         <FooterList title="Concierge">
           {services.map((s) => (

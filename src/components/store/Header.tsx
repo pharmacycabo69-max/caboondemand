@@ -9,8 +9,28 @@ import { site } from "@/config/site";
 import { useCart } from "./CartProvider";
 import { SearchBox } from "./SearchBox";
 import { BagIcon, SearchIcon } from "./Icons";
+import { languageTwins } from "@/lib/delivery-i18n";
 
 type NavProps = { deptHrefs: Record<string, string>; showMeatCuts: boolean };
+
+/** EN/ES link on pages that exist in both languages. */
+function LanguageSwitch() {
+  const pathname = usePathname();
+  const twin = languageTwins[pathname];
+  if (!twin) return null;
+  const toEs = pathname === twin.en;
+  return (
+    <Link
+      href={toEs ? twin.es : twin.en}
+      hrefLang={toEs ? "es" : "en"}
+      lang={toEs ? "es" : "en"}
+      className="rounded-full border border-sand-dark px-3 py-1.5 text-xs font-semibold tracking-wide text-brand-navy transition hover:border-gold hover:text-gold-dark"
+      aria-label={toEs ? "Ver en español" : "View in English"}
+    >
+      {toEs ? "ES" : "EN"}
+    </Link>
+  );
+}
 
 function DepartmentNav({ deptHrefs, showMeatCuts }: NavProps) {
   const pathname = usePathname();
@@ -93,6 +113,7 @@ export function Header(nav: NavProps) {
           <SearchBox />
         </div>
         <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <LanguageSwitch />
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
