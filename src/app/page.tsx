@@ -4,12 +4,20 @@ import { departments, store } from "@/config/store";
 import { productsByIds, shelf } from "@/lib/catalog";
 import { ContactButton } from "@/components/ContactButton";
 import { SearchBox } from "@/components/store/SearchBox";
+import { PromoTicket } from "@/components/store/PromoTicket";
 import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
 
-const HERO = "/photos/hero-berries-v2.webp"; // Unsplash License, photo-1758652561808 (flipped, widened)
+// Hero mosaic photos: Unsplash License, stored in public/photos/hero.
+const mosaic: { src: string; alt: string; label: string; href?: string }[] = [
+  { src: "/photos/hero/cabo-arch.webp", alt: "The Arch of Cabo San Lucas at sunset", label: "All of Los Cabos" },
+  { src: "/photos/hero/champagne.webp", alt: "Champagne being poured into glasses", label: "Wine & spirits", href: "/shop?d=liquor" },
+  { src: "/photos/hero/steak.webp", alt: "Tomahawk steak", label: "Butcher's cuts", href: `/shop?d=groceries&c=${store.meatCategory}` },
+  { src: "/photos/hero/market.webp", alt: "Fresh tropical fruit at a market", label: "Market", href: "/shop?d=groceries" },
+  { src: "/photos/hero/ring.webp", alt: "Diamond engagement ring", label: "Rings", href: "/engagement-rings" },
+];
 
 // Hero quick links: the breadth of what we deliver, beyond the catalog.
 const everything = [
@@ -44,25 +52,21 @@ export default function StoreHome() {
 
   return (
     <main>
-      {/* Hero: "anything in Cabo, we've got it" — search first, then everything we offer. */}
-      <section className="relative isolate bg-brand-navy text-white">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <Image src={HERO} alt="" fill priority sizes="100vw" quality={80} className="object-cover object-[88%_center] md:object-right" />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/75 to-brand-navy/20 md:bg-gradient-to-r md:from-brand-navy/95 md:via-brand-navy/60 md:to-transparent" />
-        </div>
-        <div className="mx-auto flex min-h-[600px] max-w-6xl flex-col justify-end px-4 pb-12 pt-32 md:min-h-[660px] md:justify-center md:py-20">
-          <div className="max-w-2xl">
+      {/* Hero: text on clean navy, photo mosaic of what we deliver on the right. */}
+      <section className="bg-brand-navy text-white">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-20">
+          <div className="max-w-xl">
             <p className="eyebrow !text-gold-light">Your concierge in Los Cabos</p>
-            <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
+            <h1 className="mt-5 font-display text-[44px] font-medium leading-[1.02] tracking-tight md:text-6xl">
               Anything in Cabo,
               <br />
               <span className="italic text-gold-light">delivered to you.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">
               Groceries and fine wine, butcher&apos;s cuts, dinner from top restaurants, a doctor at your villa, private experiences, even a custom ring.{" "}
               <span className="text-white">If it&apos;s in Cabo, we&apos;ll get it.</span>
             </p>
-            <div className="mt-8 max-w-xl">
+            <div className="mt-8">
               <SearchBox size="lg" placeholder="What do you need in Cabo?" />
             </div>
             <nav aria-label="Everything we deliver" className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
@@ -70,19 +74,41 @@ export default function StoreHome() {
                 <Link
                   key={e.label}
                   href={e.href}
-                  className="shrink-0 whitespace-nowrap rounded-full border border-white/25 bg-white/5 px-4 py-2 text-sm text-white/90 backdrop-blur-sm transition hover:border-gold-light hover:text-gold-light"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] text-white/85 transition hover:border-gold-light hover:text-gold-light"
                 >
                   {e.label}
                 </Link>
               ))}
             </nav>
-            <p className="mt-6 text-sm text-white/70">
+            <p className="mt-6 text-sm text-white/65">
               Can&apos;t find it?{" "}
               <a href={whatsappHref("Hi, I'm looking for something in Cabo: ")} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold-light underline-offset-4 hover:underline">
                 Tell us on WhatsApp and we&apos;ll find it for you
               </a>
               .
             </p>
+          </div>
+
+          <div className="flex flex-col gap-3">
+          <PromoTicket />
+          {/* Mosaic: Cabo (tall) + four things we deliver, each a door into its section. */}
+          <div className="grid h-[340px] grid-cols-[1.25fr_1fr_1fr] grid-rows-2 gap-2.5 sm:h-[420px] md:gap-3 lg:h-[460px]">
+            {mosaic.map((m, i) => {
+              const tile = (
+                <>
+                  <Image src={m.src} alt={m.alt} fill priority={i === 0} sizes={i === 0 ? "(min-width: 1024px) 600px, 50vw" : "(min-width: 1024px) 440px, 40vw"} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 right-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white md:bottom-4 md:left-4">{m.label}</span>
+                </>
+              );
+              const cls = `group relative overflow-hidden rounded-2xl bg-white/5 ${i === 0 ? "row-span-2" : ""}`;
+              return m.href ? (
+                <Link key={m.label} href={m.href} className={cls}>{tile}</Link>
+              ) : (
+                <div key={m.label} className={cls}>{tile}</div>
+              );
+            })}
+          </div>
           </div>
         </div>
       </section>
