@@ -1,4 +1,4 @@
-# Owner Actions — consolidated (cycle 2, 2026-12-07)
+# Owner Actions — consolidated (cycle 4, 2026-12-07)
 
 Never paste keys or passwords in the chat. Every value goes into Vercel → Project
 **caboondemand** → Settings → Environment Variables (or an integration connects it for you).
@@ -14,5 +14,6 @@ Never paste keys or passwords in the chat. Every value goes into Vercel → Proj
 | O7 | **GA4.** analytics.google.com → Admin → Create property "Cabo On Demand" → Web stream `https://www.caboondemand.com` → copy the Measurement ID `G-…` → Vercel: `NEXT_PUBLIC_GA4_ID`. Optional Google Ads: `NEXT_PUBLIC_GOOGLE_ADS_ID` (`AW-…`) and `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL`. Then redeploy. | analytics.google.com, vercel.com | D1 live tracking |
 | O8 | **Search Console + Bing.** Confirm the `www` property is verified. Then Performance → Search results → last 3 months → Export → CSV, and put the file in the project folder so it can be read. Bing Webmaster Tools → Import from Google Search Console. | search.google.com, bing.com/webmasters | Real keyword data, C10 |
 | O9 | **Google Business Profile** as a service-area business (no public address). business.google.com → add business → "I deliver goods and services to my customers" → choose zones. | business.google.com | "near me" searches, Maps |
-| O10 | **Live payments.** Production still uses a live Stripe key. Only own products (sunglasses, Cabo Surprise) can be bought today. Keep it live, or switch Production to test keys until the own catalog exists. | vercel.com | Decision only |
+| O10 | **Live payments — now urgent.** Production uses a live Stripe key and, since 2026-12-07, 5,804 catalog products can be bought online at market-reference prices. Every paid order is real money: make sure the team can source and deliver what gets ordered, or switch Production to test keys until suppliers are confirmed. | vercel.com | Decision only |
 | O11 | **Google Ads drafts: review and decide.** Read `docs/ads/GOOGLE_ADS_DRAFTS.md`. When ready: Keyword Planner for Los Cabos → set a daily budget per campaign → Google Ads Editor → import the CSVs in `docs/ads/` → review → enable one campaign at a time. Nothing is active and no budget is set. | ads.google.com | Paid acquisition (D2) |
+| O12 | **Catalog worksheet.** `docs/catalog/assortment-worksheet.csv` (local file, not in the public repo): fill supplier, cost and corrections for the products you actually sell, and mark what you don't carry. Photos: send your own (phone, white background) for top sellers and they replace the branded cards. | chat | Margins, real availability, own photos |

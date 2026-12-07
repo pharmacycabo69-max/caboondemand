@@ -1,6 +1,6 @@
 # Execution Master Tracker — Business Core AI V2.0 + V3.0
 
-Updated: 2026-12-07 (cycle 3, no database yet). Status values: Not started · In progress · Implemented · Tested ·
+Updated: 2026-12-07 (cycle 4, no database yet). Status values: Not started · In progress · Implemented · Tested ·
 Deployed · Verified · Blocked.
 
 - **Verified:** checked in production, with the evidence shown.
@@ -35,7 +35,8 @@ agents were used.
 |---|---|---|---|---|---|---|
 | B1 | Own Catalog Engine V1: schema, statuses, validation, margin guard | P0 | Tested | `src/lib/own-catalog.ts`; tests pass | 1c1b1e5 | — |
 | B2 | CSV/JSON importer: preview, dedupe, errors, price history | P0 | Tested | `npm run catalog:import` caught negative margin, duplicate SKU, unapproved supplier | 1c1b1e5 | Excel must be saved as CSV |
-| B3 | Branded ProductArt for products without own photos | P1 | Deployed | `src/components/store/ProductArt.tsx` | 1c1b1e5 | — |
+| B0 | Catalog restored on the owner's order (2026-12-07): 5,814 products from the historical assortment, priced market reference × store markup (`priceBasis: market_reference`), branded cards, own short descriptions. Excluded: Rx medicines, source experiences and bundles | P0 | Verified | Prod: `/product/tequila-clase-azul-plata-750-ml` 200, `/api/search?q=tequila` 247 results, sitemap 5,841 URLs; 27 tests incl. full-catalog validation | 2493cd3 | Suppliers, costs and own photos pending (O5, O12). Live Stripe now sells these products (O10) |
+| B3 | Branded ProductArt for products without own photos | P0 | Deployed | `src/components/store/ProductArt.tsx` | 1c1b1e5 | — |
 | B4 | Persistent database (orders, products, suppliers, customers) | P0 | Blocked | — | — | Needs a database connected to Vercel (O1) |
 | B5 | /admin with auth + roles (dashboard, orders, products, suppliers, inventory, pricing, delivery, customers, promos, settings, SEO, reports, users, audit log) | P0 | Not started | — | — | B4 |
 | B6 | Order management (states Received → Refunded, filters, export) | P0 | Not started | — | — | B4 |
@@ -57,7 +58,7 @@ agents were used.
 | C6b | Spanish for the rest of the site (home, shop, product, cart, checkout, emails) | P2 | Not started | Header/footer/nav still English on /es/ pages | — | Checkout/emails in ES best done with B4 |
 | C7 | Geographic pages | P2 | Blocked | — | — | Zones confirmation (O4) |
 | C8 | Hotel delivery page | P1 | Blocked | — | — | Hotel policy (O4) |
-| C9 | Core Web Vitals per template | P1 | Verified | Prod, mobile viewport, unthrottled: LCP home 300 ms, landing 244 ms, medical 200 ms, restaurants 684 ms; CLS 0 on all. Server HTML on 11 templates: 1 H1, all images with alt, labelled inputs, meta description. `/shop` LCP was a full-size remote JPG → now next/image, 7 KB | 9690080 | No official Lighthouse score: the PageSpeed API needs a key, and local Lighthouse needs an npm install (owner OK) |
+| C9 | Core Web Vitals + Lighthouse 13.7 (mobile) per template: perf 87–98, accessibility 96, best practices 100, SEO 92–100; contrast, image and label findings fixed in 2493cd3 | P1 | Verified | Prod, mobile viewport, unthrottled: LCP home 300 ms, landing 244 ms, medical 200 ms, restaurants 684 ms; CLS 0 on all. Server HTML on 11 templates: 1 H1, all images with alt, labelled inputs, meta description. `/shop` LCP was a full-size remote JPG → now next/image, 7 KB | 9690080 | Remaining: JS main-thread time on home/restaurants (TBT ~500 ms); gold buttons with white text are 3.1:1 (brand decision) |
 | C10 | Bing Webmaster, IndexNow | P1 | Blocked | — | — | O8 |
 
 ## D — Paid acquisition
@@ -82,8 +83,8 @@ agents were used.
 
 | | Tasks | Verified / deployed | Implemented / tested | Not started / blocked |
 |---|---|---|---|---|
-| All tracked | 42 | 17 | 6 | 19 |
+| All tracked | 43 | 18 | 6 | 19 |
 
-**About 40% deployed or verified; 55% with working code.** (Cycle 1 counts were recounted:
+**About 42% deployed or verified; 56% with working code.** (Cycle 1 counts were recounted:
 it had 13 deployed/verified, not 15.) Most of the remaining work
 (admin, orders, suppliers, logistics, dashboard) needs the database connection (O1).
