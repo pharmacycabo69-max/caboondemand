@@ -7,12 +7,12 @@ import { store } from "@/config/store";
 import { formatUSD } from "@/lib/money";
 import { TipSelector } from "@/components/store/TipSelector";
 import { tipLabel } from "@/lib/order";
+import { DeliveryProgress } from "@/components/store/DeliveryProgress";
 
 export default function CartPage() {
-  const { items, subtotal, setQty, remove, ready, tip, tipAmount } = useCart();
-  const total = subtotal + store.deliveryFeeCents + tipAmount;
+  const { items, subtotal, setQty, remove, ready, tip, tipAmount, deliveryFee } = useCart();
+  const total = subtotal + deliveryFee + tipAmount;
   const short = store.minimumOrderCents - subtotal;
-  const progress = Math.min(100, Math.round((subtotal / store.minimumOrderCents) * 100));
 
   if (!ready) return <main className="mx-auto min-h-[50vh] max-w-4xl px-4 py-12" />;
 
@@ -78,22 +78,16 @@ export default function CartPage() {
         <aside className="h-fit rounded-3xl bg-sand p-5 md:sticky md:top-32 md:p-6">
           <div className="flex justify-between text-sm"><span>Subtotal</span><span className="font-semibold">{formatUSD(subtotal)}</span></div>
           {store.deliveryFeeCents > 0 && (
-            <div className="mt-2 flex justify-between text-sm"><span>Delivery</span><span>{formatUSD(store.deliveryFeeCents)}</span></div>
+            <div className="mt-2 flex justify-between text-sm">
+              <span>Delivery</span>
+              {deliveryFee > 0 ? <span>{formatUSD(deliveryFee)}</span> : <span className="font-semibold text-brand-green">FREE</span>}
+            </div>
           )}
           {tipAmount > 0 && (
             <div className="mt-2 flex justify-between text-sm"><span>{tipLabel(tip)}</span><span>{formatUSD(tipAmount)}</span></div>
           )}
           <div className="mt-3 flex justify-between border-t border-black/10 pt-3 text-base font-bold text-brand-navy"><span>Total</span><span>{formatUSD(total)}</span></div>
-          <div className="mt-4">
-            <div className="h-2 overflow-hidden rounded-full bg-white">
-              <div className={`h-full rounded-full transition-all ${short > 0 ? "bg-coral" : "bg-brand-green"}`} style={{ width: `${progress}%` }} />
-            </div>
-            <p className="mt-2 text-xs text-slate-600">
-              {short > 0
-                ? `Add ${formatUSD(short)} more to reach the ${formatUSD(store.minimumOrderCents)} delivery minimum.`
-                : "You’ve reached the delivery minimum."}
-            </p>
-          </div>
+          <DeliveryProgress className="mt-4" />
           <div className="mt-5"><TipSelector /></div>
           <div className="mt-5 hidden md:block">{checkout}</div>
           <Link href="/shop" className="mt-3 block text-center text-sm font-semibold text-brand-green hover:underline">Continue shopping</Link>

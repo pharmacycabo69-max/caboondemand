@@ -3,12 +3,17 @@ export const store = {
   currency: "usd",
   // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
   minimumOrderCents: 7500,
-  // Flat delivery fee in cents added at checkout. 0 = no fee line is shown.
-  // PENDING owner decision: deliverycabo.com does not publish a fee.
-  deliveryFeeCents: Number(process.env.NEXT_PUBLIC_DELIVERY_FEE_CENTS ?? 0),
+  // Flat delivery fee in cents, waived from freeDeliveryFromCents. Same as the local market
+  // (deliverycabo.com: $25 villa delivery, free from $200). Override with the env vars.
+  deliveryFeeCents: Number(process.env.NEXT_PUBLIC_DELIVERY_FEE_CENTS || 2500),
+  freeDeliveryFromCents: Number(process.env.NEXT_PUBLIC_FREE_DELIVERY_FROM_CENTS || 20000),
   deliveryTime: "60–90 minutes",
   hours: "8:00 AM – 10:00 PM, 7 days a week",
-  zones: ["Cabo San Lucas", "San José del Cabo", "Tourist Corridor", "Rolling Hills", "Todos Santos"],
+  // Delivery windows (Cabo time, minutes since midnight) and how far ahead orders can be scheduled.
+  openMinutes: 8 * 60,
+  closeMinutes: 22 * 60,
+  maxDaysAhead: 90,
+  zones: ["Cabo San Lucas", "San José del Cabo", "Tourist Corridor", "Rolling Hills", "Todos Santos"] as readonly string[],
   // Legal drinking age in Mexico. Alcohol orders require ID at delivery.
   alcoholMinAge: 18,
   pageSize: 48,

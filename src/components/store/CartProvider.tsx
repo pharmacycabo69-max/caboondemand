@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { DepartmentSlug } from "@/config/store";
-import { tipCents, type TipChoice } from "@/lib/order";
+import { deliveryFeeFor, tipCents, type TipChoice } from "@/lib/order";
+import { store } from "@/config/store";
 
 export type CartItem = {
   id: number;
@@ -22,6 +23,7 @@ type CartContextValue = {
   lastAdded: { name: string; at: number } | null;
   tip: TipChoice;
   tipAmount: number; // cents, on the current subtotal
+  deliveryFee: number; // cents, 0 once free delivery is reached
   setTip: (tip: TipChoice) => void;
   dismissToast: () => void;
   add: (item: Omit<CartItem, "qty">, qty?: number) => void;
@@ -98,6 +100,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal,
       tip,
       tipAmount: tipCents(tip, subtotal),
+      deliveryFee: deliveryFeeFor(subtotal, store),
       setTip,
       add,
       setQty,

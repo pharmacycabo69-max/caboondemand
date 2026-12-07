@@ -2,7 +2,18 @@ import { NextResponse } from "next/server";
 import { getProductById } from "@/lib/catalog";
 import { store } from "@/config/store";
 import { site } from "@/config/site";
-import { subtotalOf, tipCents, validateOrder, validateTip, type CustomerDetails, type OrderLine, type TipChoice } from "@/lib/order";
+import {
+  deliveryFeeFor,
+  scheduleLabel,
+  subtotalOf,
+  tipCents,
+  validateOrder,
+  validateSchedule,
+  validateTip,
+  type CustomerDetails,
+  type OrderLine,
+  type TipChoice,
+} from "@/lib/order";
 
 // Creates a Stripe Checkout Session. Prices always come from the server-side
 // catalog, never from the browser. Uses Stripe's REST API directly (no SDK).
@@ -42,14 +53,20 @@ export async function POST(req: Request) {
     phone: clip(body.customer?.phone, 40),
     email: clip(body.customer?.email, 120) || undefined,
     address: clip(body.customer?.address),
-    deliveryTime: clip(body.customer?.deliveryTime, 120) || undefined,
+    zone: clip(body.customer?.zone, 60),
+    deliveryDate: clip(body.customer?.deliveryDate, 10),
+    deliverySlot: clip(body.customer?.deliverySlot, 10),
     notes: clip(body.customer?.notes) || undefined,
     ageConfirmed: Boolean(body.customer?.ageConfirmed),
   };
 
   const errors = validateOrder(lines, customer, store);
-  // Tip is re-computed on the server-side subtotal; the browser's amount is never trusted.
+  const scheduleError = validateSchedule(customer.deliveryDate, customer.deliverySlot, store);
+  if (scheduleError) errors.push(scheduleError);
+  else customer.deliveryTime = scheduleLabel(customer.deliveryDate!, customer.deliverySlot!);
+  // Tip and delivery fee are re-computed on the server-side subtotal; the browser's amounts are never trusted.
   const subtotal = subtotalOf(lines);
+  const deliveryFee = deliveryFeeFor(subtotal, store);
   const tip: TipChoice = body.tip ?? { kind: "none" };
   const tipError = validateTip(tip, subtotal);
   if (tipError) errors.push(tipError);
@@ -74,15 +91,15 @@ export async function POST(req: Request) {
       form.set(`line_items[${i}][price_data][product_data][images][0]`, image);
     }
   });
-  if (store.deliveryFeeCents > 0) {
+  if (deliveryFee > 0) {
     const i = lines.length;
     form.set(`line_items[${i}][quantity]`, "1");
     form.set(`line_items[${i}][price_data][currency]`, store.currency);
-    form.set(`line_items[${i}][price_data][unit_amount]`, String(store.deliveryFeeCents));
-    form.set(`line_items[${i}][price_data][product_data][name]`, "Delivery");
+    form.set(`line_items[${i}][price_data][unit_amount]`, String(deliveryFee));
+    form.set(`line_items[${i}][price_data][product_data][name]`, `Delivery · ${customer.zone}`);
   }
   if (tipAmount > 0) {
-    const i = lines.length + (store.deliveryFeeCents > 0 ? 1 : 0);
+    const i = lines.length + (deliveryFee > 0 ? 1 : 0);
     form.set(`line_items[${i}][quantity]`, "1");
     form.set(`line_items[${i}][price_data][currency]`, store.currency);
     form.set(`line_items[${i}][price_data][unit_amount]`, String(tipAmount));
@@ -92,7 +109,8 @@ export async function POST(req: Request) {
     tip_cents: tipAmount > 0 ? String(tipAmount) : undefined,
     customer_name: customer.name,
     customer_phone: customer.phone,
-    delivery_address: customer.address,
+    delivery_address: `${customer.address} (${customer.zone})`,
+    delivery_fee: deliveryFee > 0 ? `$${(deliveryFee / 100).toFixed(2)}` : "FREE",
     delivery_time: customer.deliveryTime,
     notes: customer.notes,
     age_confirmed: customer.ageConfirmed ? "yes" : "n/a",

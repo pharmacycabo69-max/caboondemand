@@ -23,6 +23,9 @@ function DepartmentNav() {
           {d.name}
         </Link>
       ))}
+      <Link href="/villa-stocking" className={chip(pathname === "/villa-stocking")}>
+        Villa stocking
+      </Link>
       <Link href="/medical" className={chip(active === "medical")}>
         Doctor & IV
       </Link>
