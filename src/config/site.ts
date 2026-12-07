@@ -1,7 +1,8 @@
 // Edit prices, phone numbers and copy here. Everything on the page reads from this file.
 export const site = {
   name: "Cabo On Demand",
-  url: "https://caboondemand.com",
+  // Canonical origin: the bare domain redirects here, so search engines should index this one.
+  url: "https://www.caboondemand.com",
   // Digits only, with country code, no "+". Used for wa.me links.
   whatsappNumber: "5216242261023",
   // Shown on the page and used for tel: links.

@@ -19,7 +19,7 @@ function parse(sp: Awaited<SearchParams>) {
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const { dept, category } = parse(await searchParams);
   const name = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : undefined;
-  return { title: name ? `${name} delivery in Los Cabos` : "Shop", alternates: { canonical: "/shop" } };
+  return { title: name ? `${name} delivery in Los Cabos` : "Shop", alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" } };
 }
 
 function href(params: { d?: string; c?: number; q?: string; page?: number }) {
