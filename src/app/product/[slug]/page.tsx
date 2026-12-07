@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { departmentBySlug, store } from "@/config/store";
 import { site } from "@/config/site";
-import { getCategory, getProduct, searchProducts } from "@/lib/catalog";
+import { currentSlug, getCategory, getProduct, searchProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
 import { ContactButton } from "@/components/ContactButton";
@@ -24,8 +24,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
-  const product = getProduct((await params).slug);
-  if (!product) notFound();
+  const { slug } = await params;
+  const product = getProduct(slug);
+  if (!product) {
+    // Old URL of a product whose slug was cleaned up: send it (and its ranking) to the new one.
+    const moved = currentSlug(slug);
+    if (moved) permanentRedirect(`/product/${moved}`);
+    notFound();
+  }
   const dept = departmentBySlug[product.department];
   const category = product.categories.map(getCategory).find(Boolean);
   const isAlcohol = product.department === "liquor";

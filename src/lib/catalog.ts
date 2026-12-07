@@ -101,15 +101,40 @@ export function departmentOfCategories(ids: number[]): DepartmentSlug {
   return found[0] ?? "home";
 }
 
+// Some source products carry the source store's brand in their slug, name or description
+// ("pastel-oreo-en-cabo-deliverycabo-com", "Pastel Oreo en Cabo | DeliveryCabo.com"). Strip it
+// so our URLs and titles only show our own brand. Old slugs keep working through a redirect.
+const BRAND_SLUG = /-en-cabo-deliverycabo-com$|-deliverycabo-com$/;
+export const cleanSlug = (slug: string) => slug.replace(BRAND_SLUG, "");
+export const cleanName = (name: string) =>
+  /deliverycabo/i.test(name) ? name.replace(/\s*\|\s*deliverycabo\.com\s*$/i, "").replace(/\s+en Cabo$/i, "").trim() : name;
+const cleanText = (text: string) => text.replace(/\bwith Delivery ?Cabo\b/gi, "with us").replace(/\s*\|?\s*deliverycabo\.com/gi, "");
+
+const sourceSlugs = new Set(data.products.map((p) => p.slug));
+
 export const products: Product[] = data.products.map((p) => {
   const department = departmentOfCategories(p.categories);
+  const slug = cleanSlug(p.slug);
   return {
     ...p,
+    // Fall back to the source slug if the clean one is taken by another product.
+    slug: slug !== p.slug && sourceSlugs.has(slug) ? p.slug : slug,
+    name: cleanName(p.name),
+    description: p.description ? cleanText(p.description) : p.description,
     department,
     // Experiences and items without a price are booked/quoted on WhatsApp.
     purchasable: p.inStock && p.price > 0 && department !== "experiences",
   };
 });
+
+/** Source slug → current slug, for products whose URL changed (301/308 from the old URL). */
+const renamedSlugs = new Map(
+  data.products.map((p, i) => [p.slug, products[i].slug] as const).filter(([from, to]) => from !== to),
+);
+
+export function currentSlug(oldSlug: string) {
+  return renamedSlugs.get(oldSlug);
+}
 
 const productBySlug = new Map(products.map((p) => [p.slug, p]));
 const productById = new Map(products.map((p) => [p.id, p]));
