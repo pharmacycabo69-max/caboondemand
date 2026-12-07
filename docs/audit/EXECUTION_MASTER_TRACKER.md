@@ -1,6 +1,6 @@
 # Execution Master Tracker — Business Core AI V2.0 + V3.0
 
-Updated: 2026-12-07 (cycle 2, no database yet). Status values: Not started · In progress · Implemented · Tested ·
+Updated: 2026-12-07 (cycle 3, no database yet). Status values: Not started · In progress · Implemented · Tested ·
 Deployed · Verified · Blocked.
 
 - **Verified:** checked in production, with the evidence shown.
@@ -57,7 +57,7 @@ agents were used.
 | C6b | Spanish for the rest of the site (home, shop, product, cart, checkout, emails) | P2 | Not started | Header/footer/nav still English on /es/ pages | — | Checkout/emails in ES best done with B4 |
 | C7 | Geographic pages | P2 | Blocked | — | — | Zones confirmation (O4) |
 | C8 | Hotel delivery page | P1 | Blocked | — | — | Hotel policy (O4) |
-| C9 | Core Web Vitals / Lighthouse per template | P1 | Not started | — | — | Next cycle |
+| C9 | Core Web Vitals per template | P1 | Verified | Prod, mobile viewport, unthrottled: LCP home 300 ms, landing 244 ms, medical 200 ms, restaurants 684 ms; CLS 0 on all. Server HTML on 11 templates: 1 H1, all images with alt, labelled inputs, meta description. `/shop` LCP was a full-size remote JPG → now next/image, 7 KB | 9690080 | No official Lighthouse score: the PageSpeed API needs a key, and local Lighthouse needs an npm install (owner OK) |
 | C10 | Bing Webmaster, IndexNow | P1 | Blocked | — | — | O8 |
 
 ## D — Paid acquisition
@@ -67,7 +67,7 @@ agents were used.
 | D1 | GA4 ecommerce events + verified purchase + Ads purchase conversion | P0 | Deployed | Local test with a stub gtag: add_to_cart, whatsapp_click and generate_lead fire with no personal data | cdd3027 | Needs `NEXT_PUBLIC_GA4_ID` (O7) |
 | D2 | Google Ads campaign drafts (8 campaigns, 12 ad groups, 64 keywords, RSAs, negatives, sitelinks, callouts, snippet), Editor CSVs, all Paused with no budget | P1 | Tested | `npm run ads:drafts` validates Google text limits and blocks unconfirmed claims; docs/ads/GOOGLE_ADS_DRAFTS.md | this cycle | Not in Google Ads: activation, budget and CPCs are owner decisions (O7, O11). Same Day + Alcohol on hold (O4, policy) |
 | D3 | Merchant Center feed | P2 | Blocked | — | — | Own catalog products first |
-| D4 | Consent controls | P2 | Not started | — | — | — |
+| D4 | Consent: Google Consent Mode v2 (denied by default), EN/ES banner, Meta Pixel only after Accept, "Cookie settings" footer link, privacy text | P2 | Deployed | Local test with a test ID: default denied → stored choice → config, in that order; banner reopens from footer | 9690080 | Shows only once a tracking ID exists (O7) |
 
 ## E — Growth
 
@@ -82,8 +82,8 @@ agents were used.
 
 | | Tasks | Verified / deployed | Implemented / tested | Not started / blocked |
 |---|---|---|---|---|
-| All tracked | 42 | 15 | 6 | 21 |
+| All tracked | 42 | 17 | 6 | 19 |
 
-**About 36% deployed or verified; 50% with working code.** (Cycle 1 counts were recounted:
+**About 40% deployed or verified; 55% with working code.** (Cycle 1 counts were recounted:
 it had 13 deployed/verified, not 15.) Most of the remaining work
 (admin, orders, suppliers, logistics, dashboard) needs the database connection (O1).
