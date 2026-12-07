@@ -19,7 +19,7 @@ export const store = {
   pageSize: 48,
 };
 
-export type DepartmentSlug = "groceries" | "liquor" | "pharmacy" | "celebrations" | "experiences";
+export type DepartmentSlug = "groceries" | "liquor" | "pharmacy" | "celebrations" | "experiences" | "home";
 
 export type Department = {
   slug: DepartmentSlug;
@@ -28,17 +28,24 @@ export type Department = {
   emoji: string;
   image: string; // representative photo for department tiles
   // Source category ids (and all their descendants) that belong here.
-  // "groceries" is the catch-all for anything not matched by another department.
+  // "home" is the catch-all for anything not matched by another department.
   roots: number[];
 };
+
+// Source root categories that are food and drink. Anything else that no other department
+// claims (towels, batteries, cookware, coolers…) goes to "home", never to groceries.
+const FOOD_ROOTS = [79, 216, 152, 172, 185, 183, 214, 252, 195, 430, 292, 431, 429, 239, 410, 260, 417];
 
 // Order matters: a product goes to the first department that matches.
 export const departments: Department[] = [
   { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", image: "/products/8744.webp", roots: [258] },
-  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/products/20310.webp", roots: [139, 419, 283] },
+  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/products/20310.webp", roots: [139, 419] },
   { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", image: "/products/21297.webp", roots: [130, 80] },
   { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", image: "/products/17386.webp", roots: [275, 414, 181, 192] },
-  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks, drinks and villa essentials", emoji: "🛒", image: "/products/17599.webp", roots: [] },
+  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks and drinks", emoji: "🛒", image: "/products/17599.webp", roots: FOOD_ROOTS },
+  // 179 "Vacation Essentials" is also put on many food items, so it only counts here, after groceries.
+  // 99 "Household & Cleaning" sits under "Groceries" in the source; the nearest listed ancestor wins.
+  { slug: "home", name: "Villa Essentials", tagline: "Ice, paper goods, cleaning, kitchen, beach gear, batteries and pets", emoji: "🏖️", image: "/products/16995.webp", roots: [99, 127, 179, 283, 407, 412, 418, 437] },
 ];
 
 export const departmentBySlug = Object.fromEntries(departments.map((d) => [d.slug, d])) as Record<

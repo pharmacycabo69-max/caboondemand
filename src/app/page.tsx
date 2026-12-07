@@ -4,6 +4,7 @@ import { shelf } from "@/lib/catalog";
 import { formatUSD } from "@/lib/money";
 import { ContactButton } from "@/components/ContactButton";
 import { Shelf } from "@/components/store/Shelf";
+import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
 
 const shelfCopy: Record<string, string> = {
@@ -12,6 +13,7 @@ const shelfCopy: Record<string, string> = {
   celebrations: "Flowers, cakes and balloons for every occasion",
   pharmacy: "Sun care, OTC medicine and essentials",
   experiences: "Massage, live music and more, at your villa",
+  home: "Ice, paper goods, beach gear and batteries",
 };
 
 export default function StoreHome() {
@@ -76,12 +78,12 @@ export default function StoreHome() {
       {/* Departments */}
       <section className="mx-auto max-w-6xl px-4 pt-12">
         <h2 className="font-display text-2xl font-semibold text-brand-navy md:text-[28px]">Shop by department</h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
-          {departments.map((d, i) => (
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-6">
+          {departments.map((d) => (
             <Link
               key={d.slug}
               href={`/shop?d=${d.slug}`}
-              className={`group relative overflow-hidden rounded-2xl bg-sand ${i === 0 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-[3/4]" : "aspect-square md:aspect-[3/4]"}`}
+              className="group relative aspect-square overflow-hidden rounded-2xl bg-sand md:aspect-[3/4]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={d.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -112,10 +114,14 @@ export default function StoreHome() {
 
       {/* Shelves */}
       <div className="mt-4">
-        {departments.map((d) => (
-          <Shelf key={d.slug} title={d.name} subtitle={shelfCopy[d.slug]} href={`/shop?d=${d.slug}`} products={shelf(d.slug, 5)} />
-        ))}
+        {departments
+          .filter((d) => d.slug !== "home")
+          .map((d) => (
+            <Shelf key={d.slug} title={d.name} subtitle={shelfCopy[d.slug]} href={`/shop?d=${d.slug}`} products={shelf(d.slug, 5)} />
+          ))}
       </div>
+
+      <SouvenirsSection />
 
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-4 py-12">

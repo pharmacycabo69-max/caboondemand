@@ -29,6 +29,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const dept = departmentBySlug[product.department];
   const category = product.categories.map(getCategory).find(Boolean);
   const isAlcohol = product.department === "liquor";
+  const isExperience = product.department === "experiences";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -66,8 +67,16 @@ export default async function ProductPage({ params }: { params: Params }) {
           )}
         </nav>
 
-        <div className="mt-4 grid gap-6 md:mt-6 md:grid-cols-2 md:gap-12">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-square bg-sand/70 ring-1 ring-black/[0.04]">
+        {isExperience && product.image && (
+          <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/9] md:mt-6 lg:aspect-[21/8]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={product.image} alt={product.name} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent" />
+          </div>
+        )}
+
+        <div className={`mt-4 grid gap-6 md:mt-6 md:gap-12 ${isExperience ? "md:grid-cols-[1.4fr_1fr]" : "md:grid-cols-2"}`}>
+          <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-square bg-sand/70 ring-1 ring-black/[0.04] ${isExperience ? "hidden" : ""}`}>
             {product.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={product.image} alt={product.name} className="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
@@ -103,9 +112,14 @@ export default async function ProductPage({ params }: { params: Params }) {
                 variant="card"
                 className="h-14 !rounded-full"
               />
+              {product.bookingUrl && (
+                <a href={product.bookingUrl} target="_blank" rel="noopener" className="flex h-14 items-center justify-center rounded-full bg-brand-navy font-semibold text-white hover:bg-brand-navy/90">
+                  Pay deposit
+                </a>
+              )}
             </div>
 
-            <ul className="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600">
+            <ul className={`mt-8 divide-y ${isExperience ? "hidden" : ""} divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600`}>
               <li className="flex items-center gap-3 p-4"><ClockIcon className="h-5 w-5 text-brand-green" />Delivery in {store.deliveryTime} · {store.hours}</li>
               <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 text-brand-green" />{store.zones.join(" · ")}</li>
               <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 text-brand-green" />Minimum order {formatUSD(store.minimumOrderCents)} · secure checkout</li>

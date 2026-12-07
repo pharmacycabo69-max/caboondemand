@@ -1,6 +1,7 @@
 import "server-only";
 import raw from "@/data/catalog.json";
 import { departments, type DepartmentSlug } from "@/config/store";
+import { ownCategories, ownProducts } from "@/config/own-products";
 
 export type Category = { id: number; name: string; slug: string; parent: number; count: number };
 
@@ -16,6 +17,7 @@ export type Product = {
   type: string;
   inStock: boolean;
   description?: string;
+  bookingUrl?: string; // own experiences: deposit / booking page
   department: DepartmentSlug;
   purchasable: boolean;
 };
@@ -27,7 +29,16 @@ type RawCatalog = {
   products: Omit<Product, "department" | "purchasable">[];
 };
 
-const data = raw as RawCatalog;
+const synced = raw as RawCatalog;
+// Own products go first; without categories they fall into "home" (Villa Essentials).
+const data: RawCatalog = {
+  ...synced,
+  categories: [...synced.categories, ...ownCategories],
+  products: [
+    ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple" })),
+    ...synced.products,
+  ],
+};
 
 export const categories: Category[] = data.categories;
 const categoryById = new Map(categories.map((c) => [c.id, c]));
@@ -44,12 +55,24 @@ function ancestors(id: number): number[] {
   return out.length ? out : [id];
 }
 
-export function departmentOfCategories(ids: number[]): DepartmentSlug {
-  const chain = new Set(ids.flatMap(ancestors));
-  for (const d of departments) {
-    if (d.roots.some((r) => chain.has(r))) return d.slug;
+const departmentOfRoot = new Map(departments.flatMap((d) => d.roots.map((r) => [r, d.slug] as const)));
+const departmentOrder = new Map(departments.map((d, i) => [d.slug, i]));
+
+/** A category belongs to the department of its nearest listed ancestor, so a subcategory
+ * such as "Household & Cleaning" (under "Groceries" in the source) can be sent elsewhere. */
+function departmentOfCategory(id: number): DepartmentSlug | undefined {
+  for (const a of ancestors(id)) {
+    const d = departmentOfRoot.get(a);
+    if (d) return d;
   }
-  return "groceries";
+  return undefined;
+}
+
+/** A product with several categories goes to the first matching department in `departments` order. */
+export function departmentOfCategories(ids: number[]): DepartmentSlug {
+  const found = ids.map(departmentOfCategory).filter((d): d is DepartmentSlug => !!d);
+  found.sort((a, b) => departmentOrder.get(a)! - departmentOrder.get(b)!);
+  return found[0] ?? "home";
 }
 
 export const products: Product[] = data.products.map((p) => {

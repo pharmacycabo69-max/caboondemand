@@ -3,6 +3,7 @@ import Link from "next/link";
 import { departmentBySlug, departments, store, type DepartmentSlug } from "@/config/store";
 import { departmentCategories, getCategory, searchProducts } from "@/lib/catalog";
 import { ProductCard } from "@/components/store/ProductCard";
+import { ExperienceBanner } from "@/components/store/ExperienceBanner";
 import { ContactButton } from "@/components/ContactButton";
 
 type SearchParams = Promise<{ d?: string; c?: string; q?: string; page?: string }>;
@@ -84,7 +85,11 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-6">
-        {result.items.length ? (
+        {result.items.length && dept === "experiences" ? (
+          <div className="space-y-6 md:space-y-8">
+            {result.items.map((p, i) => <ExperienceBanner key={p.id} product={p} priority={i < 2} />)}
+          </div>
+        ) : result.items.length ? (
           <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-5 lg:grid-cols-4 xl:grid-cols-5">
             {result.items.map((p, i) => <ProductCard key={p.id} product={p} priority={i < 4} />)}
           </div>
