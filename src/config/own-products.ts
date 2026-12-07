@@ -36,7 +36,7 @@ export const ownProducts: OwnProduct[] = [
     slug: "cabo-sunglasses",
     price: 3500,
     regularPrice: 3500,
-    image: "/own/sunglasses.svg",
+    image: "/own/sunglasses.webp",
     description:
       "Unbranded UV-protection sunglasses for beach days, boat trips and sunsets in Cabo. Delivered to your villa, condo or resort with the rest of your order.",
     inStock: true,

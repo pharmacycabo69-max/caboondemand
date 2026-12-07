@@ -94,25 +94,45 @@ export default function RestaurantsPage() {
             {restaurants
               .filter((r) => r.city === city)
               .map((r) => (
-                <li key={r.name} className="flex flex-col rounded-3xl border border-sand-dark bg-white p-6 transition hover:border-gold/50 hover:shadow-lg hover:shadow-brand-navy/5">
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-navy font-display text-xl text-gold-light">{r.name[0]}</span>
-                    <div className="min-w-0">
-                      <p className="font-display text-xl leading-tight text-brand-navy">{r.name}</p>
-                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">
-                        {r.cuisine} · {r.area}
-                      </p>
+                <li key={r.name} className="group flex flex-col overflow-hidden rounded-3xl border border-sand-dark bg-white transition hover:border-gold/50 hover:shadow-lg hover:shadow-brand-navy/5">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                    <Image
+                      src={r.photo}
+                      alt={`${r.cuisine} dish`}
+                      fill
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-navy backdrop-blur">
+                      {r.cuisine}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="font-display text-xl leading-tight text-brand-navy">{r.name}</p>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">{r.area}</p>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{r.note}</p>
+                    <div className="mt-5 flex gap-2">
+                      <a
+                        href={whatsappHref(`Hi, I'd like delivery from ${r.name} (${r.city}). My order: `)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-navy px-4 text-sm font-semibold text-white transition hover:bg-brand-navy/90"
+                      >
+                        Order on WhatsApp <ArrowRightIcon className="h-4 w-4" />
+                      </a>
+                      {r.menuUrl && (
+                        <a
+                          href={r.menuUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${r.name} menu (opens in a new tab)`}
+                          className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-brand-navy/20 px-4 text-sm font-semibold text-brand-navy transition hover:border-gold hover:text-gold-dark"
+                        >
+                          Menu
+                        </a>
+                      )}
                     </div>
                   </div>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600">{r.note}</p>
-                  <a
-                    href={whatsappHref(`Hi, I'd like delivery from ${r.name} (${r.city}). My order: `)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-5 text-sm font-semibold text-white transition hover:bg-brand-navy/90"
-                  >
-                    Order on WhatsApp <ArrowRightIcon className="h-4 w-4" />
-                  </a>
                 </li>
               ))}
           </ul>
