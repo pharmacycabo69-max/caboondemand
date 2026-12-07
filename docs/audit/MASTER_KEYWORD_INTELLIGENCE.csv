@@ -13,9 +13,9 @@ hotel delivery cabo,en,delivery-general,commercial,/delivery/hotel-delivery,P1,b
 resort delivery cabo,en,delivery-general,commercial,/delivery/hotel-delivery,P2,blocked,pending,pending,pending,brief V2/V3,Same page as hotel delivery
 villa delivery cabo,en,delivery-general,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
 airbnb delivery cabo,en,delivery-general,commercial,/villa-stocking,P2,page live,pending,pending,pending,brief V2/V3,Add an Airbnb FAQ
-delivery a domicilio cabo,es,delivery-general,commercial,/es/delivery,P1,not started,pending,pending,pending,brief V2/V3,Needs the Spanish version
-servicio a domicilio los cabos,es,delivery-general,commercial,/es/delivery,P1,not started,pending,pending,pending,brief V3,Needs the Spanish version
-mandados cabo san lucas,es,delivery-general,commercial,/es/delivery,P2,not started,pending,pending,pending,brief V2/V3,Needs the Spanish version
+delivery a domicilio cabo,es,delivery-general,commercial,/es/delivery,P1,live,pending,pending,pending,brief V2/V3,Spanish page live 2026-12-07
+servicio a domicilio los cabos,es,delivery-general,commercial,/es/delivery,P1,live,pending,pending,pending,brief V3,Spanish page live 2026-12-07
+mandados cabo san lucas,es,delivery-general,commercial,/es/delivery,P2,live,pending,pending,pending,brief V2/V3,Spanish page live 2026-12-07
 grocery delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,Leader: deliverycabo.com /cabo-grocery-delivery/
 cabo grocery delivery,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
 grocery delivery cabo san lucas,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
@@ -26,7 +26,7 @@ online grocery store cabo,en,grocery,transactional,/shop,P2,blocked,pending,pend
 supermarket delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P2,page live (order by message),pending,pending,pending,brief V2/V3,
 grocery delivery to hotel cabo,en,grocery,commercial,/delivery/hotel-delivery,P2,blocked,pending,pending,pending,brief V2/V3,After the hotel policy
 same day grocery delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P2,blocked,pending,pending,pending,brief V2/V3,Needs a confirmed same-day promise
-supermercado a domicilio cabo,es,grocery,commercial,/es/delivery/grocery-delivery,P1,not started,pending,pending,pending,brief V2/V3,Spanish version
+supermercado a domicilio cabo,es,grocery,commercial,/es/delivery/supermercado-a-domicilio,P1,live,pending,pending,pending,brief V2/V3,Spanish page live 2026-12-07
 villa stocking cabo,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,Leader: deliverycabo.com /villa-stocking-cabo/
 villa pre stocking cabo,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
 cabo villa grocery delivery,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,

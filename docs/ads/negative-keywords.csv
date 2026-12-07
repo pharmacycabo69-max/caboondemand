@@ -1,0 +1,62 @@
+Campaign,Keyword,Criterion Type,Scope
+,jobs,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,job,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,hiring,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,salary,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,empleo,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,trabajo,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,vacante,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,vacantes,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,repartidor,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,driver,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,dhl,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,fedex,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,ups,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,estafeta,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,paqueteria,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,paquetería,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,parcel,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,package,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,shipping to us,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,prescription,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,receta médica,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,antibiotics,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,antibióticos,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,viagra,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,ozempic,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,pharmacy,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,farmacia,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+,app download,Negative Phrase,Shared list: COD negatives (apply to all campaigns)
+COD | Grocery Delivery,recipe,Negative Phrase,Campaign
+COD | Grocery Delivery,receta,Negative Phrase,Campaign
+COD | Grocery Delivery,coupon,Negative Phrase,Campaign
+COD | Grocery Delivery,cupón,Negative Phrase,Campaign
+COD | Grocery Delivery,wholesale,Negative Phrase,Campaign
+COD | Grocery Delivery,mayoreo,Negative Phrase,Campaign
+COD | Villa Stocking,villa for sale,Negative Phrase,Campaign
+COD | Villa Stocking,villa rental,Negative Phrase,Campaign
+COD | Villa Stocking,rent,Negative Phrase,Campaign
+COD | Villa Stocking,airbnb host,Negative Phrase,Campaign
+COD | Hotel Delivery,hotel booking,Negative Phrase,Campaign
+COD | Hotel Delivery,hotel deals,Negative Phrase,Campaign
+COD | Hotel Delivery,cheap hotels,Negative Phrase,Campaign
+COD | Hotel Delivery,all inclusive,Negative Phrase,Campaign
+COD | Restaurant Delivery,menu prices,Negative Phrase,Campaign
+COD | Restaurant Delivery,reservations,Negative Phrase,Campaign
+COD | Restaurant Delivery,jobs,Negative Phrase,Campaign
+COD | Restaurant Delivery,uber eats driver,Negative Phrase,Campaign
+COD | Flowers & Cakes,wholesale,Negative Phrase,Campaign
+COD | Flowers & Cakes,mayoreo,Negative Phrase,Campaign
+COD | Flowers & Cakes,recipe,Negative Phrase,Campaign
+COD | Flowers & Cakes,receta,Negative Phrase,Campaign
+COD | Flowers & Cakes,classes,Negative Phrase,Campaign
+COD | Flowers & Cakes,cursos,Negative Phrase,Campaign
+COD | Same Day Delivery,shipping,Negative Phrase,Campaign
+COD | Same Day Delivery,parcel,Negative Phrase,Campaign
+COD | Same Day Delivery,package tracking,Negative Phrase,Campaign
+COD | Vacation Essentials,ice maker,Negative Phrase,Campaign
+COD | Vacation Essentials,ice machine,Negative Phrase,Campaign
+COD | Vacation Essentials,dry ice,Negative Phrase,Campaign
+COD | Vacation Essentials,ice cream,Negative Phrase,Campaign
+COD | Vacation Essentials,water heater,Negative Phrase,Campaign
+COD | Vacation Essentials,water filter,Negative Phrase,Campaign
