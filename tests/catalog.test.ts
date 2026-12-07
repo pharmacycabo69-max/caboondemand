@@ -48,7 +48,10 @@ test("every own-catalog product passes the Own Catalog Engine validation", async
     assert.ok(!ids.has(p.id) && !slugs.has(p.slug), `duplicate ${p.sku}`);
     ids.add(p.id);
     slugs.add(p.slug);
-    assert.ok(!p.image, `${p.sku}: images must be our own (none imported)`);
+    if (p.image) {
+      assert.match(p.image, /^\/photos\/products\/\d+\.webp$/, `${p.sku}: images live under /photos/products`);
+      assert.ok(!/deliverycabo/i.test(p.imageSource ?? ""), `${p.sku}: source-store image`);
+    }
   }
 });
 

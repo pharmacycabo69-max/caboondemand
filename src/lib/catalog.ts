@@ -17,6 +17,8 @@ export type Product = {
   categories: number[];
   // Our own (or licensed) photo, or null: products without one render the ProductArt card.
   image: string | null;
+  /** Attribution for openly licensed photos (CC BY-SA): link to the original. */
+  imageCredit?: { label: string; url: string };
   type: string;
   inStock: boolean;
   description?: string;
@@ -74,6 +76,9 @@ const data: RawCatalog = {
       regularPrice: p.retailPrice,
       categories: [p.category],
       image: p.image ?? null,
+      ...(p.image && p.imageRights === "open_license" && p.imageSource
+        ? { imageCredit: { label: "Photo: Open Food Facts contributors, CC BY-SA", url: p.imageSource } }
+        : {}),
       type: "simple",
       inStock: isSellable(p.status),
       description: p.description,

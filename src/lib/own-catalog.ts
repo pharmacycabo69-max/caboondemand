@@ -12,7 +12,8 @@
 export const STATUSES = ["draft", "pending_verification", "approved", "published", "out_of_stock", "on_request", "archived"] as const;
 export type Status = (typeof STATUSES)[number];
 
-export const IMAGE_RIGHTS = ["own_photo", "supplier_licensed", "manufacturer_licensed", "stock_licensed", "none"] as const;
+// open_license: openly licensed photo (e.g. Open Food Facts, CC BY-SA); imageSource must link to it.
+export const IMAGE_RIGHTS = ["own_photo", "supplier_licensed", "manufacturer_licensed", "stock_licensed", "open_license", "none"] as const;
 export type ImageRights = (typeof IMAGE_RIGHTS)[number];
 
 export const PRICE_BASES = ["supplier_cost", "market_reference"] as const;
@@ -74,6 +75,7 @@ export function validateProduct(p: Partial<OwnCatalogProduct>, knownCategories: 
   if (p.status && !STATUSES.includes(p.status)) errors.push(`status must be one of ${STATUSES.join(", ")}`);
   if (p.imageRights && !IMAGE_RIGHTS.includes(p.imageRights)) errors.push(`imageRights must be one of ${IMAGE_RIGHTS.join(", ")}`);
   if (p.image && p.imageRights === "none") errors.push("an image needs imageRights other than none");
+  if (p.imageRights === "open_license" && !/^https:\/\//.test(p.imageSource ?? "")) errors.push("an open_license image needs imageSource (link to the original)");
   if (p.image && /deliverycabo/i.test(p.image)) errors.push("images from deliverycabo.com are not allowed");
   if (p.gtin && !/^\d{8}$|^\d{12,14}$/.test(p.gtin)) errors.push("gtin must have 8, 12, 13 or 14 digits");
   if (p.verifiedAt && !/^\d{4}-\d{2}-\d{2}$/.test(p.verifiedAt)) errors.push("verifiedAt must be YYYY-MM-DD");
