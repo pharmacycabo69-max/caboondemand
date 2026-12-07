@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
         <div className={`mt-4 grid gap-6 md:mt-6 md:gap-12 ${isExperience && product.image ? "md:grid-cols-[1.4fr_1fr]" : "md:grid-cols-2"}`}>
           <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-square bg-sand/70 ring-1 ring-black/[0.04] ${isExperience && product.image ? "hidden" : ""}`}>
-            <ProductImage src={product.image} name={product.name} dept={product.department} loading="eager" imgClassName="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
+            <ProductImage src={product.image} name={product.name} dept={product.department} loading="eager" sizes="(min-width: 768px) 560px, 100vw" imgClassName="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
             {product.regularPrice > product.price && (
               <span className="absolute left-4 top-4 rounded-full bg-brand-navy px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-light">Sale</span>
             )}

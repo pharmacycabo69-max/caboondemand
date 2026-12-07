@@ -1,3 +1,4 @@
+import Image from "next/image";
 // Branded stand-in for products without one of our own photos: the product name set in
 // our type on a department-tinted card. Never shows the source store's photos.
 import type { DepartmentSlug } from "@/config/store";
@@ -66,6 +67,7 @@ export function ProductImage({
   size = "card",
   imgClassName = "h-full w-full object-contain p-2 mix-blend-multiply",
   loading = "lazy",
+  sizes,
 }: {
   src: string | null | undefined;
   name: string;
@@ -73,8 +75,22 @@ export function ProductImage({
   size?: "card" | "thumb";
   imgClassName?: string;
   loading?: "lazy" | "eager";
+  /** Rendered width hint for next/image; defaults suit cards and thumbnails. */
+  sizes?: string;
 }) {
   if (!isOwnImage(src)) return <ProductArt name={name} dept={dept} size={size} />;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={size === "thumb" ? "" : name} loading={loading} className={imgClassName} />;
+  // Resized and served as AVIF/WebP by next/image (remote hosts are allowed in next.config).
+  const px = size === "thumb" ? 160 : 640;
+  return (
+    <Image
+      src={src}
+      alt={size === "thumb" ? "" : name}
+      width={px}
+      height={px}
+      sizes={sizes ?? (size === "thumb" ? "80px" : "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw")}
+      priority={loading === "eager"}
+      loading={loading === "eager" ? undefined : "lazy"}
+      className={imgClassName}
+    />
+  );
 }

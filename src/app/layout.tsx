@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Tracking } from "@/components/Tracking";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { CartProvider } from "@/components/store/CartProvider";
 import { Header } from "@/components/store/Header";
 import { Footer } from "@/components/store/Footer";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CartToast />
         </CartProvider>
         <Tracking />
+        <ConsentBanner />
       </body>
     </html>
   );

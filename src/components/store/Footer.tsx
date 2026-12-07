@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import { store } from "@/config/store";
 import { deliveryPages } from "@/config/delivery-pages";
 import { callHref, whatsappHref } from "@/lib/contact";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 const services = [
   { label: "Villa stocking", href: "/villa-stocking" },
@@ -68,6 +69,7 @@ export function Footer() {
           </li>
           <li><a className="transition hover:text-gold-light" href={callHref}>Call {site.phoneDisplay}</a></li>
           <li><Link className="transition hover:text-gold-light" href="/legal">Legal &amp; privacy</Link></li>
+          <li><CookieSettingsButton className="transition hover:text-gold-light" /></li>
         </FooterList>
       </div>
       <div className="border-t border-white/10">
