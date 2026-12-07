@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "catalog:import": "node --experimental-strip-types scripts/import-own-catalog.ts",
+    "photos": "node --experimental-strip-types scripts/photos.ts",
     "ads:drafts": "node --experimental-strip-types scripts/ads-drafts.ts"
   },
   "dependencies": {
