@@ -23,7 +23,7 @@ const shelfCopy: Record<string, string> = {
   groceries: "Stock the villa before you arrive",
   celebrations: "Flowers, cakes and balloons for every occasion",
   pharmacy: "Sun care, OTC medicine and essentials",
-  experiences: "Massage, live music and more, at your villa",
+  experiences: "Proposals, photoshoots and private celebrations",
   home: "Ice, paper goods, beach gear and batteries",
 };
 

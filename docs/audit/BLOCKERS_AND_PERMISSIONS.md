@@ -1,30 +1,17 @@
-# Blockers & Permissions
+# Owner Actions — consolidated (cycle 1, 2026-12-07)
 
-Items Claude cannot complete alone. Each lists who must act and what unblocks it.
+Never paste keys or passwords in the chat. Every value goes into Vercel → Project
+**caboondemand** → Settings → Environment Variables (or an integration connects it for you).
 
-## Decisions (owner)
-
-| ID | Decision | Why it blocks | Options |
+| # | What you do | Where | Unblocks |
 |---|---|---|---|
-| D1 | What to do with the catalog copied from deliverycabo.com (5,840 products, photos, descriptions, prices) | Legal/IP, fulfilment and SEO risk (master audit P0-1) | (a) Take it offline now: noindex, out of the sitemap, not purchasable, sync Action disabled; keep the restaurants, villa stocking, medical and own products. (b) Keep it temporarily while we load our own catalog. (c) Replace it with a supplier catalog the owner has rights to. |
-| D2 | Are live card payments intended right now? | Production uses a live Stripe key (`cs_live_` session) | Keep live and run a refunded real test, or switch Vercel Production to `sk_test_` until P0-1 is resolved |
-| D3 | Real operational data | Needed before publishing hotel, area and same-day pages | Zones and fees by zone, daily capacity, hotel access policy, cut-off time for same-day delivery, refund and substitution policy |
-
-## Access (owner adds in Vercel or invites; Claude never handles the keys)
-
-| ID | What | Used for |
-|---|---|---|
-| P1 | Google Search Console (owner or full user on the `www` property) | Queries, coverage, sitemap status |
-| P2 | Google Ads account + Keyword Planner | Real volumes and CPCs; campaign drafts (not activated without approval) |
-| P3 | GA4 Measurement ID (`NEXT_PUBLIC_GA4_ID`), Google Ads ID + conversion label | Conversion tracking |
-| P4 | Google Business Profile | Service-area listing, no invented address |
-| P5 | Bing Webmaster Tools | Import from GSC, IndexNow |
-| P6 | Confirmation that `RESEND_API_KEY`, `ORDER_EMAIL_TO` and `STRIPE_WEBHOOK_SECRET` are set in Production | Order notifications |
-
-## Not done on purpose
-
-- **Competitor matrix, keyword CSV, Ads plan with CPCs:** they need P1/P2 data. We will not
-  publish invented search volumes, positions or CPCs.
-- **Pages for private chef, bartender, concierge and business partners:** no evidence these
-  services exist. They need D3.
-- **Merchant Center feed:** it would submit the copied catalog. It waits on D1.
+| O1 | **Connect a database.** Vercel → Storage → Create → **Neon (Postgres)**. Link it to the project for Production and Preview; it sets `DATABASE_URL` automatically. | vercel.com | Admin, orders, suppliers, inventory, logistics, dashboard (B4–B10, E1–E3) |
+| O2 | **Decide on the repository's history.** The repo is **public** and its git history still holds the old competitor catalog. Recommended: GitHub → repo → Settings → General → Danger Zone → **Change visibility → Private** (reversible; Vercel keeps deploying). Rewriting history is irreversible and is only done on your explicit order. | github.com | A6 |
+| O3 | **Stripe test keys for Preview.** Stripe → Developers → API keys (Test mode). In Vercel, add for the **Preview** environment only: `STRIPE_SECRET_KEY` = test secret key and `STRIPE_WEBHOOK_SECRET` = signing secret of a test webhook pointing to the preview URL `/api/stripe/webhook`. | stripe.com, vercel.com | Full payment E2E test without real charges (A10) |
+| O4 | **Confirm the operating terms** (reply in chat, no keys needed): zones served, fee per zone, minimum order, delivery hours, real delivery time, same-day cut-off, hotel delivery policy (lobby / room / concierge). Today the site shows 60–90 min, $75 minimum, $35 fee and free delivery over $200, the same numbers as deliverycabo.com. | chat | A12, C7, C8, B9, same-day/hotel keywords |
+| O5 | **Your real suppliers** (reply in chat or send a CSV): name, contact, categories, ordering lead time. With approved suppliers, products can be imported with `npm run catalog:import`. | chat | Own catalog, B7, Merchant Center |
+| O6 | **Check notification variables.** In Vercel → Environment Variables confirm `RESEND_API_KEY`, `ORDER_EMAIL_TO` and `STRIPE_WEBHOOK_SECRET` exist for Production. Do not share the values. | vercel.com | A11, B10 |
+| O7 | **GA4.** analytics.google.com → Admin → Create property "Cabo On Demand" → Web stream `https://www.caboondemand.com` → copy the Measurement ID `G-…` → Vercel: `NEXT_PUBLIC_GA4_ID`. Optional Google Ads: `NEXT_PUBLIC_GOOGLE_ADS_ID` (`AW-…`) and `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL`. Then redeploy. | analytics.google.com, vercel.com | D1 live tracking |
+| O8 | **Search Console + Bing.** Confirm the `www` property is verified. Then Performance → Search results → last 3 months → Export → CSV, and put the file in the project folder so it can be read. Bing Webmaster Tools → Import from Google Search Console. | search.google.com, bing.com/webmasters | Real keyword data, C10 |
+| O9 | **Google Business Profile** as a service-area business (no public address). business.google.com → add business → "I deliver goods and services to my customers" → choose zones. | business.google.com | "near me" searches, Maps |
+| O10 | **Live payments.** Production still uses a live Stripe key. Only own products (sunglasses, Cabo Surprise) can be bought today. Keep it live, or switch Production to test keys until the own catalog exists. | vercel.com | Decision only |

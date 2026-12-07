@@ -56,7 +56,7 @@ const FOOD_ROOTS = [79, 216, 152, 172, 185, 183, 214, 252, 195, 430, 292, 431, 4
 
 // Order matters: a product goes to the first department that matches.
 export const departments: Department[] = [
-  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", image: "/photos/departments/experiences.webp", roots: [258] },
+  { slug: "experiences", name: "Experiences", tagline: "Proposals, photoshoots and private celebrations", emoji: "✨", image: "/photos/departments/experiences.webp", roots: [258] },
   { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/photos/departments/celebrations.webp", roots: [139, 419] },
   { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", image: "/photos/departments/liquor.webp", roots: [130, 80] },
   { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", image: "/photos/departments/pharmacy.webp", roots: [275, 414, 181, 192] },

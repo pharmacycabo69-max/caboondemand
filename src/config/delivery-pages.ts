@@ -110,20 +110,20 @@ export const deliveryPages: DeliveryPage[] = [
   {
     slug: "villa-experiences",
     dept: "experiences",
-    name: "Experiences at your villa",
-    title: "In-Villa Experiences in Cabo | Massage, Music & Photography",
+    name: "Proposals & experiences",
+    title: "Proposals & Private Experiences in Cabo | Beach, Villa & Ranch",
     description:
-      "Book in-villa experiences in Los Cabos: massage, live music, a private DJ, photography and proposal packages at your villa in Cabo San Lucas and San José del Cabo.",
-    h1: "Experiences brought",
-    h1Accent: "to your villa.",
+      "Proposal packages at your villa, on the beach or at a ranch, private beach horse photoshoots, anniversary dinners and ranch celebrations in Los Cabos, with our sister brand Cabo Surprise.",
+    h1: "Proposals & private experiences",
+    h1Accent: "in Los Cabos.",
     intro:
-      "In-villa massage, live violin or saxophone, a private DJ or magician, photography and proposal packages, booked for your villa, hotel or yacht in Los Cabos.",
-    items: ["In-villa massage", "Violin & saxophone shows", "Private DJ & magician", "Proposal packages", "Photography & drone", "Villa events"],
+      "Villa, beach and ranch proposals, private beach horse photoshoots, anniversary dinners and ranch events, planned with our sister brand Cabo Surprise and booked on WhatsApp.",
+    items: ["Villa proposals", "Beach proposals at sunset", "Ranch proposals with mariachi", "Beach horse photoshoots", "Anniversary dinners", "Ranch parties & weddings"],
     image: "/photos/departments/experiences.webp",
     imageAlt: "Experience at a villa in Los Cabos",
     faqs: [
       { q: "How far ahead should I book?", a: "As early as you can, especially for weekends and holidays. Message us on WhatsApp to check availability." },
-      { q: "Do you come to hotels and yachts?", a: "We come to villas, condos, hotels and yachts, depending on the experience. We confirm the details before you book." },
+      { q: "Who runs these experiences?", a: "They are planned and run with Cabo Surprise, our sister brand in Los Cabos. We confirm the details, location and price before you book." },
     ],
   },
   {

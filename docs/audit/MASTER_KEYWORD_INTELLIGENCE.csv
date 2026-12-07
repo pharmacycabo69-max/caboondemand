@@ -1,0 +1,57 @@
+keyword,language,cluster,intent,target_url,priority,status,monthly_volume,cpc_usd,current_position,source,notes
+delivery cabo,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V2/V3,Hub page; home targets brand + general
+cabo delivery,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V2/V3,Same intent as delivery cabo
+delivery cabo san lucas,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V2/V3,Geo page /delivery/cabo-san-lucas only after zones are confirmed (D3)
+cabo san lucas delivery,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V3,
+delivery los cabos,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V2/V3,
+delivery san jose del cabo,en,delivery-general,commercial,/delivery,P1,page live,pending,pending,pending,brief V2/V3,Geo page after D3
+delivery near me,en,delivery-general,local,/delivery,P2,page live,pending,pending,pending,brief V2/V3,Depends on Google Business Profile (P4)
+on demand delivery cabo,en,delivery-general,commercial,/,P2,page live,pending,pending,pending,brief V2/V3,Brand-adjacent; home
+same day delivery cabo,en,delivery-general,commercial,/delivery,P2,blocked,pending,pending,pending,brief V2/V3,Needs a confirmed same-day promise (D3)
+express delivery cabo,en,delivery-general,commercial,/delivery,P3,blocked,pending,pending,pending,brief V3,Needs a confirmed express service (D3)
+hotel delivery cabo,en,delivery-general,commercial,/delivery/hotel-delivery,P1,blocked,pending,pending,pending,brief V2/V3,Page waits on the hotel access policy (D3)
+resort delivery cabo,en,delivery-general,commercial,/delivery/hotel-delivery,P2,blocked,pending,pending,pending,brief V2/V3,Same page as hotel delivery
+villa delivery cabo,en,delivery-general,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
+airbnb delivery cabo,en,delivery-general,commercial,/villa-stocking,P2,page live,pending,pending,pending,brief V2/V3,Add an Airbnb FAQ
+delivery a domicilio cabo,es,delivery-general,commercial,/es/delivery,P1,not started,pending,pending,pending,brief V2/V3,Needs the Spanish version
+servicio a domicilio los cabos,es,delivery-general,commercial,/es/delivery,P1,not started,pending,pending,pending,brief V3,Needs the Spanish version
+mandados cabo san lucas,es,delivery-general,commercial,/es/delivery,P2,not started,pending,pending,pending,brief V2/V3,Needs the Spanish version
+grocery delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,Leader: deliverycabo.com /cabo-grocery-delivery/
+cabo grocery delivery,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+grocery delivery cabo san lucas,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+grocery delivery san jose del cabo,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+grocery delivery los cabos,en,grocery,commercial,/delivery/grocery-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+grocery delivery near me,en,grocery,local,/delivery/grocery-delivery,P2,page live (order by message),pending,pending,pending,brief V2/V3,Depends on GBP
+online grocery store cabo,en,grocery,transactional,/shop,P2,blocked,pending,pending,pending,brief V2/V3,Needs the own catalog (D1 migration)
+supermarket delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P2,page live (order by message),pending,pending,pending,brief V2/V3,
+grocery delivery to hotel cabo,en,grocery,commercial,/delivery/hotel-delivery,P2,blocked,pending,pending,pending,brief V2/V3,After the hotel policy
+same day grocery delivery cabo,en,grocery,commercial,/delivery/grocery-delivery,P2,blocked,pending,pending,pending,brief V2/V3,Needs a confirmed same-day promise
+supermercado a domicilio cabo,es,grocery,commercial,/es/delivery/grocery-delivery,P1,not started,pending,pending,pending,brief V2/V3,Spanish version
+villa stocking cabo,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,Leader: deliverycabo.com /villa-stocking-cabo/
+villa pre stocking cabo,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
+cabo villa grocery delivery,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
+pre arrival grocery delivery cabo,en,villa-stocking,commercial,/villa-stocking,P1,page live,pending,pending,pending,brief V2/V3,
+stock my villa cabo,en,villa-stocking,commercial,/villa-stocking,P2,page live,pending,pending,pending,brief V2,
+vacation rental grocery delivery cabo,en,villa-stocking,commercial,/villa-stocking,P2,page live,pending,pending,pending,brief V2/V3,
+private grocery shopping cabo,en,villa-stocking,commercial,/villa-stocking,P2,page live,pending,pending,pending,brief V2/V3,
+restaurant delivery cabo,en,restaurants,commercial,/restaurants,P1,page live,pending,pending,pending,brief V3,No competitor offers named-restaurant delivery
+food delivery cabo,en,restaurants,commercial,/restaurants,P1,page live,pending,pending,pending,brief V3,Uber Eats competes
+food delivery near me,en,restaurants,local,/restaurants,P3,page live,pending,pending,pending,brief V3,
+alcohol delivery cabo,en,alcohol,commercial,/delivery/alcohol-delivery,P1,page live (order by message),pending,pending,pending,site,Check Google Ads alcohol policy before ads
+tequila delivery cabo,en,alcohol,commercial,/delivery/alcohol-delivery,P2,page live (order by message),pending,pending,pending,competitor URL,deliverycabo has a dedicated page
+flower delivery cabo,en,celebrations,commercial,/delivery/flower-cake-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+cake delivery cabo,en,celebrations,commercial,/delivery/flower-cake-delivery,P1,page live (order by message),pending,pending,pending,brief V2/V3,
+balloon delivery cabo,en,celebrations,commercial,/delivery/flower-cake-delivery,P2,page live (order by message),pending,pending,pending,brief V2/V3,
+birthday cake cabo,en,celebrations,commercial,/delivery/flower-cake-delivery,P2,page live (order by message),pending,pending,pending,brief V3,
+gift delivery cabo,en,celebrations,commercial,/delivery/flower-cake-delivery,P3,page live (order by message),pending,pending,pending,brief V2/V3,
+proposal packages cabo,en,experiences,commercial,/delivery/villa-experiences,P1,page live,pending,pending,pending,brief V2/V3,Own Cabo Surprise proposal products are live
+in villa massage cabo,en,experiences,commercial,/delivery/villa-experiences,P2,blocked,pending,pending,pending,brief V2/V3,Massage products came from the retired catalog; needs our own provider
+private chef cabo,en,experiences,commercial,none,P3,blocked,pending,pending,pending,brief V2/V3,Do not publish until the service exists
+private bartender cabo,en,experiences,commercial,none,P3,blocked,pending,pending,pending,brief V2,Do not publish until the service exists
+concierge services cabo,en,experiences,commercial,/delivery,P2,page live,pending,pending,pending,brief V2/V3,
+ice delivery cabo,en,essentials,commercial,/delivery/villa-essentials-delivery,P2,page live (order by message),pending,pending,pending,brief V3,
+water delivery cabo,en,essentials,commercial,/delivery/villa-essentials-delivery,P2,page live (order by message),pending,pending,pending,brief V3,
+beach essentials delivery cabo,en,essentials,commercial,/delivery/villa-essentials-delivery,P2,page live (order by message),pending,pending,pending,brief V2/V3,
+pharmacy delivery cabo,en,medical,commercial,/delivery/pharmacy-delivery,P1,page live,pending,pending,pending,brief V3,Medical ads need policy review
+doctor cabo,en,medical,commercial,/medical,P1,page live,pending,pending,pending,brief V3,Group's medical business; disclose the provider
+iv therapy cabo,en,medical,commercial,/medical,P1,page live,pending,pending,pending,brief V3,
