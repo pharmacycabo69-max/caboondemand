@@ -155,7 +155,8 @@ const SYNONYMS: Record<string, string[]> = {
   fruta: ["fruit"], carne: ["meat", "beef"], pollo: ["chicken"], pescado: ["fish"], queso: ["cheese"],
   bloqueador: ["sunscreen"], protector: ["sunscreen"], panal: ["diaper"], flor: ["flower", "rose"],
   pastel: ["cake"], globo: ["balloon"], masaje: ["massage"], jugo: ["juice"], toalla: ["towel"],
-  totopo: ["tortilla chips", "nachos"], chela: ["beer"], ron: ["rum"], ginebra: ["gin"], medicina: ["medicine"], sunblock: ["sunscreen"], booze: ["liquor", "tequila", "vodka"],
+  bistec: ["steak"], filete: ["filet", "fillet"], res: ["beef", "steak"], corte: ["steak", "filet"], arrachera: ["arrachera"],
+  camaron: ["shrimp"], langosta: ["lobster"], totopo: ["tortilla chips", "nachos"], chela: ["beer"], ron: ["rum"], ginebra: ["gin"], medicina: ["medicine"], sunblock: ["sunscreen"], booze: ["liquor", "tequila", "vodka"],
 };
 
 /** Singular-ish form: "limones" → "limon", "beers" → "beer". */
@@ -234,6 +235,11 @@ export function searchProducts({ dept, category, q, page = 1, pageSize = 48 }: Q
     pages,
     items: filtered.slice((current - 1) * pageSize, current * pageSize),
   };
+}
+
+/** Specific in-stock products, in the given order (curated shelves). */
+export function productsByIds(ids: number[]) {
+  return ids.map(getProductById).filter((p): p is Product => !!p && p.inStock);
 }
 
 /** A few in-stock products for a home-page shelf. */

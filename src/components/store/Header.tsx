@@ -28,6 +28,12 @@ function DepartmentNav() {
       <Link href="/villa-stocking" className={chip(pathname === "/villa-stocking")}>
         Villa stocking
       </Link>
+      <Link href="/restaurants" className={chip(pathname === "/restaurants")}>
+        Restaurants
+      </Link>
+      <Link href={`/shop?d=groceries&c=${store.meatCategory}`} className={chip(pathname === "/shop" && params.get("c") === String(store.meatCategory))}>
+        Meat cuts
+      </Link>
       <Link href="/engagement-rings" className={chip(pathname === "/engagement-rings")}>
         Engagement rings
       </Link>

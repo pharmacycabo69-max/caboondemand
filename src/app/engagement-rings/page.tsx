@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/engagement-rings" },
 };
 
-const HERO = "https://www.cabosurprise.com/photos/proposal-beach.jpg";
+const HERO = "/photos/hero-ring.webp"; // Unsplash License, photo-1605100804763 (mirrored)
 const consult = whatsappHref("Hi, I'd like to design a custom engagement ring");
 
 const steps = [
@@ -66,8 +66,8 @@ export default function EngagementRingsPage() {
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <Image src={HERO} alt="Beach proposal set-up with a flower arch and a Marry Me sign at sunset in Cabo" fill priority sizes="100vw" quality={80} className="-z-10 object-cover object-[center_60%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-brand-navy/10 md:bg-gradient-to-r md:from-brand-navy/90 md:via-brand-navy/50 md:to-transparent" />
+        <Image src={HERO} alt="Diamond halo engagement ring on a black ring box" fill priority sizes="100vw" quality={80} className="-z-10 object-cover object-[75%_center]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-brand-navy/10 md:bg-gradient-to-r md:from-brand-navy md:via-brand-navy/80 md:to-brand-navy/10" />
         <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-end px-4 pb-12 pt-40 md:min-h-[620px] md:justify-center md:py-24">
           <div className="max-w-xl">
             <p className="eyebrow !text-gold-light">Custom engagement rings · Los Cabos</p>

@@ -15,6 +15,10 @@ export const store = {
   // One-tap extras shown in the cart (ice, limes, guacamole, Corona 12-pack, chips, water).
   // Missing or out-of-stock ids are skipped.
   quickAdds: [5300, 3580, 5738, 3742, 6324, 4716],
+  // Home "Butcher's cuts" shelf: Rib-Eye, New York, Filet Mignon, whole USDA Filet, Arrachera.
+  butcherCuts: [5498, 5488, 5470, 5518, 5486],
+  // "See all" for meat cuts: Meat & Seafood > Meats.
+  meatCategory: 253,
   // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
   minimumOrderCents: 7500,
   // Flat delivery fee in cents, waived from freeDeliveryFromCents. Same as the local market

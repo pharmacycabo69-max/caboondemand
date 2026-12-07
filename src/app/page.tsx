@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { departments, store } from "@/config/store";
-import { shelf } from "@/lib/catalog";
+import { productsByIds, shelf } from "@/lib/catalog";
 import { formatPrice } from "@/lib/money";
 import { ContactButton } from "@/components/ContactButton";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
 import { ArrowRightIcon, ChatIcon, ClockIcon, PinIcon, ShieldIcon } from "@/components/store/Icons";
 
-const HERO = "https://www.cabosurprise.com/photos/anniversary.jpg";
+const HERO = "/photos/hero-market.webp"; // Unsplash License, photo-1677783074667
 
 const shelfCopy: Record<string, string> = {
   liquor: "Tequila, wine and champagne, delivered cold",
@@ -33,12 +33,12 @@ export default function StoreHome() {
       <section className="relative isolate overflow-hidden bg-brand-navy text-white">
         <Image
           src={HERO}
-          alt="Fresh flowers in a gold vase on a terrace table in Los Cabos"
+          alt="Market stall piled high with fresh tropical fruit"
           fill
           priority
           sizes="100vw"
           quality={80}
-          className="-z-10 object-cover object-[70%_center]"
+          className="-z-10 object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy via-brand-navy/70 to-brand-navy/10 md:bg-gradient-to-r md:from-brand-navy/90 md:via-brand-navy/45 md:to-transparent" />
         <div className="mx-auto flex min-h-[560px] max-w-6xl flex-col justify-end px-4 pb-12 pt-40 md:min-h-[640px] md:justify-center md:py-24">
@@ -132,6 +132,16 @@ export default function StoreHome() {
           </div>
         </div>
       </section>
+
+      {/* Butcher's cuts */}
+      <div className="mt-6">
+        <Shelf
+          title="Butcher's cuts"
+          subtitle="Steaks for the villa grill"
+          href={`/shop?d=groceries&c=${store.meatCategory}`}
+          products={productsByIds(store.butcherCuts)}
+        />
+      </div>
 
       {/* Shelves */}
       <div className="mt-6">
