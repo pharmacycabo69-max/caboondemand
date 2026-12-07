@@ -1,7 +1,10 @@
 import Image from "next/image";
-// Branded stand-in for products without one of our own photos: the product name set in
-// our type on a department-tinted card. Never shows the source store's photos.
+// Stand-in for products without one of our own photos: an illustration of the product type
+// (bottle, can, bag, box…) tinted with its colour, on a department-tinted card with the name.
+// Never shows a source store's photos.
 import type { DepartmentSlug } from "@/config/store";
+import { artFor } from "./art-kind";
+import { ProductIllustration } from "./ProductIllustration";
 
 type Tone = { bg: string; ink: string; accent: string; label: string };
 
@@ -38,19 +41,34 @@ function DeptIcon({ dept, className }: { dept: DepartmentSlug; className: string
  */
 export function ProductArt({ name, dept, size = "card" }: { name: string; dept: DepartmentSlug; size?: "card" | "thumb" }) {
   const t = tones[dept] ?? tones.home;
-  if (size === "thumb") {
-    return (
+  const art = artFor(name, dept);
+  if (art.kind === "generic") {
+    // Nothing recognisable: the department icon, as before.
+    return size === "thumb" ? (
       <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${t.bg} ${t.accent}`} role="img" aria-label={name}>
         <DeptIcon dept={dept} className="h-1/2 w-1/2" />
+      </div>
+    ) : (
+      <div className={`@container relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br p-[9%] ${t.bg}`} role="img" aria-label={name}>
+        <DeptIcon dept={dept} className={`absolute -bottom-[12%] -right-[12%] h-[62%] w-[62%] opacity-[0.12] ${t.ink}`} />
+        <p className={`text-[clamp(8px,5.5cqw,12px)] font-semibold uppercase tracking-[0.18em] ${t.accent}`}>{t.label}</p>
+        <p className={`relative line-clamp-4 font-display text-[clamp(13px,10cqw,30px)] font-medium leading-[1.15] ${t.ink}`}>{name}</p>
+        <p className={`relative font-display text-[clamp(8px,5.5cqw,13px)] italic ${t.accent}`}>Cabo On Demand</p>
+      </div>
+    );
+  }
+  if (size === "thumb") {
+    return (
+      <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${t.bg}`} role="img" aria-label={name}>
+        <ProductIllustration art={art} className="h-[86%] w-[86%]" />
       </div>
     );
   }
   return (
-    <div className={`@container relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br p-[9%] ${t.bg}`} role="img" aria-label={name}>
-      <DeptIcon dept={dept} className={`absolute -bottom-[12%] -right-[12%] h-[62%] w-[62%] opacity-[0.12] ${t.ink}`} />
-      <p className={`text-[clamp(8px,5.5cqw,12px)] font-semibold uppercase tracking-[0.18em] ${t.accent}`}>{t.label}</p>
-      <p className={`relative line-clamp-4 font-display text-[clamp(13px,10cqw,30px)] font-medium leading-[1.15] ${t.ink}`}>{name}</p>
-      <p className={`relative font-display text-[clamp(8px,5.5cqw,13px)] italic ${t.accent}`}>Cabo On Demand</p>
+    <div className={`@container relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-br px-[8%] pb-[7%] pt-[7%] ${t.bg}`} role="img" aria-label={name}>
+      <p className={`text-[clamp(7px,4.8cqw,11px)] font-semibold uppercase tracking-[0.18em] ${t.accent}`}>{t.label}</p>
+      <ProductIllustration art={art} className="mx-auto my-[3%] h-[58%] w-full min-h-0 flex-1" />
+      <p className={`line-clamp-2 text-center font-display text-[clamp(11px,7.6cqw,22px)] font-medium leading-[1.15] ${t.ink}`}>{name}</p>
     </div>
   );
 }
