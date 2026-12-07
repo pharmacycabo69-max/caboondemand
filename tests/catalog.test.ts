@@ -4,9 +4,17 @@ import { readFileSync } from "node:fs";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/catalog.json", import.meta.url), "utf8"));
 
-test("catalog has products and categories", () => {
-  assert.ok(catalog.products.length > 0);
+const ownCatalog = JSON.parse(readFileSync(new URL("../src/data/own-catalog.json", import.meta.url), "utf8"));
+
+test("catalog keeps the category tree and no source-store products", () => {
   assert.ok(catalog.categories.length > 0);
+  assert.equal(catalog.products.length, 0);
+  assert.notEqual(catalog.source, "https://deliverycabo.com");
+});
+
+test("own catalog never references deliverycabo.com", () => {
+  assert.ok(!/deliverycabo/i.test(JSON.stringify(ownCatalog)));
+  assert.ok(!/deliverycabo/i.test(JSON.stringify(catalog)));
 });
 
 test("products have unique slugs, integer cent prices and https images", () => {

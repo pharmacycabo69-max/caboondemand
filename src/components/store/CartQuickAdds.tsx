@@ -5,6 +5,7 @@ import type { DepartmentSlug } from "@/config/store";
 import { store } from "@/config/store";
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "./AddToCartButton";
+import { ProductImage } from "./ProductArt";
 import { useCart } from "./CartProvider";
 
 type Hit = { id: number; slug: string; name: string; price: number; image: string | null; department: DepartmentSlug };
@@ -34,10 +35,7 @@ export function CartQuickAdds() {
         {shown.map((p) => (
           <li key={p.id} className="flex flex-col">
             <div className="aspect-square overflow-hidden rounded-xl bg-ivory ring-1 ring-sand-dark/70">
-              {p.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.image} alt="" loading="lazy" className="h-full w-full object-contain p-3 mix-blend-multiply" />
-              )}
+              <ProductImage src={p.image} name={p.name} dept={p.department} size="thumb" imgClassName="h-full w-full object-contain p-3 mix-blend-multiply" />
             </div>
             <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-[13px] leading-5 text-slate-600">{p.name}</p>
             <p className="text-sm font-semibold text-brand-navy">{formatPrice(p.price)}</p>

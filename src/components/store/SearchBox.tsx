@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { DepartmentSlug } from "@/config/store";
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "./AddToCartButton";
+import { ProductImage } from "./ProductArt";
 import { ArrowRightIcon, SearchIcon } from "./Icons";
 
 type Hit = {
@@ -145,10 +146,7 @@ export function SearchBox({
                   <li key={p.id} className="flex items-center gap-3 rounded-xl p-2 hover:bg-ivory">
                     <Link href={`/product/${p.slug}`} onClick={() => { setOpen(false); onDone?.(); }} className="flex min-w-0 flex-1 items-center gap-3">
                       <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-ivory ring-1 ring-sand-dark/70">
-                        {p.image && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={p.image} alt="" className="h-full w-full object-contain p-1 mix-blend-multiply" />
-                        )}
+                        <ProductImage src={p.image} name={p.name} dept={p.department} size="thumb" imgClassName="h-full w-full object-contain p-1 mix-blend-multiply" />
                       </span>
                       <span className="min-w-0">
                         <span className="line-clamp-2 text-sm leading-snug text-brand-navy">{p.name}</span>

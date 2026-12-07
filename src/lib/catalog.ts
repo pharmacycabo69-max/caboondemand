@@ -1,7 +1,10 @@
 import "server-only";
 import raw from "@/data/catalog.json";
+import ownCatalogRaw from "@/data/own-catalog.json";
+import { isSellable, isVisible, type OwnCatalogProduct } from "@/lib/own-catalog";
 import { departments, store, type DepartmentSlug } from "@/config/store";
 import { ownCategories, ownProducts } from "@/config/own-products";
+import { deliveryPageForDept } from "@/config/delivery-pages";
 
 export type Category = { id: number; name: string; slug: string; parent: number; count: number };
 
@@ -12,8 +15,8 @@ export type Product = {
   price: number; // cents
   regularPrice: number; // cents
   categories: number[];
-  image: string | null; // "/products/<id>.webp" once mirrored, else a remote URL
-  sourceImage?: string;
+  // Our own (or licensed) photo, or null: products without one render the ProductArt card.
+  image: string | null;
   type: string;
   inStock: boolean;
   description?: string;
@@ -30,6 +33,10 @@ type RawCatalog = {
 };
 
 const synced = raw as RawCatalog;
+
+// Approved products from our own suppliers (Own Catalog Engine, scripts/import-own-catalog.mjs).
+// Only visible statuses reach the site; prices are our own retail prices (no markup applied).
+const ownCatalog = (ownCatalogRaw as OwnCatalogProduct[]).filter((p) => isVisible(p.status));
 
 /** Applies store.priceMarkup; $100+ prices round to whole dollars, smaller ones to cents. */
 export function markup(cents: number, factor = store.priceMarkup): number {
@@ -52,13 +59,27 @@ function markupFactor(p: { name: string; categories: number[] }): number {
   return factor;
 }
 
-// Every price, own products included, gets the store markup.
-// Own products go first; without categories they fall into "home" (Villa Essentials).
+// Own products (own-products.ts) get the store markup; own-catalog products use their own
+// retail price. Own products go first; without categories they fall into "home" (Villa Essentials).
 const data: RawCatalog = {
   ...synced,
   categories: [...synced.categories, ...ownCategories],
   products: [
     ...ownProducts.map((p) => ({ ...p, categories: p.categories ?? [], type: "simple", price: markup(p.price), regularPrice: markup(p.regularPrice) })),
+    ...ownCatalog.map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      price: p.retailPrice,
+      regularPrice: p.retailPrice,
+      categories: [p.category],
+      image: p.image ?? null,
+      type: "simple",
+      inStock: isSellable(p.status),
+      description: p.description,
+    })),
+    // Legacy synced products (none since the catalog was made independent): kept for the
+    // markup rules only, so a future authorized feed can reuse them.
     ...synced.products.map((p) => {
       const f = markupFactor(p);
       return { ...p, price: markup(p.price, f), regularPrice: markup(p.regularPrice, f) };
@@ -270,4 +291,21 @@ export function productsByIds(ids: number[]) {
 /** A few in-stock products for a home-page shelf. */
 export function shelf(dept: DepartmentSlug, count = 8) {
   return products.filter((p) => p.department === dept && p.inStock && p.image).slice(0, count);
+}
+
+/** Departments that currently have approved products to browse. */
+export function stockedDepartments(): Set<DepartmentSlug> {
+  return new Set(products.filter((p) => p.inStock).map((p) => p.department));
+}
+
+/** Where a department link should go: its shop listing when it has products, otherwise its
+ *  delivery landing page (order by message), so nobody lands on an empty listing. */
+export function departmentHrefs(): Record<DepartmentSlug, string> {
+  const stocked = stockedDepartments();
+  return Object.fromEntries(
+    departments.map((d) => {
+      const landing = deliveryPageForDept(d.slug);
+      return [d.slug, stocked.has(d.slug) || !landing ? `/shop?d=${d.slug}` : `/delivery/${landing.slug}`];
+    }),
+  ) as Record<DepartmentSlug, string>;
 }

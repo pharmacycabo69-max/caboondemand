@@ -7,6 +7,7 @@ import { formatPrice, formatUSD } from "@/lib/money";
 import { Shelf } from "@/components/store/Shelf";
 import { ContactButton } from "@/components/ContactButton";
 import { AddBundleButton } from "@/components/store/AddBundleButton";
+import { ProductImage } from "@/components/store/ProductArt";
 import { ArrowRightIcon, ChatIcon, CheckIcon, ClockIcon, PinIcon } from "@/components/store/Icons";
 
 export const metadata: Metadata = {
@@ -78,7 +79,7 @@ const faqs = [
 ];
 
 function candidates(category: number): Product[] {
-  return searchProducts({ category, pageSize: 40 }).items.filter((p) => p.image && p.purchasable);
+  return searchProducts({ category, pageSize: 40 }).items.filter((p) => p.purchasable);
 }
 
 
@@ -95,7 +96,7 @@ export default function VillaStockingPage() {
   };
   const bundleData = bundles
     .map((b) => {
-      const items = productsByIds(b.ids).filter((p) => p.purchasable && p.image);
+      const items = productsByIds(b.ids).filter((p) => p.purchasable);
       return { ...b, items, total: items.reduce((sum, p) => sum + p.price, 0) };
     })
     .filter((b) => b.items.length >= 3);
@@ -118,9 +119,11 @@ export default function VillaStockingPage() {
               Order before your trip, pick your arrival day, and walk in to a full fridge, a stocked bar and coffee for the morning.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#bundles" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 font-semibold text-white transition hover:bg-gold-dark">
-                Start my villa order <ArrowRightIcon className="h-4 w-4" />
-              </a>
+              {bundleData.length > 0 && (
+                <a href="#bundles" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 font-semibold text-white transition hover:bg-gold-dark">
+                  Start my villa order <ArrowRightIcon className="h-4 w-4" />
+                </a>
+              )}
               <ContactButton
                 kind="whatsapp"
                 label="Send us your list"
@@ -153,7 +156,8 @@ export default function VillaStockingPage() {
         </ol>
       </section>
 
-      {/* One-tap bundles */}
+      {/* One-tap bundles (only when approved products exist) */}
+      {bundleData.length > 0 && (
       <section id="bundles" className="scroll-mt-40 bg-sand">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -181,8 +185,9 @@ export default function VillaStockingPage() {
                 <ul className="mt-6 flex-1 divide-y divide-sand-dark/70">
                   {b.items.map((p) => (
                     <li key={p.id} className="flex items-center gap-3 py-2.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.image!} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg bg-white object-contain p-1 ring-1 ring-sand-dark" />
+                      <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white ring-1 ring-sand-dark">
+                        <ProductImage src={p.image} name={p.name} dept={p.department} size="thumb" imgClassName="h-full w-full object-contain p-1" />
+                      </span>
                       <Link href={`/product/${p.slug}`} className="line-clamp-1 flex-1 text-sm text-slate-700 hover:text-brand-navy">
                         {p.name}
                       </Link>
@@ -201,6 +206,7 @@ export default function VillaStockingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* What we handle */}
       <section className="mx-auto max-w-6xl px-4 py-14 md:py-16">

@@ -39,7 +39,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "Fresh produce, butcher's cuts, dairy, bread, snacks and drinks from our Cabo market, delivered to your villa, condo, hotel or yacht. Order online in English and pay in USD.",
     items: ["Fresh fruit & vegetables", "Steaks, chicken & seafood", "Eggs, milk & cheese", "Coffee, bread & breakfast", "Snacks, chips & dips", "Water, soda & juices"],
-    image: "/products/17599.webp",
+    image: "/photos/departments/groceries.webp",
     imageAlt: "Groceries delivered in Los Cabos",
     faqs: [
       { q: "Do you deliver groceries to Cabo San Lucas and San José del Cabo?", a: "Yes. We deliver to Cabo San Lucas, San José del Cabo, the Tourist Corridor and nearby areas, to villas, condos, hotels and yachts." },
@@ -59,7 +59,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "Tequila, mezcal, beer, wine, champagne and mixers delivered to your villa, condo, hotel or yacht in Los Cabos. Add ice and limes and you're set for sunset.",
     items: ["Tequila & mezcal", "Cold beer & seltzers", "Red, white & rosé wine", "Champagne & sparkling", "Vodka, rum & whisky", "Ice, limes & mixers"],
-    image: "/products/21297.webp",
+    image: "/photos/departments/liquor.webp",
     imageAlt: "Tequila and spirits delivered in Cabo",
     faqs: [
       { q: "Can you deliver alcohol in Cabo?", a: "Yes, to adults 18 and over. The person receiving the order must show a valid ID at delivery." },
@@ -79,7 +79,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "Over-the-counter medicine, sunscreen, after-sun, electrolytes, baby care and toiletries delivered to your villa or hotel in Los Cabos. Need a doctor or an IV? We send one to you.",
     items: ["Pain & fever relief", "Stomach & travel remedies", "Sunscreen & after-sun", "Electrolytes & hydration", "Baby & personal care", "First-aid supplies"],
-    image: "/products/17386.webp",
+    image: "/photos/departments/pharmacy.webp",
     imageAlt: "Pharmacy products delivered in Los Cabos",
     faqs: [
       { q: "Can you deliver medicine to my hotel in Cabo?", a: "Yes. We deliver OTC medicine and personal care to villas, condos and hotels in Cabo San Lucas, San José del Cabo and the Corridor." },
@@ -99,7 +99,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "Birthday cakes, bouquets, balloons and party supplies delivered to your villa, hotel or yacht in Los Cabos. Planning a surprise? Tell us on WhatsApp and we'll time it.",
     items: ["Bouquets & roses", "Birthday cakes", "Balloons & decorations", "Party supplies", "Anniversary surprises", "Proposal setups"],
-    image: "/products/20310.webp",
+    image: "/photos/departments/celebrations.webp",
     imageAlt: "Flowers and balloons for a celebration in Cabo",
     faqs: [
       { q: "Can you deliver flowers to a hotel in Cabo?", a: "Yes. We deliver to villas, hotels and yachts. For hotels, we coordinate with the front desk or concierge." },
@@ -119,7 +119,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "In-villa massage, live violin or saxophone, a private DJ or magician, photography and proposal packages, booked for your villa, hotel or yacht in Los Cabos.",
     items: ["In-villa massage", "Violin & saxophone shows", "Private DJ & magician", "Proposal packages", "Photography & drone", "Villa events"],
-    image: "/products/8744.webp",
+    image: "/photos/departments/experiences.webp",
     imageAlt: "Experience at a villa in Los Cabos",
     faqs: [
       { q: "How far ahead should I book?", a: "As early as you can, especially for weekends and holidays. Message us on WhatsApp to check availability." },
@@ -138,7 +138,7 @@ export const deliveryPages: DeliveryPage[] = [
     intro:
       "Bags of ice, paper goods, cleaning supplies, coolers, beach gear and batteries delivered to your villa, condo or yacht in Los Cabos.",
     items: ["Bags of ice", "Paper goods", "Cleaning supplies", "Coolers & beach gear", "Kitchen basics", "Batteries & chargers"],
-    image: "/products/16995.webp",
+    image: "/photos/departments/home.webp",
     imageAlt: "Villa essentials delivered in Los Cabos",
     faqs: [
       { q: "Do you deliver ice in Cabo?", a: "Yes. Add bags of ice to any order and we deliver them with your drinks and groceries." },

@@ -7,9 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:catalog": "node scripts/sync-catalog.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "mirror:images": "node scripts/mirror-images.mjs"
+    "catalog:import": "node --experimental-strip-types scripts/import-own-catalog.ts"
   },
   "dependencies": {
     "next": "15.5.28",

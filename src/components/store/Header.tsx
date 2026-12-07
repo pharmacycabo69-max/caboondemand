@@ -10,7 +10,9 @@ import { useCart } from "./CartProvider";
 import { SearchBox } from "./SearchBox";
 import { BagIcon, SearchIcon } from "./Icons";
 
-function DepartmentNav() {
+type NavProps = { deptHrefs: Record<string, string>; showMeatCuts: boolean };
+
+function DepartmentNav({ deptHrefs, showMeatCuts }: NavProps) {
   const pathname = usePathname();
   const params = useSearchParams();
   const active = pathname === "/shop" ? params.get("d") : pathname === "/medical" ? "medical" : null;
@@ -21,7 +23,7 @@ function DepartmentNav() {
   return (
     <nav aria-label="Departments" className="no-scrollbar mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 pb-3">
       {departments.map((d) => (
-        <Link key={d.slug} href={`/shop?d=${d.slug}`} className={chip(active === d.slug)}>
+        <Link key={d.slug} href={deptHrefs[d.slug] ?? `/shop?d=${d.slug}`} className={chip(active === d.slug)}>
           {d.name}
         </Link>
       ))}
@@ -31,9 +33,11 @@ function DepartmentNav() {
       <Link href="/restaurants" className={chip(pathname === "/restaurants")}>
         Restaurants
       </Link>
-      <Link href={`/shop?d=groceries&c=${store.meatCategory}`} className={chip(pathname === "/shop" && params.get("c") === String(store.meatCategory))}>
-        Meat cuts
-      </Link>
+      {showMeatCuts && (
+        <Link href={`/shop?d=groceries&c=${store.meatCategory}`} className={chip(pathname === "/shop" && params.get("c") === String(store.meatCategory))}>
+          Meat cuts
+        </Link>
+      )}
       <Link href="/engagement-rings" className={chip(pathname === "/engagement-rings")}>
         Engagement rings
       </Link>
@@ -44,7 +48,7 @@ function DepartmentNav() {
   );
 }
 
-export function Header() {
+export function Header(nav: NavProps) {
   const { count, ready } = useCart();
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -119,7 +123,7 @@ export function Header() {
         </div>
       )}
       <Suspense fallback={<div className="h-11" />}>
-        <DepartmentNav />
+        <DepartmentNav {...nav} />
       </Suspense>
     </header>
     </>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProductImage } from "@/components/store/ProductArt";
 import { useCart } from "@/components/store/CartProvider";
 import { BagIcon, MinusIcon, PlusIcon, TrashIcon } from "@/components/store/Icons";
 import { store } from "@/config/store";
@@ -53,10 +54,7 @@ export default function CartPage() {
           {items.map((i) => (
             <li key={i.id} className="flex gap-4 py-4 first:pt-0">
               <Link href={`/product/${i.slug}`} className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-sand/70">
-                {i.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={i.image} alt="" className="h-full w-full object-contain p-2 mix-blend-multiply" />
-                )}
+                <ProductImage src={i.image} name={i.name} dept={i.department} size="thumb" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-3">

@@ -8,6 +8,8 @@ import { MobileNav } from "@/components/store/MobileNav";
 import { CartToast } from "@/components/store/CartToast";
 import { WhatsAppFloat } from "@/components/store/WhatsAppFloat";
 import { site } from "@/config/site";
+import { store } from "@/config/store";
+import { departmentHrefs, searchProducts } from "@/lib/catalog";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -40,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="antialiased">
         <CartProvider>
-          <Header />
+          <Header deptHrefs={departmentHrefs()} showMeatCuts={searchProducts({ category: store.meatCategory, page: 1, pageSize: 1 }).total > 0} />
           <div className="pb-safe">
             {children}
             <Footer />

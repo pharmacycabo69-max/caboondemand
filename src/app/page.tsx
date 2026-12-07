@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { departments, store } from "@/config/store";
-import { productsByIds, shelf } from "@/lib/catalog";
+import { departmentHrefs, productsByIds, shelf } from "@/lib/catalog";
 import { PromoTicket } from "@/components/store/PromoTicket";
 import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
@@ -28,6 +28,7 @@ const shelfCopy: Record<string, string> = {
 };
 
 export default function StoreHome() {
+  const deptHrefs = departmentHrefs();
   const trust = [
     { icon: ClockIcon, title: store.deliveryTime, text: "Typical delivery time" },
     { icon: PinIcon, title: "All of Los Cabos", text: "Villas, condos, resorts & yachts" },
@@ -111,7 +112,7 @@ export default function StoreHome() {
           {departments.map((d) => (
             <Link
               key={d.slug}
-              href={`/shop?d=${d.slug}`}
+              href={deptHrefs[d.slug]}
               className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand md:aspect-[3/4]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

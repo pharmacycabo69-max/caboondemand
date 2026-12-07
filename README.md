@@ -34,13 +34,14 @@ npm run build
 
 ## Catalog
 
-`src/data/catalog.json` holds the public catalog (products, categories, image URLs)
-imported from the deliverycabo.com WooCommerce Store API. No orders, customers or
-credentials are read.
+Own Catalog Engine V1 (the store no longer imports any third-party catalog):
 
-- Refresh: `npm run sync:catalog`, or run the **Sync catalog** GitHub Action
-  (Actions tab → Run workflow), which commits the updated file to the branch.
-- Cigarettes & vapes are excluded on import.
-- Product images are mirrored to `public/products/<id>.webp` (max 600 px, WebP)
-  by `npm run mirror:images`, and served from caboondemand.com. The Action runs
-  sync + mirror together; `src/data/image-manifest.json` skips unchanged images.
+- `src/data/catalog.json`: category tree only.
+- `src/data/own-catalog.json`: our approved products (schema and rules in `src/lib/own-catalog.ts`).
+  Only `published` products are sold; `out_of_stock` and `on_request` are shown but not sold.
+- `src/data/suppliers.json`: approved suppliers. Every product needs one.
+- Import: `npm run catalog:import -- products.csv` (preview), add `--apply` to write. Template:
+  `docs/catalog/own-catalog-template.csv`. Price changes are logged to `src/data/price-history.json`.
+- Product photos go in `public/photos/products/`, with `imageRights` recorded per product. Products
+  without a photo show the branded ProductArt card.
+- Retired product URLs answer 410 Gone with noindex (`src/middleware.ts`).

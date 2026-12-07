@@ -3,6 +3,7 @@ import type { Product } from "@/lib/catalog";
 import { formatPrice } from "@/lib/money";
 import { whatsappHref } from "@/lib/contact";
 import { AddToCartButton } from "./AddToCartButton";
+import { ProductImage } from "./ProductArt";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const onSale = product.regularPrice > product.price;
@@ -14,18 +15,13 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         href={`/product/${product.slug}`}
         className="relative block aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-sand-dark transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-brand-navy/10 group-hover:ring-gold/40"
       >
-        {product.image ? (
-          // Catalog images are pre-sized WebP files; skip Vercel image optimization.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={product.image}
-            alt={product.name}
-            loading={priority ? "eager" : "lazy"}
-            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${photo ? "object-cover" : "object-contain p-5 mix-blend-multiply"}`}
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-sm text-slate-400">No image</div>
-        )}
+        <ProductImage
+          src={product.image}
+          name={product.name}
+          dept={product.department}
+          loading={priority ? "eager" : "lazy"}
+          imgClassName={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${photo ? "object-cover" : "object-contain p-5 mix-blend-multiply"}`}
+        />
         {onSale && (
           <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-navy px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold-light">
             Save {Math.round((1 - product.price / product.regularPrice) * 100)}%

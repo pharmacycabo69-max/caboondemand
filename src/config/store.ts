@@ -19,7 +19,7 @@ export const store = {
   butcherCuts: [5498, 5488, 5470, 5518, 5486],
   // "See all" for meat cuts: Meat & Seafood > Meats.
   meatCategory: 253,
-  // Minimum order for villa delivery, in cents (same rule as deliverycabo.com).
+  // Minimum order for villa delivery, in cents. Pending owner confirmation.
   minimumOrderCents: 7500,
   // Flat delivery fee in cents, waived from freeDeliveryFromCents. Same as the local market
   // ($35 villa delivery, free from $200). Override with the env vars.
@@ -44,7 +44,7 @@ export type Department = {
   name: string;
   tagline: string;
   emoji: string;
-  image: string; // representative photo for department tiles
+  image: string; // representative photo for department tiles (public/photos/departments, Unsplash License)
   // Source category ids (and all their descendants) that belong here.
   // "home" is the catch-all for anything not matched by another department.
   roots: number[];
@@ -56,14 +56,14 @@ const FOOD_ROOTS = [79, 216, 152, 172, 185, 183, 214, 252, 195, 430, 292, 431, 4
 
 // Order matters: a product goes to the first department that matches.
 export const departments: Department[] = [
-  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", image: "/products/8744.webp", roots: [258] },
-  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/products/20310.webp", roots: [139, 419] },
-  { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", image: "/products/21297.webp", roots: [130, 80] },
-  { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", image: "/products/17386.webp", roots: [275, 414, 181, 192] },
-  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks and drinks", emoji: "🛒", image: "/products/17599.webp", roots: FOOD_ROOTS },
+  { slug: "experiences", name: "Experiences", tagline: "Massage, live music, photography and proposals at your villa", emoji: "✨", image: "/photos/departments/experiences.webp", roots: [258] },
+  { slug: "celebrations", name: "Celebrations", tagline: "Flowers, cakes, balloons and party supplies", emoji: "🎉", image: "/photos/departments/celebrations.webp", roots: [139, 419] },
+  { slug: "liquor", name: "Wine & Spirits", tagline: "Tequila, wine, beer and champagne, delivered cold", emoji: "🍾", image: "/photos/departments/liquor.webp", roots: [130, 80] },
+  { slug: "pharmacy", name: "Pharmacy & Care", tagline: "OTC medicine, sun care, baby and personal care", emoji: "💊", image: "/photos/departments/pharmacy.webp", roots: [275, 414, 181, 192] },
+  { slug: "groceries", name: "Groceries", tagline: "Fresh produce, pantry, snacks and drinks", emoji: "🛒", image: "/photos/departments/groceries.webp", roots: FOOD_ROOTS },
   // 179 "Vacation Essentials" is also put on many food items, so it only counts here, after groceries.
   // 99 "Household & Cleaning" sits under "Groceries" in the source; the nearest listed ancestor wins.
-  { slug: "home", name: "Villa Essentials", tagline: "Ice, paper goods, cleaning, kitchen, beach gear, batteries and pets", emoji: "🏖️", image: "/products/16995.webp", roots: [99, 127, 179, 283, 407, 412, 418, 437] },
+  { slug: "home", name: "Villa Essentials", tagline: "Ice, paper goods, cleaning, kitchen, beach gear, batteries and pets", emoji: "🏖️", image: "/photos/departments/home.webp", roots: [99, 127, 179, 283, 407, 412, 418, 437] },
 ];
 
 export const departmentBySlug = Object.fromEntries(departments.map((d) => [d.slug, d])) as Record<

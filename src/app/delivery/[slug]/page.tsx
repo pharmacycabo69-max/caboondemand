@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deliveryPageBySlug, deliveryPages, conciergePages } from "@/config/delivery-pages";
 import { store } from "@/config/store";
-import { shelf } from "@/lib/catalog";
+import { shelf, stockedDepartments } from "@/lib/catalog";
 import { whatsappHref } from "@/lib/contact";
 import { breadcrumbs, faqPage, jsonLd, service } from "@/lib/seo";
 import { Shelf } from "@/components/store/Shelf";
@@ -36,6 +36,8 @@ export default async function DeliveryLanding({ params }: { params: Params }) {
   if (!page) notFound();
   const path = `/delivery/${page.slug}`;
   const shopHref = `/shop?d=${page.dept}`;
+  const canShop = stockedDepartments().has(page.dept);
+  const listMessage = `Hi, I'd like ${page.name.toLowerCase()} in Cabo. Here is my list:`;
   const others = deliveryPages.filter((p) => p.slug !== page.slug);
 
   const facts = [
@@ -75,16 +77,26 @@ export default async function DeliveryLanding({ params }: { params: Params }) {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{page.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href={shopHref} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark">
-                Shop now <ArrowRightIcon className="h-4 w-4" />
-              </Link>
+              {canShop ? (
+                <Link href={shopHref} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark">
+                  Shop now <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              ) : (
+                <a
+                  href={whatsappHref(listMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark"
+                >
+                  Send us your list <ArrowRightIcon className="h-4 w-4" />
+                </a>
+              )}
               <a
-                href={whatsappHref(`Hi, I'd like ${page.name.toLowerCase()} in Cabo`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={canShop ? whatsappHref(listMessage) : "/delivery"}
+                {...(canShop ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-7 font-semibold text-white transition hover:bg-white/10"
               >
-                Order on WhatsApp
+                {canShop ? "Order on WhatsApp" : "All delivery services"}
               </a>
             </div>
           </div>

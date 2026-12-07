@@ -17,12 +17,19 @@ function parse(sp: Awaited<SearchParams>) {
 }
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const { dept, category } = parse(await searchParams);
+  const { dept, category, q } = parse(await searchParams);
+  // Empty listings (no approved products yet) stay out of the index.
+  const empty = searchProducts({ dept, category, q, page: 1, pageSize: 1 }).total === 0;
   const name = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : undefined;
   const description = dept && !category
     ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
     : "Shop 5,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
-  return { title: name ? `${name} delivery in Los Cabos` : "Shop", description, alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" } };
+  return {
+    title: name ? `${name} delivery in Los Cabos` : "Shop",
+    description,
+    alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" },
+    ...(empty || q ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 function href(params: { d?: string; c?: number; q?: string; page?: number }) {
@@ -98,8 +105,12 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           </div>
         ) : (
           <div className="mx-auto max-w-md py-16 text-center">
-            <p className="font-display text-2xl font-medium text-brand-navy">Nothing found</p>
-            <p className="mt-2 text-slate-600">Can’t find it? Message us on WhatsApp and we’ll source it for you.</p>
+            <p className="font-display text-2xl font-medium text-brand-navy">{q ? "Nothing found" : "Order this by message"}</p>
+            <p className="mt-2 text-slate-600">
+              {q
+                ? "Can’t find it? Message us on WhatsApp and we’ll source it for you."
+                : "We’re moving this section to our own catalog. Send us your list on WhatsApp and we’ll shop it and deliver it to your villa or hotel."}
+            </p>
             <ContactButton kind="whatsapp" label="Ask on WhatsApp" message={`Hi, I'm looking for: ${q ?? ""}`} className="mt-6 !rounded-full" />
           </div>
         )}

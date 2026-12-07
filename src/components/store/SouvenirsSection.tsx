@@ -28,7 +28,7 @@ const collections: { title: string; text: string; ids: number[] }[] = [
 
 export function SouvenirsSection() {
   const groups = collections
-    .map((c) => ({ ...c, products: c.ids.map(getProductById).filter((p): p is Product => !!p && p.inStock && !!p.image) }))
+    .map((c) => ({ ...c, products: c.ids.map(getProductById).filter((p): p is Product => !!p && p.inStock) }))
     .filter((c) => c.products.length > 0);
   if (!groups.length) return null;
 
