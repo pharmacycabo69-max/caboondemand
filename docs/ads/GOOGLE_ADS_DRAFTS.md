@@ -23,9 +23,9 @@ Before writing anything, the script checks:
 | File | Contents |
 |---|---|
 | `campaigns.csv` | 8 Search campaigns, Paused, no budget, Los Cabos geo, languages, hold notes |
-| `keywords.csv` | 64 keywords × Exact + Phrase (128 rows), Final URL per ad group |
+| `keywords.csv` | 67 keywords × Exact + Phrase (134 rows), Final URL per ad group |
 | `negative-keywords.csv` | 28 negatives for a shared list (applied to all campaigns), plus negatives per campaign |
-| `responsive-search-ads.csv` | 1 RSA per ad group (12), EN or ES |
+| `responsive-search-ads.csv` | 1 RSA per ad group (13), EN or ES |
 | `assets.csv` | 6 sitelinks, 6 callouts, 1 structured snippet (Services) |
 
 Import: **Google Ads Editor → Account → Import → From file**, one file at a time, then review before **Post**.
@@ -36,9 +36,9 @@ The **Location** and **Hold** columns are notes. After importing, set the locati
 | # | Campaign | Ad groups | Landing | Languages | Status |
 |---|---|---|---|---|---|
 | 1 | Delivery Cabo | EN, ES | `/delivery`, `/es/delivery` | EN; ES | Draft |
-| 2 | Grocery Delivery | EN, ES | `/delivery/grocery-delivery`, `/es/delivery/supermercado-a-domicilio` | EN; ES | Draft. The online shelf is empty, so it converts via WhatsApp |
+| 2 | Grocery Delivery | EN, ES | `/delivery/grocery-delivery`, `/es/delivery/supermercado-a-domicilio` | EN; ES | Draft. The landing links to the online grocery shelf; WhatsApp lists also convert |
 | 3 | Villa Stocking | 1 | `/villa-stocking` | EN | Draft |
-| 4 | Hotel Delivery | 1 | `/delivery` (there is no hotel page yet) | EN | Draft. Recommended: a hotel-specific landing page |
+| 4 | Hotel Delivery | EN, ES | `/delivery/hotel-delivery`, `/es/delivery/entrega-en-hoteles` | EN; ES | Draft |
 | 5 | Restaurant Delivery | 1 | `/restaurants` | EN | Draft. Copy says "picked up by our team", with no partnership claims |
 | 6 | Flowers & Cakes | EN, ES | `/delivery/flower-cake-delivery`, `/es/...flores-y-pasteles...` | EN; ES | Draft |
 | 7 | Same Day Delivery | 1 | `/delivery` | EN | **On hold until the owner confirms the times (O4)** |
@@ -67,8 +67,22 @@ Volumes and CPCs: **not estimated**. Keyword Planner needs access to the owner's
   - The ads do not mention 60–90 min, the $35 delivery fee, free delivery over $200, or the $75 minimum. These are the same terms as the competitor and are pending O4.
   - Once the owner confirms them, add them as headlines and callouts. Same Day stays on hold until then.
 - **Personal data.** No addresses, phone numbers or health data go to Google. Purchase conversions only send value and currency.
+- **Health pages in tracking** (`src/lib/sensitive.ts`, tested):
+  - These pages are treated as health pages: `/medical`, the pharmacy landing pages (EN/ES), the pharmacy department, pharmacy product pages, and searches that find pharmacy items.
+  - On these pages:
+    - GA4 receives the URL `/health` and the title "Health & pharmacy", never the product.
+    - Google Ads and Meta receive no page view and no event.
+    - A WhatsApp lead conversion only sends the home URL.
+    - Search terms go out as "[health]".
+  - Search terms are never sent in any page URL, for any page.
+  - Page views are sent by the site itself (`send_page_view: false`), and Meta's automatic tracking (`disablePushState`, `autoConfig`) is off.
 
 ## Pre-launch checklist (owner)
+
+0. **GA4, when creating the property:**
+   - Go to Admin → Data streams → Enhanced measurement.
+   - Turn off **"Page changes based on browser history events"**. The site sends its own page views with health pages redacted; if this stays on, GA4 sends a second page view with the real URL.
+   - Turn off Google Signals, or at least exclude health pages from audiences shared with Ads.
 
 1. Create or confirm the Google Ads account and link it to GA4 (O7).
 2. Enter the variables in Vercel:

@@ -5,6 +5,7 @@
 // Privacy: no names, phones, emails or addresses are ever sent. Pharmacy items are sent by
 // category only (no product name), so nothing health-related reaches ad platforms.
 import type { DepartmentSlug } from "@/config/store";
+import { pageViewParams, SENSITIVE_ATTR } from "@/lib/sensitive";
 
 export type AnalyticsItem = { id: number; name: string; price: number; qty?: number; department: DepartmentSlug };
 
@@ -33,9 +34,31 @@ function toItem(i: AnalyticsItem, index?: number) {
 
 const value = (items: AnalyticsItem[]) => items.reduce((s, i) => s + (i.price * (i.qty ?? 1)) / 100, 0);
 
+/** The current page as it may be reported: health pages generic, search terms dropped. */
+export function currentPage() {
+  return pageViewParams({
+    origin: window.location.origin,
+    pathname: window.location.pathname,
+    search: window.location.search,
+    title: document.title,
+    marked: document.querySelector(`[${SENSITIVE_ATTR}]`) !== null,
+  });
+}
+
+/**
+ * Every event carries the safe page URL and title (gtag would otherwise attach the real ones).
+ * On health pages events go to GA4 only, never to Google Ads.
+ */
 function send(event: string, params: Record<string, unknown>) {
   if (typeof window === "undefined" || !window.gtag) return;
-  window.gtag("event", event, params);
+  const page = currentPage();
+  if (page.sensitive && !GA4) return;
+  window.gtag("event", event, {
+    page_location: page.page_location,
+    page_title: page.page_title,
+    ...(page.sensitive ? { send_to: GA4 } : {}),
+    ...params,
+  });
 }
 
 export const track = {
@@ -44,7 +67,8 @@ export const track = {
   selectItem: (listName: string, item: AnalyticsItem, index: number) =>
     send("select_item", { item_list_name: listName, items: [toItem(item, index)] }),
   viewItem: (item: AnalyticsItem) => send("view_item", { currency: CURRENCY, value: item.price / 100, items: [toItem(item)] }),
-  search: (term: string) => term && send("search", { search_term: term.slice(0, 80) }),
+  /** Health-related searches are reported as "[health]", never the words typed. */
+  search: (term: string, sensitive = false) => term && send("search", { search_term: sensitive ? "[health]" : term.slice(0, 80) }),
   addToCart: (item: AnalyticsItem) => send("add_to_cart", { currency: CURRENCY, value: value([item]), items: [toItem(item)] }),
   removeFromCart: (item: AnalyticsItem) => send("remove_from_cart", { currency: CURRENCY, value: value([item]), items: [toItem(item)] }),
   viewCart: (items: AnalyticsItem[]) => items.length && send("view_cart", { currency: CURRENCY, value: value(items), items: items.map(toItem) }),
@@ -71,6 +95,17 @@ export const track = {
   generateLead: (source: string) => send("generate_lead", { lead_source: source }),
   whatsappClick: (label: string) => send("whatsapp_click", { link_label: label }),
   phoneClick: (label: string) => send("phone_click", { link_label: label }),
+  /** The Google Ads lead conversion: no page details on health pages. */
+  leadConversion: () => {
+    const label = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
+    if (typeof window === "undefined" || !window.gtag || !ADS || !label) return;
+    const page = currentPage();
+    window.gtag("event", "conversion", {
+      send_to: `${ADS}/${label}`,
+      page_location: page.sensitive ? window.location.origin + "/" : page.page_location,
+      page_title: page.sensitive ? "Cabo On Demand" : page.page_title,
+    });
+  },
 };
 
 export const ga4Id = GA4;

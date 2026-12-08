@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { currentPage, track } from "@/lib/analytics";
 
 const STORAGE_KEY = "cod_attribution";
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
@@ -54,12 +55,10 @@ declare global {
 }
 
 export function trackContact(method: "whatsapp" | "call", label: string) {
-  window.fbq?.("track", "Contact", { method, label });
-  window.gtag?.("event", method === "whatsapp" ? "whatsapp_click" : "phone_click", { link_label: label });
-  window.gtag?.("event", "generate_lead", { lead_source: method });
-  const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-  const convLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-  if (adsId && convLabel) {
-    window.gtag?.("event", "conversion", { send_to: `${adsId}/${convLabel}` });
-  }
+  // Meta always sees the page URL, so health pages send it nothing.
+  if (!currentPage().sensitive) window.fbq?.("track", "Contact", { method, label });
+  if (method === "whatsapp") track.whatsappClick(label);
+  else track.phoneClick(label);
+  track.generateLead(method);
+  track.leadConversion();
 }

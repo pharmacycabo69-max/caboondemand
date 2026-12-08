@@ -24,13 +24,13 @@ export function TrackViewItemList({ listName, items }: { listName: string; items
   return null;
 }
 
-export function TrackSearch({ term }: { term: string }) {
+export function TrackSearch({ term, sensitive = false }: { term: string; sensitive?: boolean }) {
   const sent = useRef(false);
   useEffect(() => {
     if (sent.current || !term) return;
     sent.current = true;
-    track.search(term);
-  }, [term]);
+    track.search(term, sensitive);
+  }, [term, sensitive]);
   return null;
 }
 

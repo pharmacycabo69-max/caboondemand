@@ -7,6 +7,7 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { ExperienceBanner } from "@/components/store/ExperienceBanner";
 import { ContactButton } from "@/components/ContactButton";
 import { deliveryPageForDept } from "@/config/delivery-pages";
+import { isSensitiveDept, SENSITIVE_ATTR } from "@/lib/sensitive";
 import { TrackSearch, TrackViewItemList } from "@/components/analytics/TrackEvents";
 
 type SearchParams = Promise<{ d?: string; c?: string; q?: string; page?: string }>;
@@ -62,6 +63,8 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
   const deptInfo = dept ? departmentBySlug[dept] : undefined;
   const landing = dept ? deliveryPageForDept(dept) : undefined;
+  // Pharmacy listings and searches that find pharmacy items are health-related: keep them out of ads.
+  const sensitive = isSensitiveDept(dept) || (Boolean(q) && result.items.some((p) => isSensitiveDept(p.department)));
   const chip = (on: boolean) =>
     `whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
       on ? "border-brand-navy bg-brand-navy text-white" : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
@@ -69,9 +72,11 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
   return (
     <main>
-      {q && <TrackSearch term={q} />}
+      {sensitive && <div {...{ [SENSITIVE_ATTR]: "" }} hidden />}
+      {q && <TrackSearch key={q} term={q} sensitive={sensitive} />}
       <TrackViewItemList
-        listName={q ? "search" : (title ?? "shop")}
+        key={`${q ?? ""}|${dept ?? ""}|${category ?? ""}|${page}`}
+        listName={q ? "search" : sensitive ? "pharmacy" : (title ?? "shop")}
         items={result.items.slice(0, 20).map((p) => ({ id: p.id, name: p.name, price: p.price, department: p.department }))}
       />
       <section className="bg-brand-navy text-white">

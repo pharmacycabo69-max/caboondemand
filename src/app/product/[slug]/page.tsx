@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { departmentBySlug, store } from "@/config/store";
 import { site } from "@/config/site";
+import { isSensitiveDept, SENSITIVE_ATTR } from "@/lib/sensitive";
 import { deliveryPageForDept } from "@/config/delivery-pages";
 import { fitDescription, productTitle } from "@/lib/seo-text";
 import { currentSlug, getCategory, getProduct, searchProducts } from "@/lib/catalog";
@@ -92,6 +93,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   return (
     <main>
+      {isSensitiveDept(product.department) && <div {...{ [SENSITIVE_ATTR]: "" }} hidden />}
       <TrackViewItem item={{ id: product.id, name: product.name, price: product.price, department: product.department }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />

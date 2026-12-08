@@ -69,7 +69,7 @@ const campaigns: Campaign[] = [
   },
   {
     name: "COD | Grocery Delivery",
-    goal: "Grocery delivery searches → grocery landing (EN/ES). The online shelf is empty until the own catalog is loaded, so the landing converts through WhatsApp lists.",
+    goal: "Grocery delivery searches → grocery landing (EN/ES), which links to the online grocery shelf; WhatsApp lists also convert.",
     languages: "English; Spanish",
     negatives: ["recipe", "receta", "coupon", "cupón", "wholesale", "mayoreo"],
     adGroups: [
@@ -124,13 +124,13 @@ const campaigns: Campaign[] = [
   },
   {
     name: "COD | Hotel Delivery",
-    goal: "Guests already in a hotel or resort → delivery hub. No dedicated hotel landing yet (see notes).",
-    languages: "English",
+    goal: "Guests already in a hotel or resort → hotel delivery landing (EN/ES).",
+    languages: "English; Spanish",
     negatives: ["hotel booking", "hotel deals", "cheap hotels", "all inclusive"],
     adGroups: [
       {
         name: "Hotel & Resort",
-        url: "/delivery",
+        url: "/delivery/hotel-delivery",
         lang: "en",
         path: ["delivery", "hotel"],
         keywords: ["hotel delivery cabo", "resort delivery cabo", "grocery delivery to hotel cabo", "delivery to my hotel cabo", "delivery to resort cabo san lucas"],
@@ -139,6 +139,19 @@ const campaigns: Campaign[] = [
           "Snacks, drinks, flowers and essentials delivered to hotels and resorts in Los Cabos.",
           "We coordinate with the front desk or concierge. Order online or on WhatsApp.",
           "Cabo San Lucas, San José del Cabo and the Tourist Corridor. English and Spanish.",
+        ],
+      },
+      {
+        name: "Hotel | ES",
+        url: "/es/delivery/entrega-en-hoteles",
+        lang: "es",
+        path: ["hotel"],
+        keywords: ["entrega a domicilio hotel cabo", "servicio a domicilio hotel cabo san lucas", "delivery a hotel los cabos"],
+        headlines: ["Entrega en tu hotel en Cabo", "A domicilio a tu resort", "Botanas, bebidas y más", "Mándanos tu lista"],
+        descriptions: [
+          "Botanas, bebidas, bloqueador y esenciales hasta tu hotel o resort en Los Cabos.",
+          "Coordinamos con la recepción o el concierge. Pide en línea o por WhatsApp.",
+          "Cabo San Lucas, San José del Cabo y el Corredor Turístico.",
         ],
       },
     ],
