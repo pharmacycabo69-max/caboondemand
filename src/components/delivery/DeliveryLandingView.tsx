@@ -59,7 +59,7 @@ export function DeliveryLandingView({ page }: { page: LocalizedPage }) {
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{page.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {canShop ? (
-                <Link href={shopHref} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark">
+                <Link href={shopHref} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold-dark px-8 font-semibold text-white transition hover:bg-[#7a5d33]">
                   {t.shopNow} <ArrowRightIcon className="h-4 w-4" />
                 </Link>
               ) : (
@@ -67,7 +67,7 @@ export function DeliveryLandingView({ page }: { page: LocalizedPage }) {
                   href={whatsappHref(listMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold-dark px-8 font-semibold text-white transition hover:bg-[#7a5d33]"
                 >
                   {t.sendList} <ArrowRightIcon className="h-4 w-4" />
                 </a>

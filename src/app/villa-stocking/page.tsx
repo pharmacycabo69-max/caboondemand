@@ -120,7 +120,7 @@ export default function VillaStockingPage() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {bundleData.length > 0 && (
-                <a href="#bundles" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 font-semibold text-white transition hover:bg-gold-dark">
+                <a href="#bundles" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold-dark px-7 font-semibold text-white transition hover:bg-[#7a5d33]">
                   Start my villa order <ArrowRightIcon className="h-4 w-4" />
                 </a>
               )}

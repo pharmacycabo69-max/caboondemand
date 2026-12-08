@@ -28,7 +28,7 @@ export function AddBundleButton({ items, label }: { items: Omit<CartItem, "qty">
         items.forEach((i) => add(i));
         setAdded(true);
       }}
-      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-semibold text-white transition hover:bg-gold-dark active:scale-[0.98]"
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold-dark font-semibold text-white transition hover:bg-[#7a5d33] active:scale-[0.98]"
     >
       <PlusIcon className="h-4 w-4" /> {label}
     </button>

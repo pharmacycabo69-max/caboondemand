@@ -55,7 +55,7 @@ export function DeliveryHubView({ locale }: { locale: Locale }) {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">{t.hubIntro(s.deliveryTime)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/shop" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark">
+            <Link href="/shop" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold-dark px-8 font-semibold text-white transition hover:bg-[#7a5d33]">
               {t.shopStore} <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <a

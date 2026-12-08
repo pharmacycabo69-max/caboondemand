@@ -28,7 +28,7 @@ export function Footer() {
             href={whatsappHref("Hi, I'm looking for something in Cabo")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-gold px-7 font-semibold text-white transition hover:bg-gold-dark"
+            className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-gold-dark px-7 font-semibold text-white transition hover:bg-[#7a5d33]"
           >
             Message your concierge
           </a>

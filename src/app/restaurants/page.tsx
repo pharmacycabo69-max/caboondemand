@@ -56,7 +56,7 @@ export default function RestaurantsPage() {
                 href={whatsappHref("Hi, I'd like restaurant delivery tonight")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-8 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-gold-dark"
+                className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold-dark px-8 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#7a5d33]"
               >
                 Order on WhatsApp <ArrowRightIcon className="h-4 w-4" />
               </a>

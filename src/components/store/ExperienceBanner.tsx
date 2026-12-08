@@ -42,7 +42,7 @@ export function ExperienceBanner({ product, priority = false }: { product: Produ
             href={whatsappHref(`Hi, I'd like to book: ${product.name}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-semibold text-white transition hover:bg-gold-dark"
+            className="inline-flex h-12 items-center rounded-full bg-gold-dark px-6 font-semibold text-white transition hover:bg-[#7a5d33]"
           >
             Book on WhatsApp
           </a>

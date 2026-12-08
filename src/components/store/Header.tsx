@@ -106,7 +106,7 @@ export function Header(nav: NavProps) {
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:gap-6">
         <Link href="/" className="shrink-0 leading-none" aria-label={`${site.name} home`}>
           <span className="font-display text-[22px] font-medium tracking-tight text-brand-navy">
-            Cabo <span className="italic text-gold">On Demand</span>
+            Cabo <span className="italic text-gold-dark">On Demand</span>
           </span>
         </Link>
         <div className="hidden flex-1 md:block">
@@ -131,7 +131,7 @@ export function Header(nav: NavProps) {
             <BagIcon />
             <span className="hidden text-sm font-semibold md:inline">Cart</span>
             {ready && count > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[11px] font-bold text-white md:static md:bg-white md:text-brand-navy">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-dark px-1 text-[11px] font-bold text-white md:static md:bg-white md:text-brand-navy">
                 {count}
               </span>
             )}

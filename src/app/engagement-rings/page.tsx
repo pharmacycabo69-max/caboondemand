@@ -78,7 +78,7 @@ export default function EngagementRingsPage() {
               Design a one-of-a-kind engagement ring with us, approve it in 3D, and we&apos;ll have it waiting in Cabo for your proposal.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={consult} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold px-8 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-gold-dark">
+              <a href={consult} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-gold-dark px-8 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-[#7a5d33]">
                 Start my design on WhatsApp <ArrowRightIcon className="h-4 w-4" />
               </a>
               <a href="#how" className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 px-8 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">
@@ -171,7 +171,7 @@ export default function EngagementRingsPage() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <a href={consult} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-2 rounded-full bg-gold px-8 font-semibold text-white transition hover:bg-gold-dark">
+          <a href={consult} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-2 rounded-full bg-gold-dark px-8 font-semibold text-white transition hover:bg-[#7a5d33]">
             Start my design on WhatsApp <ArrowRightIcon className="h-4 w-4" />
           </a>
         </div>

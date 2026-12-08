@@ -105,7 +105,10 @@ export function SearchBox({
           onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
           placeholder={placeholder}
           aria-label="Search products"
-          aria-controls={listId}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls={open ? listId : undefined}
+          aria-expanded={open}
           autoComplete="off"
           enterKeyHint="search"
           className={`w-full rounded-full border outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20 ${

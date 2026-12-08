@@ -60,7 +60,7 @@ export default function StoreHome() {
                 href={whatsappHref("Hi, I'm looking for something in Cabo: ")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold px-7 font-semibold text-white shadow-lg shadow-black/20 transition [text-shadow:none] hover:bg-gold-dark lg:mt-0"
+                className="mt-7 inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-gold-dark px-7 font-semibold text-white shadow-lg shadow-black/20 transition [text-shadow:none] hover:bg-[#7a5d33] lg:mt-0"
               >
                 Ask your concierge <ArrowRightIcon className="h-4 w-4" />
               </a>

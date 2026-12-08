@@ -46,7 +46,7 @@ export function SouvenirsSection() {
         </div>
         <nav aria-label="Souvenir collections" className="relative mt-7 flex flex-wrap gap-2">
           {groups.map((g) => (
-            <a key={g.title} href={`#souvenirs-${g.title.toLowerCase().replace(/W+/g, "-")}`} className="rounded-full px-4 py-2 text-sm font-medium text-white/90 ring-1 ring-gold/40 transition hover:bg-gold hover:text-white hover:ring-gold">
+            <a key={g.title} href={`#souvenirs-${g.title.toLowerCase().replace(/W+/g, "-")}`} className="rounded-full px-4 py-2 text-sm font-medium text-white/90 ring-1 ring-gold/40 transition hover:bg-[#7a5d33] hover:text-white hover:ring-gold">
               {g.title}
             </a>
           ))}
@@ -57,7 +57,7 @@ export function SouvenirsSection() {
         {groups.map((g, i) => (
           <div key={g.title} id={`souvenirs-${g.title.toLowerCase().replace(/W+/g, "-")}`} className="scroll-mt-40">
             <div className="flex items-baseline gap-4 border-b border-sand-dark pb-3">
-              <span className="font-display text-sm italic text-gold">0{i + 1}</span>
+              <span className="font-display text-sm italic text-gold-dark">0{i + 1}</span>
               <div>
                 <h3 className="font-display text-xl font-medium text-brand-navy md:text-2xl">{g.title}</h3>
                 <p className="mt-0.5 text-sm text-slate-500">{g.text}</p>
