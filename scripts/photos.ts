@@ -4,6 +4,7 @@
 //   npm run photos -- add <folder>                      # preview: which files match which products
 //   npm run photos -- add <folder> --apply              # process and publish (own photos)
 //   npm run photos -- add <folder> --rights supplier_licensed --source "Supplier name" --apply
+//   npm run photos -- add <folder> --rights open_license --apply     # needs <folder>/sources.json (link + credit per file)
 //
 // Name each file after the product's SKU (COD-21827.jpg), its id (821827.jpg) or its slug
 // (tequila-clase-azul-plata-750-ml.jpg). JPG, PNG or WebP; iPhone users: Settings → Camera →
@@ -13,7 +14,7 @@
 // 1200×1200 square and saved as /public/photos/products/<id>.webp. The product then gets
 // image, imageRights and imageSource in src/data/own-catalog.json. Only photos we took or
 // have written permission to use: never photos copied from other stores or brand websites.
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { extname, basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -77,7 +78,11 @@ if (command === "list") {
   const rights = (flag("rights") ?? "own_photo") as ImageRights;
   const source = flag("source");
   if (!IMAGE_RIGHTS.includes(rights) || rights === "none") throw new Error(`--rights must be one of ${IMAGE_RIGHTS.filter((r) => r !== "none").join(", ")}`);
-  if (rights !== "own_photo" && !source) throw new Error(`--rights ${rights} needs --source "who gave written permission"`);
+  // Optional <folder>/sources.json: { "COD-1.jpg": { "source": "https://…", "credit": "Photo: …, CC BY-SA 4.0" } }
+  const perFile: Record<string, { source?: string; credit?: string }> = existsSync(join(target, "sources.json"))
+    ? JSON.parse(readFileSync(join(target, "sources.json"), "utf8"))
+    : {};
+  if (rights !== "own_photo" && !source && !Object.keys(perFile).length) throw new Error(`--rights ${rights} needs --source "who gave written permission" (or sources.json)`);
 
   const bySku = new Map(products.map((p) => [p.sku.toLowerCase(), p]));
   const byId = new Map(products.map((p) => [String(p.id), p]));
@@ -109,7 +114,11 @@ if (command === "list") {
       .toFile(fileURLToPath(new URL(`${p.id}.webp`, outDir)));
     p.image = `/photos/products/${p.id}.webp`;
     p.imageRights = rights;
-    if (source) p.imageSource = source; else delete p.imageSource;
+    const src = perFile[f]?.source ?? source;
+    const credit = perFile[f]?.credit ?? flag("credit");
+    if (rights !== "own_photo" && !src) throw new Error(`${f}: no source for a ${rights} photo`);
+    if (src) p.imageSource = src; else delete p.imageSource;
+    if (credit) p.imageCredit = credit; else delete p.imageCredit;
     const { errors } = validateProduct(p, new Set(cats.keys()), suppliers);
     if (errors.length) throw new Error(`${p.sku}: ${errors.join("; ")}`);
     done++;
@@ -119,5 +128,5 @@ if (command === "list") {
   if (unmatched.length) console.log(`No product for: ${unmatched.join(", ")} (name files by SKU, e.g. COD-21827.jpg)`);
   if (skipped.length) console.log(`Skipped (not JPG/PNG/WebP): ${skipped.join(", ")}`);
 } else {
-  console.log("Usage:\n  npm run photos -- list <department>\n  npm run photos -- add <folder> [--rights own_photo|supplier_licensed|manufacturer_licensed|stock_licensed] [--source \"...\"] [--apply]");
+  console.log("Usage:\n  npm run photos -- list <department>\n  npm run photos -- add <folder> [--rights own_photo|supplier_licensed|manufacturer_licensed|stock_licensed] [--source \"...\"] [--credit \"...\"] [--apply]");
 }

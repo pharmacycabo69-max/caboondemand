@@ -77,7 +77,7 @@ const data: RawCatalog = {
       categories: [p.category],
       image: p.image ?? null,
       ...(p.image && p.imageRights === "open_license" && p.imageSource
-        ? { imageCredit: { label: "Photo: Open Food Facts contributors, CC BY-SA", url: p.imageSource } }
+        ? { imageCredit: { label: p.imageCredit ?? "Photo: Open Food Facts contributors, CC BY-SA", url: p.imageSource } }
         : {}),
       type: "simple",
       inStock: isSellable(p.status),

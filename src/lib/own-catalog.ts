@@ -12,7 +12,8 @@
 export const STATUSES = ["draft", "pending_verification", "approved", "published", "out_of_stock", "on_request", "archived"] as const;
 export type Status = (typeof STATUSES)[number];
 
-// open_license: openly licensed photo (e.g. Open Food Facts, CC BY-SA); imageSource must link to it.
+// open_license: openly licensed photo (e.g. Wikimedia Commons, CC BY-SA) allowing commercial use and
+// changes; imageSource must link to the original and imageCredit names author and licence.
 export const IMAGE_RIGHTS = ["own_photo", "supplier_licensed", "manufacturer_licensed", "stock_licensed", "open_license", "none"] as const;
 export type ImageRights = (typeof IMAGE_RIGHTS)[number];
 
@@ -41,6 +42,7 @@ export type OwnCatalogProduct = {
   taxClass?: string; // e.g. "IVA 16%", "IVA 0%", "IEPS"
   image?: string; // path under /photos/products/ or an https URL we may use
   imageSource?: string; // who took/licensed it
+  imageCredit?: string; // attribution shown with an open_license photo, e.g. "Photo: Jane Doe, CC BY-SA 4.0"
   imageRights: ImageRights;
   verifiedAt?: string; // YYYY-MM-DD: last time price and availability were checked with a supplier
   status: Status;
@@ -76,6 +78,7 @@ export function validateProduct(p: Partial<OwnCatalogProduct>, knownCategories: 
   if (p.imageRights && !IMAGE_RIGHTS.includes(p.imageRights)) errors.push(`imageRights must be one of ${IMAGE_RIGHTS.join(", ")}`);
   if (p.image && p.imageRights === "none") errors.push("an image needs imageRights other than none");
   if (p.imageRights === "open_license" && !/^https:\/\//.test(p.imageSource ?? "")) errors.push("an open_license image needs imageSource (link to the original)");
+  if (p.imageRights === "open_license" && p.image && !p.imageCredit) errors.push("an open_license image needs imageCredit (author and licence)");
   if (p.image && /deliverycabo/i.test(p.image)) errors.push("images from deliverycabo.com are not allowed");
   if (p.gtin && !/^\d{8}$|^\d{12,14}$/.test(p.gtin)) errors.push("gtin must have 8, 12, 13 or 14 digits");
   if (p.verifiedAt && !/^\d{4}-\d{2}-\d{2}$/.test(p.verifiedAt)) errors.push("verifiedAt must be YYYY-MM-DD");
