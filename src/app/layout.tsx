@@ -17,7 +17,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
 
 const storeDescription =
-  "Delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers and cakes, restaurant delivery, villa stocking and experiences, delivered to your villa, hotel or yacht. Order online or on WhatsApp.";
+  "Groceries, alcohol, pharmacy, flowers, cakes and restaurant food delivered to your villa, hotel or yacht in Cabo San Lucas and San José del Cabo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Legal | Cabo On Demand",
+  title: "Legal",
   robots: { index: false },
+  alternates: { canonical: "/legal" },
 };
 
 export default function Legal() {

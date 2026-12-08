@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { departmentBySlug, store } from "@/config/store";
 import { site } from "@/config/site";
+import { deliveryPageForDept } from "@/config/delivery-pages";
+import { fitDescription, productTitle } from "@/lib/seo-text";
 import { currentSlug, getCategory, getProduct, searchProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/money";
 import { AddToCartButton } from "@/components/store/AddToCartButton";
@@ -18,13 +20,21 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const product = getProduct((await params).slug);
   if (!product) return {};
   const isExperience = product.department === "experiences";
-  return {
-    title: isExperience ? `${product.name} in Los Cabos` : `${product.name} delivery in Los Cabos`,
-    description:
-      product.description ??
+  const description = fitDescription(
+    product.description ??
       (isExperience ? `Book ${product.name} in Los Cabos on WhatsApp.` : `Order ${product.name} for delivery to your villa, condo or resort in Los Cabos.`),
+  );
+  return {
+    title: productTitle(product.name, isExperience),
+    description,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: product.image ? { images: [{ url: product.image }] } : undefined,
+    openGraph: {
+      title: product.name,
+      description,
+      url: `/product/${product.slug}`,
+      siteName: site.name,
+      images: [product.image ? { url: product.image, alt: product.name } : { url: "/photos/og.jpg", width: 1200, height: 630, alt: "Cabo On Demand delivery in Los Cabos" }],
+    },
   };
 }
 
@@ -42,23 +52,39 @@ export default async function ProductPage({ params }: { params: Params }) {
   const isAlcohol = product.department === "liquor";
   const isExperience = product.department === "experiences";
   const isCelebration = product.department === "celebrations";
+  const landing = deliveryPageForDept(product.department);
   const priceLabel = product.price > 0 ? (isExperience ? `From ${formatPrice(product.price)}` : formatPrice(product.price)) : "Price on request";
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: product.image ?? undefined,
+    url: `${site.url}/product/${product.slug}`,
+    description: product.description,
+    image: product.image ? new URL(product.image, site.url).toString() : undefined,
     offers:
       product.price > 0
         ? {
             "@type": "Offer",
             price: (product.price / 100).toFixed(2),
             priceCurrency: "USD",
+            url: `${site.url}/product/${product.slug}`,
             availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             seller: { "@type": "Organization", name: site.name },
           }
         : undefined,
+  };
+
+  const crumbs = [
+    { name: "Shop", url: "/shop" },
+    { name: dept.name, url: `/shop?d=${dept.slug}` },
+    ...(category ? [{ name: category.name, url: `/shop?d=${dept.slug}&c=${category.id}` }] : []),
+    { name: product.name, url: `/product/${product.slug}` },
+  ];
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${site.url}${c.url}` })),
   };
 
   const item = { id: product.id, slug: product.slug, name: product.name, price: product.price, image: product.image, department: product.department };
@@ -68,6 +94,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     <main>
       <TrackViewItem item={{ id: product.id, name: product.name, price: product.price, department: product.department }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <div className="mx-auto max-w-6xl px-4 pt-4 md:pt-8">
         <nav className="no-scrollbar flex gap-1.5 overflow-x-auto whitespace-nowrap text-xs text-slate-500" aria-label="Breadcrumb">
           <Link href="/shop" className="hover:text-brand-navy">Shop</Link>
@@ -159,6 +186,14 @@ export default async function ProductPage({ params }: { params: Params }) {
               <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 text-brand-green" />{store.zones.join(" · ")}</li>
               <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 text-brand-green" />Minimum order {formatPrice(store.minimumOrderCents)} · secure checkout</li>
             </ul>
+            {landing && !isExperience && (
+              <p className="mt-4 text-sm text-slate-600">
+                <Link href={`/delivery/${landing.slug}`} className="font-semibold text-brand-navy underline decoration-gold underline-offset-4 hover:text-gold-dark">
+                  {landing.name} in Cabo
+                </Link>
+                : areas, times and FAQs.
+              </p>
+            )}
           </div>
         </div>
       </div>

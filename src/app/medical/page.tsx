@@ -50,7 +50,7 @@ const jsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: "Pharmacy, IV Therapy & Doctor Delivered in Los Cabos | Cabo On Demand" },
+  title: "Doctor, IV Therapy & Pharmacy in Los Cabos",
   description: site.description,
   alternates: { canonical: "/medical" },
 };

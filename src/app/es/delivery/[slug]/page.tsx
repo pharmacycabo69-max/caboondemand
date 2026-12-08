@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitDescription, pageTitle } from "@/lib/seo-text";
 import { notFound } from "next/navigation";
 import { languageAlternates, pageBySlug, pagesFor } from "@/lib/delivery-i18n";
 import { DeliveryLandingView } from "@/components/delivery/DeliveryLandingView";
@@ -15,8 +16,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const page = pageBySlug((await params).slug, "es");
   if (!page) return {};
   return {
-    title: page.title,
-    description: page.description,
+    title: pageTitle(page.title),
+    description: fitDescription(page.description),
     alternates: languageAlternates(page.enPath, page.esPath, "es"),
     openGraph: { title: page.title, description: page.description, url: page.path, locale: "es_MX", images: [{ url: page.image, alt: page.imageAlt }] },
   };

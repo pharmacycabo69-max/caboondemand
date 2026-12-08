@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { departmentBySlug, departments, store, type DepartmentSlug } from "@/config/store";
 import { departmentCategories, getCategory, searchProducts } from "@/lib/catalog";
+import { fitDescription, pageTitle } from "@/lib/seo-text";
 import { ProductCard } from "@/components/store/ProductCard";
 import { ExperienceBanner } from "@/components/store/ExperienceBanner";
 import { ContactButton } from "@/components/ContactButton";
+import { deliveryPageForDept } from "@/config/delivery-pages";
 import { TrackSearch, TrackViewItemList } from "@/components/analytics/TrackEvents";
 
 type SearchParams = Promise<{ d?: string; c?: string; q?: string; page?: string }>;
@@ -25,9 +27,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   // Experiences are booked, not delivered.
   if (dept === "experiences") {
     return {
-      title: `${name} in Los Cabos | Proposals, Photoshoots & Ranch Events`,
-      description:
-        "Villa, beach and ranch proposals, private beach horse photoshoots, anniversary dinners and ranch events in Los Cabos, planned with our sister brand Cabo Surprise and booked on WhatsApp.",
+      title: pageTitle(`${name} in Los Cabos | Proposals, Photoshoots & Ranch Events`, `${name} in Los Cabos`),
+      description: "Villa, beach and ranch proposals, beach horse photoshoots, anniversary dinners and ranch events in Los Cabos with Cabo Surprise. Book on WhatsApp.",
       alternates: { canonical: category ? "/shop" : "/shop?d=experiences" },
       ...(empty || q ? { robots: { index: false, follow: true } } : {}),
     };
@@ -36,8 +37,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
     : "Shop 7,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
   return {
-    title: name ? `${name} delivery in Los Cabos` : "Shop",
-    description,
+    title: name ? pageTitle(`${name} delivery in Los Cabos`, `${name} delivery in Cabo`) : "Shop",
+    description: fitDescription(description),
     alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" },
     ...(empty || q ? { robots: { index: false, follow: true } } : {}),
   };
@@ -60,6 +61,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const title = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : "All products";
 
   const deptInfo = dept ? departmentBySlug[dept] : undefined;
+  const landing = dept ? deliveryPageForDept(dept) : undefined;
   const chip = (on: boolean) =>
     `whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
       on ? "border-brand-navy bg-brand-navy text-white" : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
@@ -142,6 +144,16 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
               <Link className="rounded-full bg-brand-navy px-5 py-2.5 font-semibold text-white hover:bg-brand-navy/90" href={href({ d: dept, c: category, q, page: result.page + 1 })}>Next →</Link>
             ) : <span className="w-[88px]" />}
           </nav>
+        )}
+
+        {landing && !q && (
+          <aside className="mt-14 rounded-3xl bg-sand/60 p-6 md:p-8">
+            <h2 className="font-display text-2xl font-medium text-brand-navy">{landing.name} in Cabo</h2>
+            <p className="mt-2 max-w-2xl leading-relaxed text-slate-600">{landing.intro}</p>
+            <Link href={`/delivery/${landing.slug}`} className="mt-4 inline-block font-semibold text-brand-navy underline decoration-gold underline-offset-4 hover:text-gold-dark">
+              How {landing.name.toLowerCase()} works →
+            </Link>
+          </aside>
         )}
       </div>
     </main>
