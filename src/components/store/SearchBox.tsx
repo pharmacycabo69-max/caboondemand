@@ -41,7 +41,7 @@ export function SearchBox({
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ q: string; total: number; items: Hit[] }>({ q: "", total: 0, items: [] });
+  const [result, setResult] = useState<{ q: string; total: number; items: Hit[]; corrected?: string }>({ q: "", total: 0, items: [] });
   const term = q.trim();
 
   // Debounced fetch; stale responses are ignored.
@@ -143,6 +143,7 @@ export function SearchBox({
             </p>
           ) : (
             <>
+              {result.corrected && <p className="px-2 pb-1 pt-1 text-xs text-slate-500">Showing results for “{result.corrected}”</p>}
               <ul className={loading ? "opacity-60" : ""}>
                 {result.items.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 rounded-xl p-2 hover:bg-ivory">

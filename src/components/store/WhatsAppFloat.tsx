@@ -5,7 +5,7 @@ import { trackContact, whatsappHref } from "@/lib/contact";
 
 const MESSAGE = "Hi, I'd like some help with an order";
 
-/** Floating WhatsApp button, above the mobile bottom nav. Hidden on checkout to keep it focused. */
+/** Floating WhatsApp button (tablet and desktop). Hidden on checkout to keep it focused. */
 export function WhatsAppFloat() {
   const pathname = usePathname();
   if (pathname?.startsWith("/checkout")) return null;
@@ -21,7 +21,8 @@ export function WhatsAppFloat() {
         e.currentTarget.href = whatsappHref(MESSAGE, true);
         trackContact("whatsapp", "floating button");
       }}
-      className="group fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 md:bottom-6 md:right-6"
+      // Phones already have WhatsApp in the bottom nav; a second button there only covers content.
+      className="group fixed bottom-6 right-6 z-40 hidden items-center gap-2 md:flex"
     >
       <span className="pointer-events-none hidden translate-x-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-navy opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
         Chat with us

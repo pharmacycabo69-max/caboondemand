@@ -29,6 +29,6 @@ export function GET(req: Request) {
 
   const q = (params.get("q") ?? "").trim().slice(0, 80);
   if (q.length < 2) return NextResponse.json({ total: 0, items: [] });
-  const { total, items } = searchProducts({ q, pageSize: 6 });
-  return NextResponse.json({ total, items: items.map(hit) }, cache);
+  const { total, items, corrected } = searchProducts({ q, pageSize: 6 });
+  return NextResponse.json({ total, items: items.map(hit), ...(corrected ? { corrected } : {}) }, cache);
 }

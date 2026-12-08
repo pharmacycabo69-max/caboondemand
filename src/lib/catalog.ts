@@ -3,6 +3,7 @@ import raw from "@/data/catalog.json";
 import ownCatalogRaw from "@/data/own-catalog.json";
 import { isSellable, isVisible, type OwnCatalogProduct } from "@/lib/own-catalog";
 import { departments, store, type DepartmentSlug } from "@/config/store";
+import { editDistance, normalize, searchTerms, STOPWORDS, SYNONYMS } from "./search-text";
 import { ownCategories, ownProducts } from "@/config/own-products";
 import { deliveryPageForDept } from "@/config/delivery-pages";
 
@@ -203,39 +204,19 @@ export function departmentCategories(dept: DepartmentSlug, limit = 24): Category
     .map(([id]) => categoryById.get(id)!);
 }
 
-function normalize(s: string) {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-}
-
-// Guests type in Spanish too: map common words to the English catalog names.
-const SYNONYMS: Record<string, string[]> = {
-  cerveza: ["beer"], hielo: ["ice"], agua: ["water"], vino: ["wine"], tinto: ["red"], espumoso: ["sparkling"],
-  champana: ["champagne"], limon: ["lime", "lemon"], aguacate: ["avocado"], leche: ["milk"], huevo: ["egg"],
-  pan: ["bread"], refresco: ["soda"], cafe: ["coffee"], papa: ["chips", "potato"], botana: ["snack", "chips"],
-  fruta: ["fruit"], carne: ["meat", "beef"], pollo: ["chicken"], pescado: ["fish"], queso: ["cheese"],
-  bloqueador: ["sunscreen"], protector: ["sunscreen"], panal: ["diaper"], flor: ["flower", "rose"],
-  pastel: ["cake"], globo: ["balloon"], masaje: ["massage"], jugo: ["juice"], toalla: ["towel"],
-  bistec: ["steak"], filete: ["filet", "fillet"], res: ["beef", "steak"], corte: ["steak", "filet"], arrachera: ["arrachera"],
-  camaron: ["shrimp"], langosta: ["lobster"], totopo: ["tortilla chips", "nachos"], chela: ["beer"], ron: ["rum"], ginebra: ["gin"], medicina: ["medicine"], sunblock: ["sunscreen"], booze: ["liquor", "tequila", "vodka"],
-};
-
-/** Singular-ish form: "limones" → "limon", "beers" → "beer". */
-function stem(t: string) {
-  if (t.length > 5 && t.endsWith("es")) return t.slice(0, -2);
-  if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0, -1);
-  return t;
-}
-
-/** Each search word with its alternatives (singular form and synonyms). */
-function searchTerms(q: string): string[][] {
-  return normalize(q)
-    .split(/[^a-z0-9ñ]+/)
-    .filter(Boolean)
-    .map((t) => {
-      const alts = new Set([t, stem(t), stem(stem(t))]);
-      for (const a of [...alts]) for (const s of SYNONYMS[a] ?? []) alts.add(s);
-      return [...alts];
-    });
+/** Typo tolerance: the closest catalog word (1 edit for short words, 2 for long ones). */
+let vocabulary: string[] | null = null;
+function closestWord(t: string): string | null {
+  vocabulary ??= [...new Set(products.flatMap((p) => indexOf(p).name.split(" ").filter((w) => w.length >= 3)))];
+  const max = t.length >= 7 ? 2 : 1;
+  let best: string | null = null;
+  let bestD = max + 1;
+  for (const w of vocabulary) {
+    if (Math.abs(w.length - t.length) > max) continue;
+    const d = editDistance(t, w, max);
+    if (d < bestD) [best, bestD] = [w, d];
+  }
+  return best;
 }
 
 const searchIndex = new Map<number, { name: string; cats: string }>();
@@ -253,13 +234,21 @@ function indexOf(p: Product) {
 function matchScore(p: Product, terms: string[][]): number {
   const { name, cats } = indexOf(p);
   let score = p.image ? 0.5 : 0;
+  const words = ` ${name.replace(/[^a-z0-9]+/g, " ")} `;
+  const wantsCream = terms.some((alts) => alts.some((t) => t.includes("cream") || t === "helado"));
   for (const alts of terms) {
     let best = 0;
     for (const t of alts) {
       const inCats = cats.includes(` ${t}`);
-      // Name and category both match ("Bag of ice" in "Ice & Plastics") beats a passing mention.
-      if (name.includes(` ${t}`)) best = Math.max(best, (inCats ? 4 : 3) + (` ${name} `.includes(` ${t} `) ? 0.5 : 0));
-      else if (name.includes(t)) best = Math.max(best, 2);
+      // Short words ("sal", "ron") only as whole words.
+      const hit = t.length <= 3 ? words.includes(` ${t} `) : name.includes(` ${t}`);
+      // "ice" means a bag of ice, not ice cream, unless cream was asked for.
+      if (hit && t === "ice" && !wantsCream && words.includes(" ice cream ")) best = Math.max(best, 1);
+      // Name and category both match ("Bag of ice" in "Ice & Plastics") beats a passing mention;
+      // whole-word hits (also plural: "eggs" for "egg") rank above prefixes.
+      else if (hit) best = Math.max(best, (inCats ? 4 : 3) + (words.includes(` ${t} `) || words.includes(` ${t}s `) ? 0.5 : 0));
+      // Mid-word hits only for longer words: "ron" must not match "Chardonnay", "sal" not "salsa".
+      else if (t.length >= 5 && name.includes(t)) best = Math.max(best, 2);
       else if (inCats) best = Math.max(best, 1);
     }
     if (!best) return 0;
@@ -271,7 +260,18 @@ function matchScore(p: Product, terms: string[][]): number {
 
 export type Query = { dept?: DepartmentSlug; category?: number; q?: string; page?: number; pageSize?: number };
 
-export function searchProducts({ dept, category, q, page = 1, pageSize = 48 }: Query) {
+export function searchProducts(query: Query): { total: number; page: number; pages: number; items: Product[]; corrected?: string } {
+  const result = runSearch(query);
+  if (result.total || !query.q) return result;
+  // Nothing found: retry with each unknown word replaced by its closest catalog word ("tequlia" → "tequila").
+  const words = normalize(query.q).replace(/ñ/g, "n").split(/[^a-z0-9]+/).filter((t) => t && !STOPWORDS.has(t));
+  const fixed = words.map((w) => (w.length >= 4 && !SYNONYMS[w] ? closestWord(w) ?? w : w));
+  if (fixed.join(" ") === words.join(" ")) return result;
+  const retry = runSearch({ ...query, q: fixed.join(" ") });
+  return retry.total ? { ...retry, corrected: fixed.join(" ") } : result;
+}
+
+function runSearch({ dept, category, q, page = 1, pageSize = 48 }: Query) {
   const terms = q ? searchTerms(q) : [];
   const scores = new Map<number, number>();
   const filtered = products.filter((p) => {
@@ -287,6 +287,8 @@ export function searchProducts({ dept, category, q, page = 1, pageSize = 48 }: Q
   });
   // Best matches first: name hits before category-only hits, products with photos first.
   if (terms.length) filtered.sort((a, b) => scores.get(b.id)! - scores.get(a.id)!);
+  // Browsing: products with real photos first (stable, so catalog order is kept otherwise).
+  else filtered.sort((a, b) => Number(!!b.image) - Number(!!a.image));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(Math.max(1, page), pages);
   return {

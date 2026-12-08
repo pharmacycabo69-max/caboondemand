@@ -3,6 +3,7 @@ import Link from "next/link";
 import { departments, store } from "@/config/store";
 import { departmentHrefs, productsByIds, shelf } from "@/lib/catalog";
 import { PromoTicket } from "@/components/store/PromoTicket";
+import { SearchBox } from "@/components/store/SearchBox";
 import { whatsappHref } from "@/lib/contact";
 import { Shelf } from "@/components/store/Shelf";
 import { SouvenirsSection } from "@/components/store/SouvenirsSection";
@@ -63,6 +64,10 @@ export default function StoreHome() {
               >
                 Ask your concierge <ArrowRightIcon className="h-4 w-4" />
               </a>
+            </div>
+            {/* Phones: the header only shows a search icon, so the shop's search sits right here. */}
+            <div className="mt-6 [text-shadow:none] md:hidden">
+              <SearchBox size="lg" placeholder="Search 7,000+ products…" />
             </div>
           </div>
 
@@ -190,7 +195,7 @@ export default function StoreHome() {
           </div>
           <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
             {[
-              ["Choose", "Browse 5,000+ products, or message your concierge on WhatsApp."],
+              ["Choose", "Browse 7,000+ products, or message your concierge on WhatsApp."],
               ["Schedule", "Pick a delivery window today, or for the day you arrive."],
               ["Relax", `We deliver to your villa, condo, resort or yacht, usually in ${store.deliveryTime}.`],
             ].map(([t, d], i) => (

@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const name = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : undefined;
   const description = dept && !category
     ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
-    : "Shop 5,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
+    : "Shop 7,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
   return {
     title: name ? `${name} delivery in Los Cabos` : "Shop",
     description,
@@ -72,6 +72,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
           <p className="mt-2 text-sm text-white/60">
             {deptInfo && !category ? `${deptInfo.tagline} · ` : ""}
             {result.total.toLocaleString("en-US")} products
+            {result.corrected && <> · showing results for “{result.corrected}”</>}
           </p>
         </div>
       </section>
