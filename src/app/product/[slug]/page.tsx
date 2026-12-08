@@ -17,9 +17,12 @@ type Params = Promise<{ slug: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) return {};
+  const isExperience = product.department === "experiences";
   return {
-    title: `${product.name} delivery in Los Cabos`,
-    description: product.description ?? `Order ${product.name} for delivery to your villa, condo or resort in Los Cabos.`,
+    title: isExperience ? `${product.name} in Los Cabos` : `${product.name} delivery in Los Cabos`,
+    description:
+      product.description ??
+      (isExperience ? `Book ${product.name} in Los Cabos on WhatsApp.` : `Order ${product.name} for delivery to your villa, condo or resort in Los Cabos.`),
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: product.image ? { images: [{ url: product.image }] } : undefined,
   };
@@ -38,6 +41,8 @@ export default async function ProductPage({ params }: { params: Params }) {
   const category = product.categories.map(getCategory).find(Boolean);
   const isAlcohol = product.department === "liquor";
   const isExperience = product.department === "experiences";
+  const isCelebration = product.department === "celebrations";
+  const priceLabel = product.price > 0 ? (isExperience ? `From ${formatPrice(product.price)}` : formatPrice(product.price)) : "Price on request";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -100,7 +105,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             <p className="eyebrow">{category?.name ?? dept.name}</p>
             <h1 className="mt-2 font-display text-[30px] font-medium leading-tight tracking-tight text-brand-navy md:text-[42px]">{product.name}</h1>
             <p className="mt-4 flex items-baseline gap-3">
-              <span className="font-display text-[34px] font-medium tabular-nums text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "Price on request"}</span>
+              <span className="font-display text-[34px] font-medium tabular-nums text-brand-navy">{priceLabel}</span>
               {product.regularPrice > product.price && (
                 <span className="text-lg text-slate-400 line-through">{formatPrice(product.regularPrice)}</span>
               )}
@@ -110,6 +115,19 @@ export default async function ProductPage({ params }: { params: Params }) {
               <p className="mt-5 border-l-2 border-gold bg-sand/70 py-3 pl-4 pr-3 text-sm text-slate-700">
                 Alcohol is sold only to adults {store.alcoholMinAge}+. A valid government ID is required at delivery.
               </p>
+            )}
+
+            {isCelebration && (
+              <p className="mt-5 border-l-2 border-gold bg-sand/70 py-3 pl-4 pr-3 text-sm text-slate-700">
+                Planning a surprise? Choose the delivery date and window at checkout, up to {store.maxDaysAhead} days ahead.
+              </p>
+            )}
+
+            {/* Mobile deposit link (the sticky bar below has the WhatsApp button) */}
+            {product.bookingUrl && (
+              <a href={product.bookingUrl} target="_blank" rel="noopener" className="mt-6 flex h-12 items-center justify-center rounded-full bg-brand-navy font-semibold text-white hover:bg-brand-navy/90 md:hidden">
+                Pay deposit
+              </a>
             )}
 
             {/* Desktop actions (mobile uses the sticky bar below) */}
@@ -129,6 +147,13 @@ export default async function ProductPage({ params }: { params: Params }) {
               )}
             </div>
 
+            {isExperience && (
+              <ul className="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600">
+                <li className="flex items-center gap-3 p-4"><ShieldIcon className="h-5 w-5 shrink-0 text-brand-green" />Planned and run with Cabo Surprise, our sister brand in Los Cabos.</li>
+                <li className="flex items-center gap-3 p-4"><ClockIcon className="h-5 w-5 shrink-0 text-brand-green" />Book as early as you can, especially for weekends and holidays.</li>
+                <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 shrink-0 text-brand-green" />We confirm the details, location and price on WhatsApp before you book.</li>
+              </ul>
+            )}
             <ul className={`mt-8 divide-y ${isExperience ? "hidden" : ""} divide-slate-100 rounded-2xl border border-slate-200 text-sm text-slate-600`}>
               <li className="flex items-center gap-3 p-4"><ClockIcon className="h-5 w-5 text-brand-green" />Delivery in {store.deliveryTime} · {store.hours}</li>
               <li className="flex items-center gap-3 p-4"><PinIcon className="h-5 w-5 text-brand-green" />{store.zones.join(" · ")}</li>
@@ -148,8 +173,8 @@ export default async function ProductPage({ params }: { params: Params }) {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur-md md:hidden" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
         <div className="flex items-center gap-3">
           <div className="min-w-0 shrink-0">
-            <p className="text-lg font-bold leading-none text-brand-navy">{product.price > 0 ? formatPrice(product.price) : "On request"}</p>
-            <p className="mt-1 text-[11px] text-slate-500">{store.deliveryTime} delivery</p>
+            <p className="text-lg font-bold leading-none text-brand-navy">{product.price > 0 ? priceLabel : "On request"}</p>
+            <p className="mt-1 text-[11px] text-slate-500">{isExperience ? "Booked on WhatsApp" : `${store.deliveryTime} delivery`}</p>
           </div>
           <div className="flex-1">
             {product.purchasable ? (

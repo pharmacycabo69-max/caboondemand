@@ -22,6 +22,16 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   // Empty listings (no approved products yet) stay out of the index.
   const empty = searchProducts({ dept, category, q, page: 1, pageSize: 1 }).total === 0;
   const name = category ? getCategory(category)?.name : dept ? departmentBySlug[dept].name : undefined;
+  // Experiences are booked, not delivered.
+  if (dept === "experiences") {
+    return {
+      title: `${name} in Los Cabos | Proposals, Photoshoots & Ranch Events`,
+      description:
+        "Villa, beach and ranch proposals, private beach horse photoshoots, anniversary dinners and ranch events in Los Cabos, planned with our sister brand Cabo Surprise and booked on WhatsApp.",
+      alternates: { canonical: category ? "/shop" : "/shop?d=experiences" },
+      ...(empty || q ? { robots: { index: false, follow: true } } : {}),
+    };
+  }
   const description = dept && !category
     ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
     : "Shop 7,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
