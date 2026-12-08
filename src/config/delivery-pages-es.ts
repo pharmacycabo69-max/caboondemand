@@ -2,8 +2,8 @@
 // Written for people searching in Spanish in Los Cabos (residents, Mexican visitors, villa staff),
 // not word-for-word translations. Same rule as the English copy: facts only, no claims we can't
 // back. Times, fees and zones come from the store config, so both languages always match.
-import { store } from "./store";
-import type { DeliveryPage, Faq } from "./delivery-pages";
+import { store } from "./store.ts";
+import type { DeliveryPage, Faq } from "./delivery-pages.ts";
 
 const usd = (cents: number) => "$" + cents / 100 + " USD";
 
@@ -124,6 +124,25 @@ export const esCopy: Record<string, PageCopy> = {
     faqs: [
       { q: "¿Entregan hielo a domicilio en Cabo?", a: "Sí. Agrega bolsas de hielo a cualquier pedido y las llevamos junto con tus bebidas y tu súper." },
       { q: "¿Pueden llevarme artículos de playa?", a: "Sí. Hieleras, juguetes de playa y protección solar hasta tu villa u hotel." },
+    ],
+  },
+  "hotel-delivery": {
+    slug: "entrega-en-hoteles",
+    name: "Entrega en tu hotel",
+    title: "Entrega a domicilio en hoteles de Cabo | Botanas, bebidas y farmacia",
+    description:
+      "Te llevamos botanas, bebidas, alcohol, bloqueador y farmacia a tu hotel o resort en Cabo San Lucas, San José del Cabo y el Corredor Turístico. Pide en línea y paga en USD.",
+    h1: "Entrega en tu hotel en Cabo,",
+    h1Accent: "hasta tu resort.",
+    intro:
+      "Agua, botanas, cerveza, vino, tequila, bloqueador y productos de farmacia hasta tu hotel o resort en Los Cabos. Pide en línea o mándanos tu lista por WhatsApp.",
+    items: ["Agua, refrescos y electrolitos", "Botanas y desayuno", "Cerveza, vino y tequila", "Bloqueador y after-sun", "Medicamentos y botiquín", "Flores y pasteles de cumpleaños"],
+    imageAlt: "Botanas y bebidas entregadas en un hotel de Los Cabos",
+    faqs: [
+      { q: "¿Entregan en hoteles y resorts de Cabo?", a: `Sí. Entregamos en hoteles y resorts de ${storeEs.zones.join(", ")}.` },
+      { q: "¿Cómo funciona la entrega en un hotel?", a: "Cada hotel tiene sus propias reglas para entregas externas, así que coordinamos con la recepción o el concierge. Escribe el nombre del hotel y tu número de habitación al pagar." },
+      { q: "¿En cuánto tiempo llega?", a: `Normalmente en ${storeEs.deliveryTime}, ${storeEs.hours}. También puedes programar la entrega con hasta ${store.maxDaysAhead} días de anticipación, por ejemplo para el día que llegas.` },
+      { q: "¿Puedo pedir alcohol a mi hotel?", a: `Sí, solo para mayores de ${store.alcoholMinAge} años. Quien reciba el pedido debe mostrar una identificación oficial vigente.` },
     ],
   },
 };

@@ -2,7 +2,7 @@
 // Each one targets a search intent, links to the matching shop department and is listed in
 // the sitemap, the footer and the /delivery hub. Keep copy factual: no ratings or claims we
 // can't back.
-import { store, type DepartmentSlug } from "./store";
+import { store, type DepartmentSlug } from "./store.ts";
 
 const usd = (cents: number) => "$" + cents / 100;
 
@@ -143,6 +143,27 @@ export const deliveryPages: DeliveryPage[] = [
     faqs: [
       { q: "Do you deliver ice in Cabo?", a: "Yes. Add bags of ice to any order and we deliver them with your drinks and groceries." },
       { q: "Can I get beach gear delivered?", a: "Yes. Coolers, beach toys and sun care are delivered to your villa or hotel." },
+    ],
+  },
+  {
+    slug: "hotel-delivery",
+    dept: "groceries",
+    name: "Hotel delivery",
+    title: "Hotel Delivery in Cabo | Snacks, Drinks & Pharmacy to Your Resort",
+    description:
+      "Delivery to your hotel or resort in Cabo San Lucas, San José del Cabo and the Tourist Corridor: snacks, drinks, alcohol, sunscreen and pharmacy items. Order online, pay in USD.",
+    h1: "Hotel delivery in Cabo,",
+    h1Accent: "to your resort.",
+    intro:
+      "Snacks, water, beer, wine, tequila, sunscreen and pharmacy items delivered to your hotel or resort in Los Cabos. Order online in English and pay in USD, or send us your list on WhatsApp.",
+    items: ["Water, soda & electrolytes", "Snacks & breakfast", "Beer, wine & tequila", "Sunscreen & after-sun", "Medicine & first aid", "Flowers & birthday cakes"],
+    image: "/photos/departments/groceries.webp",
+    imageAlt: "Snacks and drinks delivered to a hotel in Los Cabos",
+    faqs: [
+      { q: "Do you deliver to hotels and resorts in Cabo?", a: `Yes. We deliver to hotels and resorts in ${store.zones.join(", ")}.` },
+      { q: "How does delivery to a hotel work?", a: "Each hotel has its own rules for outside deliveries, so we coordinate with the front desk or concierge. Add your hotel name and room number at checkout." },
+      { q: "How long does it take?", a: `Usually ${store.deliveryTime}, ${store.hours}. You can also schedule a delivery window up to ${store.maxDaysAhead} days ahead, for example for your arrival day.` },
+      { q: "Can I order alcohol to my hotel?", a: `Yes, for adults ${store.alcoholMinAge} and over. The person receiving the order must show a valid ID.` },
     ],
   },
 ];
