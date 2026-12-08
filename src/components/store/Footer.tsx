@@ -73,7 +73,7 @@ export function Footer() {
         </FooterList>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-400">
           © {new Date().getFullYear()} {site.name}. Alcohol sold only to adults {store.alcoholMinAge}+ with valid ID.
         </p>
       </div>
