@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { orderEmail, verifyStripeSignature, type PaidLine, type PaidSession } from "@/lib/stripe-webhook";
+import { forwardToQuickTurno, quickTurnoConfigured } from "@/lib/quickturno";
 
-// Receives Stripe events and emails the shop owner for every paid card order.
+// Receives Stripe events and, for every paid card order, forwards it to QuickTurno (the central
+// system shared by all brands; see src/lib/quickturno.ts) and emails the shop owner.
 // Uses the Stripe and Resend REST APIs directly (no SDKs).
 //
 // Env:
@@ -11,6 +13,7 @@ import { orderEmail, verifyStripeSignature, type PaidLine, type PaidSession } fr
 //   ORDER_EMAIL_TO         where order emails go (comma-separated for several)
 //   ORDER_EMAIL_FROM       optional sender, e.g. "Cabo On Demand <orders@caboondemand.com>"
 //                          (the domain must be verified in Resend; defaults to Resend's test sender)
+//   TURNO_WEBHOOK_URL / WEB_PAYMENT_SECRET / TURNO_ORG_SLUG  optional, QuickTurno (same as the clinic)
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -74,13 +77,27 @@ export async function POST(req: Request) {
   if (!paidNow) return NextResponse.json({ received: true, ignored: event.type });
 
   const session = event.data.object;
+  let lines: PaidLine[];
   try {
-    const lines = await fetchLines(session.id, key);
-    await sendEmail(session, lines);
+    lines = await fetchLines(session.id, key);
   } catch (err) {
     // A non-2xx makes Stripe retry the event for up to 3 days.
-    console.error("stripe webhook: order email failed", session.id, (err as Error).message);
-    return NextResponse.json({ error: "notification failed" }, { status: 500 });
+    console.error("stripe webhook: line items failed", session.id, (err as Error).message);
+    return NextResponse.json({ error: "line items failed" }, { status: 500 });
   }
-  return NextResponse.json({ received: true });
+
+  const inQuickTurno = await forwardToQuickTurno(session, lines, process.env);
+  let emailed = false;
+  try {
+    await sendEmail(session, lines);
+    emailed = true;
+  } catch (err) {
+    console.error("stripe webhook: order email failed", session.id, (err as Error).message);
+  }
+  if (quickTurnoConfigured(process.env) && !inQuickTurno) console.error("stripe webhook: QuickTurno did not take", session.id);
+
+  // Ask Stripe to retry only when no channel got the order: a retry after QuickTurno accepted it
+  // could create a second entry there (the email is deduplicated by its idempotency key).
+  if (!inQuickTurno && !emailed) return NextResponse.json({ error: "notification failed" }, { status: 500 });
+  return NextResponse.json({ received: true, quickturno: inQuickTurno, email: emailed });
 }

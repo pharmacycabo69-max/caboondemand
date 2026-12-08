@@ -1,7 +1,7 @@
 // Builds the Stripe Checkout Session request (form body for POST /v1/checkout/sessions).
 // Pure and free of Next.js imports so it can be unit-tested. Amounts are integer cents
 // computed on the server; no Stripe Price IDs are used (inline price_data).
-import type { CustomerDetails, OrderLine } from "./order.ts";
+import { slotLabel, type CustomerDetails, type OrderLine } from "./order.ts";
 
 // Stripe limits: metadata values ≤ 500 characters, product names ≤ 250 (we keep well below).
 const META_MAX = 500;
@@ -54,6 +54,9 @@ export function checkoutSessionForm({ lines, imageOf, customer, deliveryFee, tip
     delivery_address: `${customer.address} (${customer.zone})`,
     delivery_fee: deliveryFee > 0 ? `$${(deliveryFee / 100).toFixed(2)}` : "FREE",
     delivery_time: customer.deliveryTime,
+    // Machine-readable date and window, for QuickTurno.
+    delivery_date: customer.deliveryDate,
+    delivery_window: customer.deliverySlot ? slotLabel(customer.deliverySlot) : undefined,
     notes: customer.notes,
     age_confirmed: customer.ageConfirmed ? "yes" : "n/a",
   };

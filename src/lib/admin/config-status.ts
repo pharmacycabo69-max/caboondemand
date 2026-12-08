@@ -32,6 +32,18 @@ export function configStatus(env: Env): ConfigCheck[] {
       detail: cardPayments ? (mode === "live" ? "Live charges on" : "Test mode only") : "Off",
     },
     { area: "Payments", name: "Stripe webhook secret", ok: set(env.STRIPE_WEBHOOK_SECRET), detail: "Needed for order emails" },
+    {
+      area: "Central (QuickTurno)",
+      name: "QuickTurno webhook",
+      ok: set(env.TURNO_WEBHOOK_URL) && set(env.WEB_PAYMENT_SECRET),
+      detail: "TURNO_WEBHOOK_URL + WEB_PAYMENT_SECRET: paid orders go to QuickTurno",
+    },
+    {
+      area: "Central (QuickTurno)",
+      name: "Organization",
+      ok: set(env.TURNO_ORG_SLUG),
+      detail: set(env.TURNO_ORG_SLUG) ? "TURNO_ORG_SLUG" : "Not set: uses cabo-pharmacy, like the clinic",
+    },
     { area: "Order emails", name: "Resend API key", ok: set(env.RESEND_API_KEY), detail: "Sends the paid-order email" },
     { area: "Order emails", name: "Order email recipients", ok: set(env.ORDER_EMAIL_TO), detail: "ORDER_EMAIL_TO" },
     { area: "Order emails", name: "Sender address", ok: set(env.ORDER_EMAIL_FROM), detail: "Optional; Resend test sender otherwise" },
