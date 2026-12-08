@@ -7,7 +7,7 @@ import { ArrowRightIcon } from "@/components/store/Icons";
 export const metadata: Metadata = {
   title: { absolute: "Restaurant Delivery in Los Cabos | Top Restaurants to Your Villa" },
   description:
-    "Dinner from the best restaurants in Cabo San Lucas and San José del Cabo, picked up and delivered to your villa, condo or yacht by our own team. Order on WhatsApp.",
+    "Dinner from the best restaurants in Cabo San Lucas and San José del Cabo, delivered to your villa, condo or yacht by our own team. Order on WhatsApp.",
   alternates: { canonical: "/restaurants" },
 };
 

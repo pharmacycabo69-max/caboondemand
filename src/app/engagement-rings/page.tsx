@@ -9,7 +9,7 @@ import { ArrowRightIcon } from "@/components/store/Icons";
 export const metadata: Metadata = {
   title: { absolute: "Custom Engagement Rings in Cabo | Designed for Your Proposal" },
   description:
-    "Custom-made engagement rings for your Los Cabos proposal: design it with us on WhatsApp, approve a 3D render, and have the ring delivered to your villa, ready for the big moment.",
+    "Custom engagement rings for your Los Cabos proposal: design it with us on WhatsApp, approve a 3D render and get the ring delivered to your villa.",
   alternates: { canonical: "/engagement-rings" },
 };
 

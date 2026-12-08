@@ -11,9 +11,9 @@ import { ProductImage } from "@/components/store/ProductArt";
 import { ArrowRightIcon, ChatIcon, CheckIcon, ClockIcon, PinIcon } from "@/components/store/Icons";
 
 export const metadata: Metadata = {
-  title: "Villa Stocking in Cabo | Groceries Before You Arrive",
+  title: { absolute: "Villa Stocking in Cabo | Groceries Before You Arrive" },
   description:
-    "Stock your Cabo villa before you arrive: order groceries, drinks and essentials online, pick your arrival date and we deliver to your villa, condo or resort in Los Cabos.",
+    "Stock your Cabo villa before you arrive: order groceries, drinks and essentials online, pick your arrival date and we deliver to your villa or condo.",
   alternates: { canonical: "/villa-stocking" },
 };
 
