@@ -5,7 +5,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { site } from "@/config/site";
 import legacy from "@/data/legacy-slugs.json";
-import { checkAdminAuth } from "@/lib/admin/auth";
 
 const retired = new Set<string>(legacy.retired);
 const renamed = new Map<string, string>(Object.entries(legacy.renamed as Record<string, string>));
@@ -15,25 +14,8 @@ const GONE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><m
 /** Old source-store product images: gone, never served again. */
 const isRetiredImage = (path: string) => /^\/products\/\d+\.webp$/.test(path);
 
-// /admin: password from ADMIN_USER / ADMIN_PASSWORD; without them it does not exist.
-function admin(req: NextRequest) {
-  const auth = checkAdminAuth(req.headers.get("authorization"), process.env.ADMIN_USER, process.env.ADMIN_PASSWORD);
-  const headers = { "x-robots-tag": "noindex, nofollow", "cache-control": "no-store" };
-  if (auth === "disabled") return new NextResponse("Not found", { status: 404, headers });
-  if (auth === "denied") {
-    return new NextResponse("Authentication required", {
-      status: 401,
-      headers: { ...headers, "www-authenticate": 'Basic realm="Cabo On Demand admin", charset="UTF-8"' },
-    });
-  }
-  const res = NextResponse.next();
-  for (const [k, v] of Object.entries(headers)) res.headers.set(k, v);
-  return res;
-}
-
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
-  if (path === "/admin" || path.startsWith("/admin/")) return admin(req);
   const slug = path.startsWith("/product/") ? decodeURIComponent(path.slice("/product/".length)).replace(/\/$/, "") : null;
   const to = slug ? renamed.get(slug) : undefined;
   if (to) return NextResponse.redirect(new URL(`/product/${to}`, req.url), 301);
@@ -46,4 +28,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/product/:path*", "/products/:path*", "/admin", "/admin/:path*"] };
+export const config = { matcher: ["/product/:path*", "/products/:path*"] };

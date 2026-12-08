@@ -67,8 +67,6 @@ function PageViews() {
 
   useEffect(() => {
     if (!TAG_ID && !META_ID) return;
-    // The admin shows customer data: never measured.
-    if (pathname === "/admin" || pathname.startsWith("/admin/")) return;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout>;
     const send = () => {
