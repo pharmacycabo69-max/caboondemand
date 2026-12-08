@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getProductById } from "@/lib/catalog";
 import { store } from "@/config/store";
 import { site } from "@/config/site";
+import { checkoutSessionForm } from "@/lib/checkout-session";
 import {
   deliveryFeeFor,
   scheduleLabel,
@@ -74,48 +75,22 @@ export async function POST(req: Request) {
   if (errors.length) return NextResponse.json({ errors }, { status: 400 });
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin || site.url;
-  const form = new URLSearchParams();
-  form.set("mode", "payment");
-  form.set("success_url", `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`);
-  form.set("cancel_url", `${origin}/checkout`);
-  if (customer.email) form.set("customer_email", customer.email);
-  lines.forEach((l, i) => {
-    const product = getProductById(l.id)!;
-    form.set(`line_items[${i}][quantity]`, String(l.qty));
-    form.set(`line_items[${i}][price_data][currency]`, store.currency);
-    form.set(`line_items[${i}][price_data][unit_amount]`, String(l.price));
-    form.set(`line_items[${i}][price_data][product_data][name]`, l.name);
-    form.set(`line_items[${i}][price_data][product_data][metadata][catalog_id]`, String(l.id));
-    if (product.image) {
-      const image = product.image.startsWith("/") ? `${origin}${product.image}` : product.image;
-      form.set(`line_items[${i}][price_data][product_data][images][0]`, image);
-    }
-  });
-  if (deliveryFee > 0) {
-    const i = lines.length;
-    form.set(`line_items[${i}][quantity]`, "1");
-    form.set(`line_items[${i}][price_data][currency]`, store.currency);
-    form.set(`line_items[${i}][price_data][unit_amount]`, String(deliveryFee));
-    form.set(`line_items[${i}][price_data][product_data][name]`, `Delivery · ${customer.zone}`);
+  let form: URLSearchParams;
+  try {
+    form = checkoutSessionForm({
+      lines,
+      imageOf: (id) => getProductById(id)?.image ?? null,
+      customer,
+      deliveryFee,
+      tipAmount,
+      origin,
+      currency: store.currency,
+    });
+  } catch (err) {
+    // A product without a valid price: never send it to Stripe.
+    console.error("checkout form", (err as Error).message);
+    return NextResponse.json({ errors: ["An item in your cart can’t be paid by card right now. Please order it on WhatsApp."] }, { status: 400 });
   }
-  if (tipAmount > 0) {
-    const i = lines.length + (deliveryFee > 0 ? 1 : 0);
-    form.set(`line_items[${i}][quantity]`, "1");
-    form.set(`line_items[${i}][price_data][currency]`, store.currency);
-    form.set(`line_items[${i}][price_data][unit_amount]`, String(tipAmount));
-    form.set(`line_items[${i}][price_data][product_data][name]`, "Tip for the delivery team");
-  }
-  const meta: Record<string, string | undefined> = {
-    tip_cents: tipAmount > 0 ? String(tipAmount) : undefined,
-    customer_name: customer.name,
-    customer_phone: customer.phone,
-    delivery_address: `${customer.address} (${customer.zone})`,
-    delivery_fee: deliveryFee > 0 ? `$${(deliveryFee / 100).toFixed(2)}` : "FREE",
-    delivery_time: customer.deliveryTime,
-    notes: customer.notes,
-    age_confirmed: customer.ageConfirmed ? "yes" : "n/a",
-  };
-  for (const [k, v] of Object.entries(meta)) if (v) form.set(`metadata[${k}]`, v);
 
   const failed = NextResponse.json(
     { errors: ["Card payment failed to start. Please try again or order on WhatsApp."] },
