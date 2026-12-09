@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { verifyStripeSignature, orderEmail } from "../src/lib/stripe-webhook.ts";
+import { verifyStripeSignature, orderEmail, isOwnSession, SITE_TAG } from "../src/lib/stripe-webhook.ts";
 
 const secret = "whsec_test";
 const payload = JSON.stringify({ id: "evt_1", type: "checkout.session.completed" });
@@ -51,4 +51,16 @@ test("order email lists items, total, customer and escapes HTML", () => {
   assert.match(text, /dashboard\.stripe\.com\/test\/payments\/pi_1/);
   assert.ok(html.includes("Ana &lt;b&gt;"));
   assert.ok(!html.includes("<b>"));
+});
+
+test("only sessions created by this site count as orders (shared Stripe account)", () => {
+  const base = { id: "cs_1", livemode: true, amount_total: 100, currency: "usd" };
+  assert.equal(isOwnSession({ ...base, metadata: { site: SITE_TAG } }), true);
+  assert.equal(isOwnSession({ ...base, metadata: { site: "rmc" }, success_url: "https://www.caboondemand.com/x" }), false);
+  // Sessions created before the tag: decided by where they return to.
+  assert.equal(isOwnSession({ ...base, success_url: "https://www.caboondemand.com/checkout/success?session_id={CHECKOUT_SESSION_ID}" }), true);
+  assert.equal(isOwnSession({ ...base, success_url: "https://caboondemand.com/checkout/success" }), true);
+  assert.equal(isOwnSession({ ...base, success_url: "https://another-brand.com/thanks" }), false);
+  assert.equal(isOwnSession({ ...base, success_url: "https://caboondemand.com.evil.example/x" }), false);
+  assert.equal(isOwnSession({ ...base }), false);
 });

@@ -2,6 +2,7 @@
 // Pure and free of Next.js imports so it can be unit-tested. Amounts are integer cents
 // computed on the server; no Stripe Price IDs are used (inline price_data).
 import { slotLabel, type CustomerDetails, type OrderLine } from "./order.ts";
+import { SITE_TAG } from "./stripe-webhook.ts";
 
 // Stripe limits: metadata values ≤ 500 characters, product names ≤ 250 (we keep well below).
 const META_MAX = 500;
@@ -48,6 +49,7 @@ export function checkoutSessionForm({ lines, imageOf, customer, deliveryFee, tip
   if (tipAmount > 0) item("Tip for the delivery team", tipAmount, 1);
 
   const meta: Record<string, string | undefined> = {
+    site: SITE_TAG,
     tip_cents: tipAmount > 0 ? String(tipAmount) : undefined,
     customer_name: customer.name,
     customer_phone: customer.phone,

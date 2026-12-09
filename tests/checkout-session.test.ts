@@ -40,6 +40,7 @@ test("products, delivery fee and tip become consecutive line items in cents", ()
 test("free delivery and no tip add no extra lines", () => {
   const f = checkoutSessionForm({ ...base, deliveryFee: 0, tipAmount: 0 });
   assert.equal(f.get("line_items[2][quantity]"), null);
+  assert.equal(f.get("metadata[site]"), "caboondemand");
   assert.equal(f.get("metadata[delivery_fee]"), "FREE");
   assert.equal(f.get("metadata[tip_cents]"), null);
 });

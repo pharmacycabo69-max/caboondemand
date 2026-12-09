@@ -42,7 +42,24 @@ export type PaidSession = {
   payment_intent?: string | null;
   customer_details?: { email?: string | null; phone?: string | null; name?: string | null } | null;
   metadata?: Record<string, string> | null;
+  success_url?: string | null;
 };
+
+// Marks the checkout sessions this site creates (see checkout-session.ts).
+export const SITE_TAG = "caboondemand";
+
+// The Stripe account is shared with the other brands, so this endpoint also receives their
+// payments. Only act on sessions this site created: tagged with SITE_TAG, or (sessions created
+// before the tag existed) returning to a caboondemand.com page.
+export function isOwnSession(session: PaidSession): boolean {
+  const site = session.metadata?.site;
+  if (site) return site === SITE_TAG;
+  try {
+    return /(^|.)caboondemand.com$/.test(new URL(session.success_url ?? "").hostname);
+  } catch {
+    return false;
+  }
+}
 
 const money = (cents: number, currency = "usd") =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: currency.toUpperCase() }).format(cents / 100);

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { orderEmail, verifyStripeSignature, type PaidLine, type PaidSession } from "@/lib/stripe-webhook";
+import { isOwnSession, orderEmail, verifyStripeSignature, type PaidLine, type PaidSession } from "@/lib/stripe-webhook";
 import { forwardToQuickTurno, quickTurnoConfigured } from "@/lib/quickturno";
 
 // Receives Stripe events and, for every paid card order, forwards it to QuickTurno (the central
@@ -77,6 +77,8 @@ export async function POST(req: Request) {
   if (!paidNow) return NextResponse.json({ received: true, ignored: event.type });
 
   const session = event.data.object;
+  // Another brand's payment on the shared Stripe account: not ours to forward or email.
+  if (!isOwnSession(session)) return NextResponse.json({ received: true, ignored: "other site" });
   let lines: PaidLine[];
   try {
     lines = await fetchLines(session.id, key);
