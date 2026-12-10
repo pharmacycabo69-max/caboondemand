@@ -1,34 +1,29 @@
 import { getProductById, type Product } from "@/lib/catalog";
 import { ProductCard } from "./ProductCard";
 
-// Curated "take Cabo home" picks, by product id. Missing or out-of-stock ids are skipped,
+// Curated "take Cabo home" picks, by product id. Missing, out-of-stock or photoless ids are skipped,
 // so the section keeps working when the synced catalog changes.
 const collections: { title: string; text: string; ids: number[] }[] = [
   {
-    title: "Beach-ready",
-    text: "Sunglasses and a cup for the boat, the beach and the flight home.",
-    ids: [900001, 5202, 5200, 4155],
+    title: "Beach & candy",
+    text: "Shades for the boat, and the Mexican sweets locals grew up with: mazapán, cajeta and chamoy.",
+    ids: [900001, 12499, 11979, 16735],
   },
   {
     title: "Coffee from Baja",
-    text: "Locally roasted beans from Cabo and Baja California Sur.",
+    text: "Coffee roasted in Cabo and Baja California Sur.",
     ids: [4341, 4343, 5624, 5627],
   },
   {
-    title: "Mexican sweets",
-    text: "Glorias, mazapán, cajeta and chamoy: the candy aisle locals grew up with.",
-    ids: [12501, 12499, 11979, 16735],
-  },
-  {
     title: "Agave to take home",
-    text: "Tequila and mezcal sized for the suitcase, and gift-ready bottles.",
-    ids: [3985, 18738, 18742, 4032],
+    text: "Bottles worth a corner of the suitcase.",
+    ids: [3985, 3924, 13164, 13158],
   },
 ];
 
 export function SouvenirsSection() {
   const groups = collections
-    .map((c) => ({ ...c, products: c.ids.map(getProductById).filter((p): p is Product => !!p && p.inStock) }))
+    .map((c) => ({ ...c, products: c.ids.map(getProductById).filter((p): p is Product => !!p && p.inStock && !!p.image) }))
     .filter((c) => c.products.length > 0);
   if (!groups.length) return null;
 
@@ -46,7 +41,7 @@ export function SouvenirsSection() {
         </div>
         <nav aria-label="Souvenir collections" className="relative mt-7 flex flex-wrap gap-2">
           {groups.map((g) => (
-            <a key={g.title} href={`#souvenirs-${g.title.toLowerCase().replace(/W+/g, "-")}`} className="rounded-full px-4 py-2 text-sm font-medium text-white/90 ring-1 ring-gold/40 transition hover:bg-[#7a5d33] hover:text-white hover:ring-gold">
+            <a key={g.title} href={`#souvenirs-${g.title.toLowerCase().replace(/\W+/g, "-")}`} className="rounded-full px-4 py-2 text-sm font-medium text-white/90 ring-1 ring-gold/40 transition hover:bg-[#7a5d33] hover:text-white hover:ring-gold">
               {g.title}
             </a>
           ))}
@@ -55,7 +50,7 @@ export function SouvenirsSection() {
 
       <div className="mt-10 space-y-12">
         {groups.map((g, i) => (
-          <div key={g.title} id={`souvenirs-${g.title.toLowerCase().replace(/W+/g, "-")}`} className="scroll-mt-40">
+          <div key={g.title} id={`souvenirs-${g.title.toLowerCase().replace(/\W+/g, "-")}`} className="scroll-mt-40">
             <div className="flex items-baseline gap-4 border-b border-sand-dark pb-3">
               <span className="font-display text-sm italic text-gold-dark">0{i + 1}</span>
               <div>

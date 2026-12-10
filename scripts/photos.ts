@@ -6,6 +6,9 @@
 //   npm run photos -- add <folder> --rights supplier_licensed --source "Supplier name" --apply
 //   npm run photos -- add <folder> --rights open_license --apply     # needs <folder>/sources.json (link + credit per file)
 //
+//   add `--fit cover` for ambience photos (flowers, cakes, fruit): fills the square, saved as <id>-scene.webp;
+//   sources.json may set "position" per file (centre, north, east, attention…).
+//
 // Name each file after the product's SKU (COD-21827.jpg), its id (821827.jpg) or its slug
 // (tequila-clase-azul-plata-750-ml.jpg). JPG, PNG or WebP; iPhone users: Settings → Camera →
 // Formats → "Most Compatible" so photos come out as JPG.
@@ -76,10 +79,11 @@ if (command === "list") {
 } else if (command === "add" && target) {
   const apply = args.includes("--apply");
   const rights = (flag("rights") ?? "own_photo") as ImageRights;
+  const cover = flag("fit") === "cover";
   const source = flag("source");
   if (!IMAGE_RIGHTS.includes(rights) || rights === "none") throw new Error(`--rights must be one of ${IMAGE_RIGHTS.filter((r) => r !== "none").join(", ")}`);
   // Optional <folder>/sources.json: { "COD-1.jpg": { "source": "https://…", "credit": "Photo: …, CC BY-SA 4.0" } }
-  const perFile: Record<string, { source?: string; credit?: string }> = existsSync(join(target, "sources.json"))
+  const perFile: Record<string, { source?: string; credit?: string; position?: string }> = existsSync(join(target, "sources.json"))
     ? JSON.parse(readFileSync(join(target, "sources.json"), "utf8"))
     : {};
   if (rights !== "own_photo" && !source && !Object.keys(perFile).length) throw new Error(`--rights ${rights} needs --source "who gave written permission" (or sources.json)`);
@@ -106,13 +110,16 @@ if (command === "list") {
 
     const upright = await sharp(input).rotate().flatten({ background: "#ffffff" }).toBuffer();
     let trimmed = upright;
-    try { trimmed = await sharp(upright).trim({ threshold: 18 }).toBuffer(); } catch { /* busy background: keep the full frame */ }
-    await sharp(trimmed)
+    if (!cover) try { trimmed = await sharp(upright).trim({ threshold: 18 }).toBuffer(); } catch { /* busy background: keep the full frame */ }
+    const name = cover ? `${p.id}-scene.webp` : `${p.id}.webp`;
+    const out = fileURLToPath(new URL(name, outDir));
+    if (cover) await sharp(upright).resize(1000, 1000, { fit: "cover", position: perFile[f]?.position ?? "attention" }).webp({ quality: 82 }).toFile(out);
+    else await sharp(trimmed)
       .resize(1040, 1040, { fit: "contain", background: "#ffffff" })
       .extend({ top: 80, bottom: 80, left: 80, right: 80, background: "#ffffff" })
       .webp({ quality: 82 })
-      .toFile(fileURLToPath(new URL(`${p.id}.webp`, outDir)));
-    p.image = `/photos/products/${p.id}.webp`;
+      .toFile(out);
+    p.image = `/photos/products/${name}`;
     p.imageRights = rights;
     const src = perFile[f]?.source ?? source;
     const credit = perFile[f]?.credit ?? flag("credit");

@@ -23,9 +23,7 @@ const shelfCopy: Record<string, string> = {
   liquor: "Tequila, wine and champagne, delivered cold",
   groceries: "Stock the villa before you arrive",
   celebrations: "Flowers, cakes and balloons for every occasion",
-  pharmacy: "Sun care, OTC medicine and essentials",
   experiences: "Proposals, photoshoots and private celebrations",
-  home: "Ice, paper goods, beach gear and batteries",
 };
 
 export default function StoreHome() {
@@ -178,7 +176,8 @@ export default function StoreHome() {
       {/* Shelves */}
       <div className="mt-6">
         {departments
-          .filter((d) => d.slug !== "home")
+          // Pharmacy and villa essentials are reached from their tiles: pack shots, not showcase material.
+          .filter((d) => d.slug !== "home" && d.slug !== "pharmacy")
           .map((d) => (
             <Shelf key={d.slug} title={d.name} subtitle={shelfCopy[d.slug]} href={`/shop?d=${d.slug}`} products={shelf(d.slug, 5)} />
           ))}

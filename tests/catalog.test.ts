@@ -23,7 +23,7 @@ test("products have unique slugs, integer cent prices and https images", () => {
     assert.ok(!slugs.has(p.slug), `duplicate slug ${p.slug}`);
     slugs.add(p.slug);
     assert.ok(Number.isInteger(p.price) && p.price >= 0, `bad price ${p.slug}`);
-    if (p.image) assert.match(p.image, /^(https:\/\/|\/products\/\d+\.webp$)/);
+    if (p.image) assert.match(p.image, /^(https:\/\/|\/products\/\d+(-scene)?.webp$)/);
   }
 });
 
@@ -49,7 +49,7 @@ test("every own-catalog product passes the Own Catalog Engine validation", async
     ids.add(p.id);
     slugs.add(p.slug);
     if (p.image) {
-      assert.match(p.image, /^\/photos\/products\/\d+\.webp$/, `${p.sku}: images live under /photos/products`);
+      assert.match(p.image, /^\/photos\/products\/\d+(-scene)?.webp$/, `${p.sku}: images live under /photos/products`);
       assert.ok(!/deliverycabo/i.test(p.imageSource ?? ""), `${p.sku}: source-store image`);
     }
   }

@@ -79,14 +79,21 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         listName={q ? "search" : sensitive ? "pharmacy" : (title ?? "shop")}
         items={result.items.slice(0, 20).map((p) => ({ id: p.id, name: p.name, price: p.price, department: p.department }))}
       />
-      <section className="bg-brand-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-9 md:py-12">
+      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+        {deptInfo && !q && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={deptInfo.image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy via-brand-navy/80 to-brand-navy/30" />
+          </>
+        )}
+        <div className={`mx-auto max-w-6xl px-4 ${deptInfo && !q ? "py-12 md:py-20" : "py-9 md:py-12"}`}>
           <p className="eyebrow !text-gold-light">{deptInfo ? "Department" : "Shop"}</p>
           <h1 className="mt-2 font-display text-[34px] font-medium leading-tight md:text-5xl">
             {title}
             {q && <span className="font-sans text-xl font-normal text-white/50"> · “{q}”</span>}
           </h1>
-          <p className="mt-2 text-sm text-white/60">
+          <p className="mt-2 text-sm text-white/75">
             {deptInfo && !category ? `${deptInfo.tagline} · ` : ""}
             {result.total.toLocaleString("en-US")} products
             {result.corrected && <> · showing results for “{result.corrected}”</>}

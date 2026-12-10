@@ -17,6 +17,15 @@ export const store = {
   quickAdds: [5300, 3580, 5738, 3742, 6324, 4716],
   // Home "Butcher's cuts" shelf: Rib-Eye, New York, Filet Mignon, whole USDA Filet, Arrachera.
   butcherCuts: [5498, 5488, 5470, 5518, 5486],
+  // Showcase per department, best-looking first: opens the home shelf and the top of each
+  // listing (and its subcategories). Then come other products with photos, then the rest.
+  featured: {
+    liquor: [3986, 3795, 3992, 18024, 18880, 18410, 18587, 13068, 18784, 3781, 18589, 3924, 13164, 19295, 18174, 18559, 3821, 18390, 19341],
+    celebrations: [20904, 5240, 20809, 10206, 11217, 10176, 5102, 20298, 20292, 20403, 10138, 5169, 20419, 20411, 11184, 5131, 5093, 20301],
+    groceries: [3598, 5738, 3590, 5837, 17599, 5484, 5498, 5740, 3578, 5508, 4341, 5624, 3580, 12499, 4343, 5627, 11979],
+    pharmacy: [70316, 17078, 16684, 5256, 13980],
+    home: [900001, 5300, 4706, 4692],
+  } as Partial<Record<DepartmentSlug, number[]>>,
   // "See all" for meat cuts: Meat & Seafood > Meats.
   meatCategory: 253,
   // Minimum order for villa delivery, in cents. Pending owner confirmation.

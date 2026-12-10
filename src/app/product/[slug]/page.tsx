@@ -122,7 +122,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           <div className={`relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-square bg-sand/70 ring-1 ring-black/[0.04] ${isExperience && product.image ? "hidden" : ""}`}>
             <ProductImage src={product.image} name={product.name} dept={product.department} loading="eager" sizes="(min-width: 768px) 560px, 100vw" imgClassName="h-full w-full object-contain p-8 mix-blend-multiply md:p-12" />
             {product.imageCredit && (
-              <a href={product.imageCredit.url} target="_blank" rel="noopener nofollow" className="absolute bottom-2 right-3 text-[10px] text-slate-500 underline-offset-2 hover:underline">
+              <a href={product.imageCredit.url} target="_blank" rel="noopener nofollow" className="absolute bottom-2 right-3 rounded bg-white/85 px-1.5 py-0.5 text-[10px] text-slate-600 underline-offset-2 hover:underline">
                 {product.imageCredit.label}
               </a>
             )}

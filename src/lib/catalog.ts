@@ -287,8 +287,8 @@ function runSearch({ dept, category, q, page = 1, pageSize = 48 }: Query) {
   });
   // Best matches first: name hits before category-only hits, products with photos first.
   if (terms.length) filtered.sort((a, b) => scores.get(b.id)! - scores.get(a.id)!);
-  // Browsing: products with real photos first (stable, so catalog order is kept otherwise).
-  else filtered.sort((a, b) => Number(!!b.image) - Number(!!a.image));
+  // Browsing: the showcase first, then products with real photos first (stable, so catalog order is kept otherwise).
+  else filtered.sort((a, b) => featuredRank(a) - featuredRank(b) || Number(!!b.image) - Number(!!a.image));
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(Math.max(1, page), pages);
   return {
@@ -304,9 +304,19 @@ export function productsByIds(ids: number[]) {
   return ids.map(getProductById).filter((p): p is Product => !!p && p.inStock);
 }
 
-/** A few in-stock products for a home-page shelf. */
+/** Showcase position of a product (store.featured); the rest tie after it. */
+const featuredPosition = new Map(
+  Object.values(store.featured).flatMap((ids) => productsByIds(ids).map((p, i) => [p.id, i] as const)),
+);
+function featuredRank(p: Product) {
+  return featuredPosition.get(p.id) ?? Infinity;
+}
+
+/** A few in-stock products for a home-page shelf: the showcase first. */
 export function shelf(dept: DepartmentSlug, count = 8) {
-  return products.filter((p) => p.department === dept && p.inStock && p.image).slice(0, count);
+  const rest = products.filter((p) => p.department === dept && p.inStock && p.image);
+  const top = productsByIds(store.featured[dept] ?? []).filter((p) => p.department === dept && p.image);
+  return [...new Set([...top, ...rest])].slice(0, count);
 }
 
 /** Departments that currently have approved products to browse. */

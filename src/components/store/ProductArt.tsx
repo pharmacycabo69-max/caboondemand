@@ -77,6 +77,9 @@ export function ProductArt({ name, dept, size = "card" }: { name: string; dept: 
 export const isOwnImage = (src: string | null | undefined): src is string =>
   !!src && !src.startsWith("/products/") && !/deliverycabo/i.test(src);
 
+/** Ambience photos (flowers, cakes, fruit…) fill the frame; pack shots sit on white. */
+export const isScene = (src: string | null | undefined) => !!src && src.endsWith("-scene.webp");
+
 /** Our photo when there is one, otherwise the ProductArt card. */
 export function ProductImage({
   src,
@@ -108,7 +111,7 @@ export function ProductImage({
       sizes={sizes ?? (size === "thumb" ? "80px" : "(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw")}
       priority={loading === "eager"}
       loading={loading === "eager" ? undefined : "lazy"}
-      className={imgClassName}
+      className={isScene(src) ? "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" : imgClassName}
     />
   );
 }
