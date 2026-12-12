@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { departments } from "@/config/store";
 import { hubPath, pagesFor } from "@/lib/delivery-i18n";
-import { catalogInfo, products, searchProducts } from "@/lib/catalog";
+import { catalogInfo, departmentCategories, products, searchProducts } from "@/lib/catalog";
 
 /** Every public page: landing pages, departments and in-stock products. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/shop", 0.9, "daily"),
     // Only departments with approved products; empty listings are noindex.
     ...departments.filter((d) => searchProducts({ dept: d.slug, page: 1, pageSize: 1 }).total > 0).map((d) => page(`/shop?d=${d.slug}`, 0.8, "daily")),
+    // Subcategory listings (cakes, flowers, tequila…), the ones shown as chips on each department.
+    ...departments.flatMap((d) => departmentCategories(d.slug).map((c) => page(`/shop?d=${d.slug}&c=${c.id}`, 0.7, "daily"))),
     page("/restaurants", 0.8),
     page("/villa-stocking", 0.8),
     page("/medical", 0.8),

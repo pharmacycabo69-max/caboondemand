@@ -60,6 +60,8 @@ export default async function ProductPage({ params }: { params: Params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    sku: String(product.id),
+    ...(category ? { category: category.name } : {}),
     url: `${site.url}/product/${product.slug}`,
     description: product.description,
     image: product.image ? new URL(product.image, site.url).toString() : undefined,

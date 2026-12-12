@@ -140,11 +140,13 @@ const cleanText = (text: string) => text.replace(/\bwith Delivery ?Cabo\b/gi, "w
 const sourceSlugs = new Set(data.products.map((p) => p.slug));
 
 /** Our own short text for products without a description (we never reuse a source's copy). */
-function defaultDescription(name: string, department: DepartmentSlug) {
+function defaultDescription(name: string, department: DepartmentSlug, categoryIds: number[] = []) {
+  const cat = categoryIds.map((id) => data.categories.find((c) => c.id === id)?.name).find(Boolean);
+  const from = cat ? ` From our ${cat.toLowerCase()} selection.` : "";
   const where = "delivered to your villa, condo, hotel or yacht in Cabo San Lucas, San José del Cabo and the Tourist Corridor.";
-  if (department === "liquor") return `${name}, ${where} Adults ${store.alcoholMinAge}+ only: the person receiving the order shows a valid ID at delivery.`;
-  if (department === "pharmacy") return `${name}, ${where} Over-the-counter product: read the label, and ask a pharmacist or doctor if you're unsure.`;
-  return `${name}, ${where}`;
+  if (department === "liquor") return `${name}, ${where}${from} Adults ${store.alcoholMinAge}+ only: the person receiving the order shows a valid ID at delivery.`;
+  if (department === "pharmacy") return `${name}, ${where}${from} Over-the-counter product: read the label, and ask a pharmacist or doctor if you're unsure.`;
+  return `${name}, ${where}${from}`;
 }
 
 export const products: Product[] = data.products.map((p) => {
@@ -155,7 +157,7 @@ export const products: Product[] = data.products.map((p) => {
     // Fall back to the source slug if the clean one is taken by another product.
     slug: slug !== p.slug && sourceSlugs.has(slug) ? p.slug : slug,
     name: cleanName(p.name),
-    description: p.description ? cleanText(p.description) : defaultDescription(cleanName(p.name), department),
+    description: p.description ? cleanText(p.description) : defaultDescription(cleanName(p.name), department, p.categories),
     department,
     // Experiences and items without a price are booked/quoted on WhatsApp.
     purchasable: p.inStock && p.price > 0 && department !== "experiences",

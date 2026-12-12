@@ -34,13 +34,18 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
       ...(empty || q ? { robots: { index: false, follow: true } } : {}),
     };
   }
-  const description = dept && !category
+  const catName = category ? getCategory(category)?.name : undefined;
+  const total = searchProducts({ dept, category, page: 1, pageSize: 1 }).total;
+  const description = catName && dept
+    ? `${catName} delivery in Cabo San Lucas and San José del Cabo: ${total.toLocaleString("en-US")} options from our ${departmentBySlug[dept].name.toLowerCase()} selection, delivered to your villa, hotel or yacht.`
+    : dept && !category
     ? `${departmentBySlug[dept].name} delivery in Cabo San Lucas and San José del Cabo: ${departmentBySlug[dept].tagline.toLowerCase()}, delivered to your villa, hotel or yacht.`
     : "Shop 7,000+ products for delivery in Cabo San Lucas and San José del Cabo: groceries, alcohol, pharmacy, flowers, cakes and villa essentials.";
   return {
-    title: name ? pageTitle(`${name} delivery in Los Cabos`, `${name} delivery in Cabo`) : "Shop",
+    title: name ? pageTitle(`${name} delivery in Los Cabos`, `${name} delivery in Cabo`) : "Shop delivery in Los Cabos",
     description: fitDescription(description),
-    alternates: { canonical: dept && !category ? `/shop?d=${dept}` : "/shop" },
+    // Department and subcategory listings are their own pages; extra filters and pages point to them.
+    alternates: { canonical: dept ? (category ? `/shop?d=${dept}&c=${category}` : `/shop?d=${dept}`) : "/shop" },
     ...(empty || q ? { robots: { index: false, follow: true } } : {}),
   };
 }
